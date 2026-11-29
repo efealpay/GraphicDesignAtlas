@@ -40,10 +40,10 @@ Medium codes: `P` print, `D` screen, `M` time-based, `S` space, `X` cross-media.
 2. The site appears at `https://efealpay.github.io/<repo-name>/` within a minute or two.
 3. Every push to `main` republishes it.
 
-### Own subdomain (e.g. atlas.efealpay.com)
+### Own subdomain (e.g. graphicdesignatlas.efealpay.com)
 
-1. Add a file named `CNAME` to the repository containing only the subdomain, e.g. `atlas.efealpay.com`.
-2. In the domain's DNS (GoDaddy): add a **CNAME** record, host `atlas`, pointing to `efealpay.github.io`.
+1. Add a file named `CNAME` to the repository containing only the subdomain, e.g. `graphicdesignatlas.efealpay.com`.
+2. In the domain's DNS (GoDaddy): add a **CNAME** record, host `graphicdesignatlas`, pointing to `efealpay.github.io`.
 3. In **Settings → Pages**, enter the same custom domain and tick **Enforce HTTPS** once the certificate is issued.
 
 ## Showing it on the WordPress site
@@ -51,11 +51,11 @@ Medium codes: `P` print, `D` screen, `M` time-based, `S` space, `X` cross-media.
 Link to the subdomain, or embed it on a page with an Avada *Code Block* element:
 
 ```html
-<iframe src="https://atlas.efealpay.com/" title="Fields of Graphic Design"
+<iframe src="https://graphicdesignatlas.efealpay.com/" title="Fields of Graphic Design"
         style="width:100%;height:90vh;border:0;border-radius:12px" loading="lazy"></iframe>
 ```
 
-To open a specific view, add a hash, e.g. `https://atlas.efealpay.com/#compass/root`.
+To open a specific view, add a hash, e.g. `https://graphicdesignatlas.efealpay.com/#compass/root`.
 
 Note: the layout is designed for a full browser window. Embedded below about 900 px wide, it switches to its stacked mobile layout, so a link to the full page usually works better than an iframe.
 
