@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px soli
 header{grid-column:1/-1;display:flex;align-items:flex-end;gap:24px;padding:20px 28px 16px;border-bottom:1px solid var(--line)}
 .brand{min-width:204px}
 .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-h1{margin:6px 0 0;font-size:26px;line-height:1;font-weight:600;letter-spacing:-.02em}
+h1{margin:6px 0 0;font-size:26px;line-height:1;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 h1 em{font-style:normal;font-weight:300;color:var(--dim)}
 .stats{display:flex;gap:20px;font-family:var(--mono);font-size:11px;color:var(--dim);padding-bottom:2px}
 .stats b{display:block;font-family:var(--sans);font-size:20px;font-weight:300;color:var(--text);letter-spacing:-.01em}
@@ -58,6 +58,16 @@ h1 em{font-style:normal;font-weight:300;color:var(--dim)}
 .results .none{color:var(--dim);cursor:default}
 mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 
+/* present mode */
+.pbtn{font-size:12.5px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--dim);white-space:nowrap;transition:all .2s}
+.pbtn:hover{color:#fff;border-color:#fff}
+.app.presenting{grid-template-columns:0 minmax(0,1fr) 0;grid-template-rows:auto minmax(0,1fr) 0}
+.app.presenting .rail{visibility:hidden;padding:0;border:0;overflow:hidden}
+.app.presenting footer,.app.presenting .stats{display:none}
+.app.presenting .pbtn{color:var(--ink);background:#fff;border-color:#fff}
+.app.presenting .panel{position:fixed;right:18px;bottom:18px;width:360px;max-height:50vh;border:1px solid var(--line2);border-radius:14px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none}
+.app.presenting.has-sel .panel{display:block}
+.app.presenting.compassing .panel{display:none}
 /* rail */
 .rail{border-right:1px solid var(--line);padding:18px 20px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
 .rail h3,.panel h3,.cp h3{margin:0 0 10px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
@@ -95,12 +105,13 @@ mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 .app.compassing .rail{visibility:hidden;padding:0;border:0;overflow:hidden}
 .arc{cursor:pointer;transition:opacity .25s}
 .center-hit{cursor:pointer}
-.edge{fill:none;mix-blend-mode:screen}
+.edge{fill:none;mix-blend-mode:screen;vector-effect:non-scaling-stroke}
+.thint{position:absolute;left:22px;bottom:14px;font-family:var(--mono);font-size:10px;color:var(--faint);pointer-events:none}
 .t-dot,.t-label,.hub{cursor:pointer}
-.t-label{font-size:9.5px;fill:#e4e6eb;transition:opacity .2s}
-.t-cat{font-size:9.5px;font-weight:500;transition:opacity .2s;pointer-events:none}
-.hub-label{font-size:11px;font-weight:600;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.hub-count{font-family:var(--mono);font-size:9.5px;fill:var(--dim);paint-order:stroke;stroke:var(--ink);stroke-width:4px;pointer-events:none}
+.t-label{fill:#e4e6eb;transition:opacity .2s;paint-order:stroke;stroke:var(--ink);stroke-width:.25em;stroke-linejoin:round}
+.t-cat{font-weight:500;transition:opacity .2s;pointer-events:none}
+.hub-label{font-weight:600;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.hub-count{font-family:var(--mono);fill:var(--dim);paint-order:stroke;stroke:var(--ink);stroke-width:4px;pointer-events:none}
 .s-dot{cursor:pointer}
 .halo{paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}
 
@@ -115,7 +126,18 @@ mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 .cctl .grid button.on{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 .cctl label{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--dim);cursor:pointer}
 .cctl label input{accent-color:#E2FF3B}
-.cctl .hint{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:9px}
+.cdock{position:absolute;left:18px;bottom:16px;z-index:4;max-width:min(560px,60%);background:rgba(10,12,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px dashed rgba(226,255,59,.45);border-radius:12px;padding:10px 12px;transition:all .2s}
+.cdock.hot{border-style:solid;border-color:#E2FF3B;background:rgba(226,255,59,.12);transform:scale(1.02)}
+.cdock .dk{display:flex;gap:10px;align-items:baseline;font-size:12px;margin-bottom:6px}
+.cdock .dk b{color:#E2FF3B;font-weight:600}
+.cdock .dk span{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.dchips{display:flex;flex-wrap:wrap;gap:5px}
+.dchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;color:#d5d8de}
+.dchip:hover{border-color:#fff;color:#fff}
+.dchip i{width:6px;height:6px;border-radius:50%}
+.dempty{font-size:11.5px;color:var(--faint)}
+.dopen{margin-top:7px;font-family:var(--mono);font-size:10px;color:#E2FF3B}
+.cctl .hint{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:var(--faint);margin-top:9px}
 
 /* index */
 #v-index{overflow-y:auto}
@@ -276,6 +298,7 @@ footer .r{margin-left:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:8px}
 
+@media (max-width:1720px){ .stats{display:none} }
 @media (max-width:1280px){ .stats{display:none} .tabs button span{display:none} }
 @media (max-width:1180px){ .app{grid-template-columns:200px minmax(0,1fr) 320px} .cp{grid-template-columns:1fr} .cp-in{border-right:0;border-bottom:1px solid var(--line)} }
 @media (max-width:900px){
@@ -317,6 +340,7 @@ footer .r{margin-left:auto}
       <button role="tab" data-v="index"><span>05</span>Index</button>
       <button role="tab" data-v="compass" class="cmp"><span>06</span>Compass</button>
     </nav>
+    <button class="pbtn" id="presentBtn" title="Present full screen (P)">⛶ Present</button>
     <div class="search">
       <input id="q" type="search" placeholder="Search applications, themes" autocomplete="off" aria-label="Search" aria-controls="results">
       <kbd>/</kbd>
@@ -360,7 +384,7 @@ footer .r{margin-left:auto}
   <aside class="panel" id="panel" aria-live="polite"></aside>
 
   <footer>
-    <span><kbd>/</kbd>search</span><span><kbd>1–6</kbd>switch view</span><span><kbd>Esc</kbd>up one level</span>
+    <span><kbd>/</kbd>search</span><span><kbd>1–6</kbd>switch view</span><span><kbd>Esc</kbd>up one level</span><span><kbd>P</kbd>present</span>
     <span class="r">Structure from the source dataset + researched additions · medium, maturity, theme &amp; format codes are editorial</span>
   </footer>
 </div>
@@ -388,12 +412,14 @@ const FIELDS = [
    desc:"Making complex things understandable: turning data, science, law and geography into forms people can read, explore and act on, on paper, on screen or in the hand."},
   {name:"Image, Type and Narrative", short:"Image, Type & Story", tiny:"Image & Type", color:"#FF5FA2", added:true,
    desc:"The authorial core of the discipline: drawing, letterforms, books and photographs, where the designer is often also the author of the content."},
-  {name:"Motion, Screen and Play", short:"Motion & Play", tiny:"Motion & Play", color:"#7EDC5A", added:true,
-   desc:"Design that unfolds in time or responds to a player: animation, titles, broadcast, games and the visual worlds of music and entertainment."},
+  {name:"Motion and Screen", short:"Motion & Screen", tiny:"Motion & Screen", color:"#7EDC5A", added:true,
+   desc:"Design that unfolds in time: animation, title sequences, broadcast graphics and the visual worlds of music and entertainment."},
   {name:"Space and Experience", short:"Space & Experience", tiny:"Space & Experience", color:"#C89B6D", added:true,
    desc:"Graphic design in the built environment, connecting people to place through wayfinding, exhibitions, public space, retail and installation."},
   {name:"Critical and Research Practices", short:"Critical & Research", tiny:"Critical & Research", color:"#E4E4EC", added:true,
-   desc:"Practices that question, investigate and teach: speculative and social design, research, sustainability, code, AI, and writing about design itself."}
+   desc:"Practices that question, investigate and teach: speculative and social design, research, sustainability, AI, and writing about design itself."},
+  {name:"3D, Games and Computational Design", short:"3D, Games & Code", tiny:"3D, Games & Code", color:"#E040FB", added:true,
+   desc:"Designing in three dimensions and in systems: CGI and modeling, game design, procedural and generative form, real-time engines and digital fabrication."}
 ];
 
 const SOURCES = {
@@ -414,6 +440,11 @@ const SOURCES = {
   g2:{t:"G2 — 10 types of graphic design", u:"https://learn.g2.com/10-types-of-graphic-design-examples-and-career-options"},
   adobe:{t:"Adobe — Types of graphic design", u:"https://www.adobe.com/in/creativecloud/roc/blog/design/types-of-graphic-design.html"},
   retail:{t:"Clutch — Environmental graphic design: branding, wayfinding, exhibition", u:"https://clutch.co/topdesignfirms/graphic-design-companies/blog/environmental-graphic-design"},
+  viz3d:{t:"3D Visualizer career path guide (Jobicy)", u:"https://jobicy.com/careers/3d-visualizer.md"},
+  esma:{t:"ESMA — Becoming a 3D and real-time 3D generalist", u:"https://www.esma-artistique.com/en/metier/becoming-a-3d-and-real-time-3d-generalist"},
+  champ:{t:"Champlain College — What do game designers do?", u:"https://online.champlain.edu/blog/what-do-game-designers-do"},
+  autodesk:{t:"Autodesk — Proceduralism in digital design", u:"https://www.autodesk.com/solutions/proceduralism"},
+  epic:{t:"Epic Games — In-camera VFX overview (Unreal Engine)", u:"https://dev.epicgames.com/documentation/en-us/unreal-engine/in-camera-vfx-overview-in-unreal-engine"},
   ed:{t:"Editorial addition (no single external source)", u:""}
 };
 
@@ -481,10 +512,10 @@ const CATS = [
   "Art direction|X|1|id,cp; Photo essays|P|1|nr,pb; Product and still-life photography|P|1|cp; Set and prop styling|S|1|im,mk; AI-assisted image making|D|3|et,mk"],
 
  [6,"Motion Design","Graphic design in time: identities, type and interfaces that move, and the craft of short animation.","mo,ty","film","g2",
-  "Motion identity systems|M|2|id,sy; Kinetic typography|M|1|nr; 2D character animation|M|1|nr; Motion for interfaces|D|2|ui; Logo animation|M|1|id; Stop-motion and hand-made animation|M|1|nr,mk"],
+  "Motion identity systems|M|2|id,sy; Kinetic typography|M|1|nr; 2D character animation|M|1|nr; Motion for interfaces|D|2|ui; Logo animation|M|1|id; Stop-motion and hand-made animation|M|1|nr,mk; 3D motion graphics|M|2|mk,nr"],
  [6,"Title Design and Broadcast Graphics","Opening sequences for film and series, and the on-air graphic language of channels, news and sport.","mo,ty","film","aiga",
   "Film title sequences|M|1|nr,id; Broadcast and on-air graphics|M|1|id,sy; Sports broadcast packages|M|2|dt,id; Streaming and platform idents|M|2|id; Lyric videos|M|2|nr"],
- [6,"Game UI and Visual Design","Everything players use to understand and control a game, plus the identity a game wears in the world.","ux,il,cd","game,app","game",
+ [9,"Game UI and Visual Design","Everything players use to understand and control a game, plus the identity a game wears in the world.","ux,il,cd","game,app","game",
   "HUD and in-game interfaces|D|2|ui; Diegetic interfaces|D|3|ui,nr,im; Game menus and onboarding|D|2|ui; Game branding and key art|P|1|id,cp; Board and card game design|S|1|nr,mk; Serious and educational games|D|2|nr,ac"],
  [6,"Music and Entertainment Visuals","The visual world around music, festivals and live entertainment, on records, posters, stages and screens.","il,mo,ph","print,film,inst","icod",
   "Album and single artwork|P|1|id,nr; Gig and tour posters|P|1|cp,id; Stage and tour visuals|S|2|im,nr; Live visuals and VJ sets|M|2|im,mk; Festival identities|X|1|id,cp; Merchandise design|S|1|id,mk"],
@@ -508,10 +539,22 @@ const CATS = [
   "Protest and activist graphics|P|1|cp,et; Community-led identity|X|2|id,ac; Public health campaigns|X|1|cp,ac; Open toolkits for communities|X|2|sy,ac; Crisis and disaster communication|X|2|cp,ac"],
  [8,"Sustainable Communication Design","Reducing the material and energy cost of design, and communicating environmental change honestly.","st,mk,cd","pkg,web,tool","sustain",
   "Low-impact web design|D|3|et,ui; Material-efficient print production|P|2|et,mk; Circular packaging systems|S|2|et,id; Climate data communication|D|2|et,dt; Honest eco-labelling|P|2|et,ac"],
- [8,"Creative Coding and Generative Design","Writing the rules that make the design: code as a material for identities, images, type and space.","cd,da,mo","tool,web,inst","ctech",
-  "Generative identities|X|2|id,sy; Creative coding tools|D|2|sy,mk; Parametric posters|P|2|mk,sy; Generative sound-image works|M|3|mk,im; Real-time 3D for the web|D|3|im,ui"],
+ [9,"Creative Coding and Generative Design","Writing the rules that make the design: code as a material for identities, images, type and space.","cd,da,mo","tool,web,inst","ctech",
+  "Generative identities|X|2|id,sy; Creative coding tools|D|2|sy,mk; Parametric posters|P|2|mk,sy; Generative sound-image works|M|3|mk,im; Generative typography|D|3|mk,sy"],
  [8,"AI-Assisted Practice","Designing with, for and about generative systems: pipelines, tools, disclosure and literacy.","cd,wr,st","tool,app","aigaai",
   "AI image pipelines|D|3|mk,et; Brand-tuned models and prompt systems|X|3|id,sy; Human–AI co-creation tools|D|3|ui,et; AI disclosure and provenance labels|X|3|et,ac; Synthetic media literacy|X|3|et,pb"],
+ [9,"3D Visualization and CGI","Photoreal and stylised computer-generated imagery for products, spaces and brands, increasingly replacing the photo shoot.","d3,ph,st","cgi,film,print","viz3d",
+  "Product visualization|D|1|cp,id; CGI advertising and still life|D|1|cp,mk; Architectural visualization|D|1|im,dt; 3D brand assets and mascots|X|2|id,nr; 3D typography and logos|D|2|id,mk; Abstract 3D art and loops|M|2|mk,im"],
+ [9,"3D Modeling and Asset Creation","Building the objects, characters and environments that images, films and games are made from.","d3,il","cgi,game,phys","esma",
+  "Character and creature modeling|D|1|nr,id; Environment and prop modeling|D|1|im,nr; Digital sculpting|D|1|mk,nr; Texturing and materials|D|1|mk; Low-poly and stylised assets|D|2|mk,ui; Photogrammetry and 3D scanning|S|2|dt,mk"],
+ [9,"Game Design","Designing the rules, systems, levels and stories that players move through, beyond the interface layer.","cd,wr,il,d3","game","champ",
+  "Game mechanics and systems|D|2|sy,ui; Level and world design|D|1|im,nr; Narrative and quest design|X|2|nr; Game art and environment art|D|1|im,nr; Indie and art games|D|2|nr,et; Interactive fiction|D|2|nr,pb"],
+ [9,"Procedural and Generative 3D","Form made from rules: node-based modeling, simulation and generative sculpture, where the designer authors the system.","d3,cd,da","cgi,phys,inst","autodesk",
+  "Procedural modeling with node systems|X|2|sy,mk; Simulations: cloth, fluids, particles|M|2|mk,im; Generative sculpture and form-finding|S|3|mk,dt; Parametric products and jewellery|S|3|mk,id; Data-driven 3D form|D|3|dt,mk"],
+ [9,"Real-time 3D and Virtual Production","Game engines used beyond games: interactive 3D on the web, product configurators, broadcast AR and LED-volume film sets.","d3,cd,mo","web,xr,film","epic",
+  "Game-engine visualization|D|2|im,ui; Product configurators|D|2|ui,cp; Virtual production and LED volumes|M|3|im,nr; Real-time broadcast AR|M|3|dt,im; WebGL experiences|D|2|im,ui"],
+ [9,"Digital Fabrication","Turning digital geometry into physical things: 3D printing, laser cutting and CNC for type, objects, packaging and signs.","mk,d3","phys,pkg,inst","ed",
+  "3D-printed objects and type|S|2|mk,id; Laser-cut and CNC graphics|S|1|mk,im; Rapid packaging prototypes|S|2|mk,id; Fabricated signage and relief|S|1|im,mk"],
  [8,"Design Education and Writing","Teaching, criticising, curating and publishing design for students, practitioners and the public.","wr,ty,st","book,tool,web","icodj",
   "Design curricula and learning tools|X|2|pb,sy; Design criticism and writing|P|1|pb,et; Design curation|S|2|pb,im; Design podcasts and video essays|M|2|pb,nr"]
 ];
@@ -538,6 +581,7 @@ const FORMATS = {
   inst:{n:"Installation / exhibition", sk:"mk,cd", a:[5,3,4,2,2], learn:2, c:"Plan the room: footprint, power, light, durability over the show's run, and how it reads with no one explaining it."},
   phys:{n:"Physical data / artefact", sk:"mk,da,d3", a:[5,4,3,2,2], learn:2, c:"Fabrication time and failure rate belong in the timeline; run a material test in week two."},
   xr:{n:"AR / VR / immersive", sk:"d3,cd", a:[3,4,3,1,2], learn:3, c:"Hardware access and testing are the bottleneck; plan a hybrid fallback that still works in the exhibition."},
+  cgi:{n:"3D / CGI visual series", sk:"d3,ph", a:[4,5,2,3,4], learn:2, c:"Lock the look with one hero frame early; modeling, lookdev and render times eat weeks, so run a render test by week three."},
   camp:{n:"Campaign (multi-channel)", sk:"st,wr,ph", a:[3,4,3,3,4], learn:1, c:"One hero channel and two supporting ones; a campaign spread across ten channels is ten unfinished pieces."},
   tool:{n:"Tool / toolkit / system", sk:"ux,cd", a:[2,4,5,3,4], learn:2, c:"Make it usable by someone else: hand it to a real user group and document what they made with it."}
 };
@@ -562,6 +606,8 @@ CATS.forEach(([fi,name,desc,sk,fm,src,str])=>{
     c.children.push({id:uid("a-"+slug(n)), name:n, fi, medium:m, maturity:+mt, themes:tg.split(","), skills:c.skills, formats:c.formats, src, added:!!src});
   });
 });
+{ const ORD=["3D Visualization and CGI","3D Modeling and Asset Creation","Game Design","Game UI and Visual Design","Procedural and Generative 3D","Real-time 3D and Virtual Production","Creative Coding and Generative Design","Digital Fabrication"];
+  tree.children[9].children.sort((x,y)=>ORD.indexOf(x.name)-ORD.indexOf(y.name)); }
 const root = d3.hierarchy(tree).sum(d=>d.children?0:1);
 const byId = new Map();
 root.each(n=>{ byId.set(n.data.id,n); n.idx = n.parent? n.parent.children.indexOf(n):0; });
@@ -775,9 +821,9 @@ const CLUSTERS = {
 };
 const OVERLAYS = {none:"None", discipline:"Discipline", kindred:"Kindred", web:"Theme web"};
 const constel = {
-  cluster: store.get("gd-cluster")||"field", overlay: store.get("gd-overlay")||"kindred", markNew:true, hover:null, t:d3.zoomIdentity,
+  cluster: store.get("gd-cluster")||"field", overlay: store.get("gd-overlay")||"kindred", markNew:true, hover:null, t:d3.zoomIdentity, focus:null, mouse:null, wantFocus:false,
   build(){
-    const {w,h}=stageSize(); this.w=w; this.h=h;
+    const {w,h}=stageSize(); this.w=w; this.h=h; this.focus=null; this.anim&&this.anim.stop();
     const host=d3.select("#v-constel").html("");
     const dpr=Math.min(2,window.devicePixelRatio||1); this.dpr=dpr;
     const cv=host.append("canvas").attr("width",Math.round(w*dpr)).attr("height",Math.round(h*dpr)).style("width",w+"px").style("height",h+"px").node();
@@ -785,30 +831,59 @@ const constel = {
     const ctl=host.append("div").attr("class","cctl");
     ctl.append("h4").text("Cluster by");
     const g1=ctl.append("div").attr("class","grid");
-    Object.entries(CLUSTERS).forEach(([k,c])=>g1.append("button").attr("data-k",k).text(c.n).on("click",()=>{ this.cluster=k; store.set("gd-cluster",k); this.layout(); this.ctlState(); }));
+    Object.entries(CLUSTERS).forEach(([k,c])=>g1.append("button").attr("data-k",k).text(c.n).on("click",()=>{ this.cluster=k; store.set("gd-cluster",k); if(this.focus) this.exitFocus(true); this.layout(); this.ctlState(); }));
     ctl.append("h4").text("Overlay connections");
     const g2=ctl.append("div").attr("class","grid");
     Object.entries(OVERLAYS).forEach(([k,n])=>g2.append("button").attr("data-o",k).text(n).on("click",()=>{ this.overlay=k; store.set("gd-overlay",k); this.makeLinks(); this.ctlState(); this.draw(); }));
     const lb=ctl.append("label"); lb.append("input").attr("type","checkbox").property("checked",this.markNew).on("change",e=>{ this.markNew=e.target.checked; this.draw(); });
     lb.append("span").html(`Ring the <span style="color:${ACC}">researched additions</span>`);
-    ctl.append("div").attr("class","hint").text("drag · scroll to zoom · click a node");
+    this.relBtn=ctl.append("button").attr("class","btn").style("margin-top","10px").style("width","100%").style("display","none").text("Release dragged nodes").on("click",()=>{ this.nodes.forEach(n=>{n.fx=n.fy=null;}); this.relBtn.style("display","none"); this.sim.alpha(.4).restart(); });
+    ctl.append("div").attr("class","hint").html("click a node to centre it · click empty space to return<br>drag a node to move it · scroll to zoom");
     this.ctlEl=ctl; this.ctlState();
+    // compass dock
+    this.dock=host.append("div").attr("class","cdock");
+    this.renderDock();
     if(!this.nodes) this.nodes = apps.map(a=>({a, r:4.3, x:w/2+(Math.random()-.5)*40, y:h/2+(Math.random()-.5)*40}));
+    const known=new Set(this.nodes.map(n=>n.a)); apps.forEach(a=>{ if(!known.has(a)) this.nodes.push({a,r:4.3,x:w/2,y:h/2}); });
     this.zoomB = d3.zoom().scaleExtent([.35,7]).on("zoom",e=>{ this.t=e.transform; this.draw(); });
-    d3.select(cv).call(this.zoomB).call(this.zoomB.transform,this.t)
-      .on("pointermove",e=>{ const n=this.pick(e); if(n!==this.hover){ this.hover=n; n?showTip(n.a,e):hideTip(); cv.style.cursor=n?"pointer":""; this.draw(); if(n) bg.focus(FC[n.a.data.fi]); } else if(n) moveTip(e); })
-      .on("pointerleave",()=>{ this.hover=null; hideTip(); this.draw(); })
-      .on("click",e=>{ const n=this.pick(e); if(n) select(n.a); })
-      .on("dblclick.zoom",null);
+    const self=this;
+    const drag = d3.drag().container(cv)
+      .subject(e=>{ if(self.focus) return null; const n=self.pickXY(e.x,e.y); return n?{n,x:e.x,y:e.y}:null; })
+      .on("start",e=>{ const n=e.subject.n; self.dragging=n; self.moved=false; self.sim.alphaTarget(.15).restart(); n.fx=n.x; n.fy=n.y; hideTip(); })
+      .on("drag",e=>{ const n=e.subject.n; self.moved=true; const [wx,wy]=self.t.invert([e.x,e.y]); n.fx=wx; n.fy=wy; self.dock.classed("hot", self.overDock(e.sourceEvent)); self.draw(); })
+      .on("end",e=>{ const n=e.subject.n; self.sim.alphaTarget(0); self.dragging=null;
+        if(self.overDock(e.sourceEvent)){ n.fx=n.fy=null; if(!compass.st.pinned.includes(n.a.data.id)) compass.togglePin(n.a); self.renderDock(); }
+        else if(self.moved) self.relBtn.style("display",null);
+        else { n.fx=n.fy=null; }
+        self.dock.classed("hot",false); self.draw(); });
+    d3.select(cv).call(drag).call(this.zoomB).call(this.zoomB.transform,this.t)
+      .on("dblclick.zoom",null)
+      .on("pointermove",e=>{ const [mx,my]=d3.pointer(e,cv); this.mouse=[mx,my]; if(this.dragging) return; const n=this.pick(e);
+        if(n!==this.hover){ this.hover=n; n?showTip(n.a,e):hideTip(); cv.style.cursor=n?"pointer":""; if(n) bg.focus(FC[n.a.data.fi]); } else if(n) moveTip(e);
+        this.draw(); })
+      .on("pointerleave",()=>{ this.hover=null; this.mouse=null; hideTip(); this.draw(); })
+      .on("click",e=>{ if(e.defaultPrevented) return; const n=this.pick(e);
+        if(n){ this.wantFocus=true; hideTip(); select(n.a); }
+        else if(this.focus){ this.exitFocus(); } });
     this.makeLinks(); this.layout();
+  },
+  overDock(ev){ if(!ev||!this.dock) return false; const r=this.dock.node().getBoundingClientRect(); const x=ev.clientX, y=ev.clientY; return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; },
+  renderDock(){
+    if(!this.dock) return; const pins=compass.pinnedApps(), d=this.dock.html("");
+    d.append("div").attr("class","dk").html(`<b>Compass shortlist</b><span>drag a node here</span>`);
+    const c=d.append("div").attr("class","dchips");
+    if(!pins.length) c.append("span").attr("class","dempty").text("Nothing pinned yet");
+    pins.forEach(a=>c.append("button").attr("class","dchip").html(`<i style="background:${FC[a.data.fi]}"></i>${esc(a.data.name)}`).on("click",()=>{ this.wantFocus=true; select(a); }));
+    if(pins.length) d.append("button").attr("class","dopen").text("Open compass →").on("click",()=>setView("compass"));
   },
   ctlState(){ if(!this.ctlEl) return;
     this.ctlEl.selectAll("[data-k]").classed("on",function(){return this.dataset.k===constel.cluster;});
     this.ctlEl.selectAll("[data-o]").classed("on",function(){return this.dataset.o===constel.overlay;}); },
+  center(){ return this.focus ? [this.w/2, this.h/2+6] : [this.w/2-(this.w>900?110:0), this.h/2+14]; },
   layout(){
     const C=CLUSTERS[this.cluster], keys=C.order().filter(k=>apps.some(a=>C.key(a)===k));
-    const {w,h}=this, cx=w/2-60, cy=h/2+12, m=Math.min(w-140,h);
-    const ringR = keys.length<=3 ? m*.2 : keys.length<=6 ? m*.27 : keys.length<=13 ? m*.32 : m*.38;
+    const {w,h}=this, [cx,cy]=this.center(), m=Math.min(w-(w>900?260:40),h);
+    const ringR = keys.length<=3 ? m*.2 : keys.length<=6 ? m*.27 : keys.length<=14 ? m*.33 : m*.39;
     this.centers=new Map();
     keys.forEach((k,i)=>{ const a=i/keys.length*2*Math.PI - Math.PI/2 + (keys.length<=3?Math.PI/6:0); this.centers.set(k,{k, x:cx+ringR*Math.cos(a), y:cy+ringR*Math.sin(a), a}); });
     this.keyOf = n => C.key(n.a);
@@ -816,12 +891,12 @@ const constel = {
     const sim = d3.forceSimulation(this.nodes)
       .force("x", d3.forceX(n=>this.centers.get(this.keyOf(n)).x).strength(.13))
       .force("y", d3.forceY(n=>this.centers.get(this.keyOf(n)).y).strength(.13))
-      .force("collide", d3.forceCollide(n=>n.r+1.8).iterations(2))
+      .force("collide", d3.forceCollide(n=>n.r+2).iterations(2))
       .force("charge", d3.forceManyBody().strength(-5).distanceMax(80))
       .alpha(.9).alphaDecay(.028);
     this.sim=sim;
     if(REDUCED){ sim.stop(); for(let i=0;i<260;i++) sim.tick(); this.draw(); }
-    else sim.on("tick",()=>this.draw());
+    else sim.on("tick",()=>{ if(!this.focus) this.draw(); });
   },
   makeLinks(){
     const L=[];
@@ -830,22 +905,64 @@ const constel = {
       const min=this.overlay==="kindred"?2:1;
       for(let i=0;i<apps.length;i++) for(let j=i+1;j<apps.length;j++){
         const A=apps[i].data.themes, B=apps[j].data.themes; let s=0; for(const t of A) if(B.includes(t)) s++;
-        if(s>=min && (this.overlay==="web"||A.length>=2||B.length>=2)) L.push([apps[i],apps[j]]);
+        if(s>=min) L.push([apps[i],apps[j]]);
       }
     }
     this.links=L;
     this.nb=new Map(apps.map(a=>[a,new Set()]));
-    const kin = (this.overlay==="none") ? (()=>{ const K=[]; for(let i=0;i<apps.length;i++) for(let j=i+1;j<apps.length;j++){ const A=apps[i].data.themes,B=apps[j].data.themes; if(A.filter(t=>B.includes(t)).length>=2) K.push([apps[i],apps[j]]); } return K; })() : L;
-    kin.forEach(([a,b])=>{ this.nb.get(a).add(b); this.nb.get(b).add(a); });
+    const src = this.overlay==="none"||this.overlay==="discipline" ? (()=>{ const K=[]; for(let i=0;i<apps.length;i++) for(let j=i+1;j<apps.length;j++){ const A=apps[i].data.themes,B=apps[j].data.themes; if(A.filter(t=>B.includes(t)).length>=2) K.push([apps[i],apps[j]]); } return K; })() : L;
+    src.forEach(([a,b])=>{ this.nb.get(a).add(b); this.nb.get(b).add(a); });
   },
-  pick(e){
-    const [mx,my]=d3.pointer(e,this.cv), [x,y]=this.t.invert([mx,my]);
-    let best=null, bd=(8/this.t.k)**2;
-    for(const n of this.nodes){ const d=(n.x-x)**2+(n.y-y)**2; if(d<bd){ bd=d; best=n; } }
-    return best;
+  pickXY(mx,my){
+    const [x,y]=this.t.invert([mx,my]);
+    let best=null, bd=(9/this.t.k)**2;
+    for(const n of this.nodes){ const rr=(n.dr||n.r)+3; const d=(n.x-x)**2+(n.y-y)**2; if(d<Math.max(bd,(rr)**2) && d<(best?best.d:Infinity)){ best={n,d}; } }
+    return best?best.n:null;
   },
+  pick(e){ const [mx,my]=d3.pointer(e,this.cv); return this.pickXY(mx,my); },
+
+  /* ---------- focus mode: the clicked application in the centre, its relations on rings ---------- */
+  kin(a){
+    return apps.filter(o=>o!==a && o.parent!==a.parent).map(o=>{ const sh=o.data.themes.filter(k=>a.data.themes.includes(k));
+      return {o, sh, s:sh.length + (o.data.medium===a.data.medium?.3:0) + (o.data.maturity===a.data.maturity?.2:0)}; })
+      .filter(x=>x.sh.length).sort((x,y)=>y.s-x.s || x.o.data.fi-y.o.data.fi);
+  },
+  enterFocus(a){
+    const {w,h}=this, cx=w/2, cy=h/2+6;
+    if(!this.focus){ this.sim.stop(); this.nodes.forEach(n=>{ n.hx=n.x; n.hy=n.y; }); }
+    this.ctlEl.style("display","none");
+    d3.select(this.cv).transition().duration(REDUCED?0:600).call(this.zoomB.transform,d3.zoomIdentity);
+    const m=Math.min(w,h);
+    const R2=Math.max(150, Math.min(m*.37, cx-190, cy-46, h-cy-46)), R1=Math.max(80, Math.min(m*.17, R2*.45));
+    const sib=a.parent.children.filter(x=>x!==a);
+    const maxK=Math.max(8,Math.min(22,Math.floor(2*Math.PI*R2/66)));
+    const kin=this.kin(a).slice(0,maxK);
+    const tgt=new Map(); tgt.set(a,[cx,cy,9]);
+    sib.forEach((x,i)=>{ const ang=(i+.5)/sib.length*2*Math.PI - Math.PI/2; tgt.set(x,[cx+R1*Math.cos(ang), cy+R1*Math.sin(ang), 6]); });
+    kin.forEach(({o},i)=>{ const ang=(i+.5)/kin.length*2*Math.PI - Math.PI/2; tgt.set(o,[cx+R2*Math.cos(ang), cy+R2*Math.sin(ang), 5.5]); });
+    const far=Math.max(w,h)*.9;
+    this.nodes.forEach(n=>{ if(!tgt.has(n.a)){ const dx=n.hx-cx, dy=n.hy-cy, d=Math.hypot(dx,dy)||1; tgt.set(n.a,[cx+dx/d*Math.max(far,d*1.6), cy+dy/d*Math.max(far,d*1.6), 2.5]); } });
+    this.focus={a, sib:new Set(sib), kin:new Map(kin.map(k=>[k.o,k])), R1, R2, cx, cy};
+    this.animateTo(n=>tgt.get(n.a));
+  },
+  exitFocus(instant){
+    if(!this.focus) return;
+    const done=()=>{ this.focus=null; this.nodes.forEach(n=>{ n.dr=null; }); this.ctlEl&&this.ctlEl.style("display",null); this.draw(); };
+    if(instant){ this.anim&&this.anim.stop(); this.nodes.forEach(n=>{ n.x=n.hx; n.y=n.hy; }); done(); return; }
+    this.focus.leaving=true;
+    this.animateTo(n=>[n.hx,n.hy,n.r], done);
+  },
+  animateTo(target, after){
+    this.anim&&this.anim.stop();
+    const from=this.nodes.map(n=>[n.x,n.y,n.dr||n.r]), to=this.nodes.map(target), dur=REDUCED?1:750;
+    this.anim=d3.timer(el=>{ const t=d3.easeCubicInOut(Math.min(1,el/dur));
+      this.nodes.forEach((n,i)=>{ n.x=from[i][0]+(to[i][0]-from[i][0])*t; n.y=from[i][1]+(to[i][1]-from[i][1])*t; n.dr=from[i][2]+(to[i][2]-from[i][2])*t; });
+      this.draw(); if(t>=1){ this.anim.stop(); after&&after(); } });
+  },
+
   draw(){
     if(!this.ctx||!this.links||!this.centers) return;
+    if(this.focus && !this.focus.leaving) return this.drawFocus();
     const {ctx,w,h,dpr,t}=this, f=filtered(), sel=S.sel;
     const nodeOf = new Map(this.nodes.map(n=>[n.a,n]));
     let focus=null, ring=null;
@@ -854,76 +971,150 @@ const constel = {
     else if(sel.depth>0){ focus=new Set(sel.leaves()); ring=new Set(); }
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
     ctx.save(); ctx.translate(t.x,t.y); ctx.scale(t.k,t.k);
-    // links
-    const base = this.overlay==="web" ? .035 : this.overlay==="kindred" ? .09 : .16;
+    const base = this.overlay==="web" ? .03 : this.overlay==="kindred" ? .08 : .16;
     ctx.lineWidth=.7/t.k;
     for(const [a,b] of this.links){
       const A=nodeOf.get(a), B=nodeOf.get(b);
       const hot = focus && (focus.has(a)||focus.has(b));
-      let al = hot ? .75 : (focus ? base*.25 : base);
+      let al = hot ? .7 : (focus ? base*.25 : base);
       if(f && (!isActive(a)||!isActive(b))) al*=.2;
       if(al<.006) continue;
       ctx.globalAlpha=al; ctx.strokeStyle=leafColor(hot&&focus.has(b)?b:a);
       ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
     }
-    if(focus && this.overlay==="none" && ring){ ctx.lineWidth=.9/t.k; for(const a of focus) for(const b of (this.nb.get(a)||[])){ const A=nodeOf.get(a),B=nodeOf.get(b); ctx.globalAlpha=.6; ctx.strokeStyle=leafColor(b); ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); } }
-    // nodes
+    if(focus && (this.overlay==="none"||this.overlay==="discipline") && ring){ ctx.lineWidth=.9/t.k; for(const a of focus) for(const b of (this.nb.get(a)||[])){ const A=nodeOf.get(a),B=nodeOf.get(b); ctx.globalAlpha=.55; ctx.strokeStyle=leafColor(b); ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); } }
     for(const n of this.nodes){
-      const a=n.a; let al=1;
+      const a=n.a, r=n.dr||n.r; let al=1;
       if(f && !isActive(a)) al=.12;
       else if(focus && !focus.has(a) && !(ring&&ring.has(a))) al=.22;
       ctx.globalAlpha=al; ctx.fillStyle=leafColor(a);
-      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,2*Math.PI); ctx.fill();
-      if(this.markNew && a.data.added){ ctx.globalAlpha=al*.85; ctx.strokeStyle=ACC; ctx.lineWidth=1/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,n.r+2.2,0,2*Math.PI); ctx.stroke(); }
-      if(a===sel || (this.hover&&a===this.hover.a)){ ctx.globalAlpha=1; ctx.strokeStyle="#fff"; ctx.lineWidth=2/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,n.r+3.5,0,2*Math.PI); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(n.x,n.y,r,0,2*Math.PI); ctx.fill();
+      if(this.markNew && a.data.added){ ctx.globalAlpha=al*.8; ctx.strokeStyle=ACC; ctx.lineWidth=1/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,r+2.2,0,2*Math.PI); ctx.stroke(); }
+      if(n.fx!=null){ ctx.globalAlpha=al; ctx.strokeStyle="#fff"; ctx.lineWidth=1/t.k; ctx.setLineDash([2/t.k,2/t.k]); ctx.beginPath(); ctx.arc(n.x,n.y,r+4.5,0,2*Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+      if(a===sel || (this.hover&&a===this.hover.a)){ ctx.globalAlpha=1; ctx.strokeStyle="#fff"; ctx.lineWidth=2/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,r+3.5,0,2*Math.PI); ctx.stroke(); }
     }
     ctx.restore(); ctx.globalAlpha=1;
-    // cluster labels (screen space)
-    const C=CLUSTERS[this.cluster], groups=d3.group(this.nodes,this.keyOf);
-    const big = groups.size<=13;
+    if(this.focus) return;   // leaving animation: no labels
+    // cluster labels
+    const C=CLUSTERS[this.cluster], groups=d3.group(this.nodes,this.keyOf), big=groups.size<=14, [cx,cy]=this.center();
     ctx.textBaseline="middle";
-    const {w:W,h:H}=this, cx=W/2-60, cy=H/2+12;
     for(const [k,ns] of groups){
       const mx=d3.mean(ns,n=>n.x), my=d3.mean(ns,n=>n.y), rr=d3.max(ns,n=>Math.hypot(n.x-mx,n.y-my))+10;
       const ang=Math.atan2(my-cy,mx-cx), lx=mx+Math.cos(ang)*rr, ly=my+Math.sin(ang)*rr;
-      const [sx,sy]=t.apply([lx,ly]);
-      const right=Math.cos(ang)>=0; ctx.textAlign = Math.abs(Math.cos(ang))<.3 ? "center" : right ? "left":"right";
-      const off = Math.abs(Math.cos(ang))<.3 ? 0 : (right?6:-6);
-      const act = !f || ns.some(n=>isActive(n.a));
-      ctx.globalAlpha = act ? 1 : .3;
-      ctx.font=`600 ${big?12.5:10}px "Inter Tight", system-ui, sans-serif`;
-      const lab = big ? C.label(k) : fit(C.label(k),130,10,600)||"";
-      ctx.lineWidth=4; ctx.strokeStyle=INK; ctx.strokeText(lab,sx+off,sy+(Math.sin(ang)>.3?6:Math.sin(ang)<-.3?-6:0));
-      ctx.fillStyle=C.color(k); ctx.fillText(lab,sx+off,sy+(Math.sin(ang)>.3?6:Math.sin(ang)<-.3?-6:0));
-      if(big){ ctx.font=`400 9.5px "IBM Plex Mono", monospace`; ctx.fillStyle="#8d929e"; ctx.strokeText(ns.length+" applications",sx+off,sy+(Math.sin(ang)>.3?20:Math.sin(ang)<-.3?8:14)); ctx.fillText(ns.length+" applications",sx+off,sy+(Math.sin(ang)>.3?20:Math.sin(ang)<-.3?8:14)); }
+      const [sx,sy]=t.apply([lx,ly]); const c=Math.cos(ang), s=Math.sin(ang);
+      ctx.textAlign = Math.abs(c)<.3 ? "center" : c>0 ? "left":"right";
+      const ox = Math.abs(c)<.3 ? 0 : (c>0?6:-6), oy = s>.3?7:s<-.3?-7:0;
+      ctx.globalAlpha = (!f || ns.some(n=>isActive(n.a))) ? 1 : .3;
+      const lab = big ? C.label(k) : fit(C.label(k),130,10.5,600)||"";
+      ctx.font=`600 ${big?13:10.5}px "Inter Tight", system-ui, sans-serif`;
+      halo(ctx,lab,sx+ox,sy+oy,C.color(k));
+      if(big){ ctx.font=`400 9.5px "IBM Plex Mono", monospace`; halo(ctx,ns.length+" applications",sx+ox,sy+oy+(s<-.3?-14:14),"#8d929e"); }
     }
-    // node labels
-    let lab=[];
-    if(t.k>2.1) lab=this.nodes;
-    else {
-      const s=new Set();
-      if(this.hover) s.add(this.hover.a);
-      if(sel.depth===3) s.add(sel);
-      if(focus && focus.size<=12) focus.forEach(a=>s.add(a));
-      if(ring && ring.size<=16) ring.forEach(a=>s.add(a));
-      if(S.q){ const m=apps.filter(a=>isActive(a)); if(m.length<=30) m.forEach(a=>s.add(a)); }
-      lab=this.nodes.filter(n=>s.has(n.a));
-    }
-    ctx.textAlign="left"; ctx.font=`500 11px "Inter Tight", system-ui, sans-serif`;
-    const isStr=n=>(this.hover&&n.a===this.hover.a)||n.a===sel; lab=[...lab].sort((x,y)=>isStr(y)-isStr(x)); const boxes=[];
+    // node labels with collision; strong ones first
+    const s=new Set();
+    if(sel.depth===3) s.add(sel);
+    if(focus && focus.size<=12) focus.forEach(a=>s.add(a));
+    if(ring && ring.size<=16) ring.forEach(a=>s.add(a));
+    if(S.q){ const m=apps.filter(a=>isActive(a)); if(m.length<=30) m.forEach(a=>s.add(a)); }
+    let lab = t.k>2.1 ? this.nodes : this.nodes.filter(n=>s.has(n.a));
+    // lens: excentric labels around the pointer when the area is crowded
+    const lens=this.lensNodes();
+    if(lens.length>=2){ const L=new Set(lens.map(n=>n.a)); lab=lab.filter(n=>!L.has(n.a)); }
+    const isStr=n=>(this.hover&&n.a===this.hover.a)||n.a===sel;
+    lab=[...lab].sort((x,y)=>isStr(y)-isStr(x));
+    const boxes=[]; ctx.textAlign="left";
     for(const n of lab){
-      { const [bx,by]=t.apply([n.x,n.y]), bw=textW(n.a.data.name,isStr(n)?12:10.5,isStr(n)?600:500), x0=bx+n.r*t.k+5, b={x0,x1:x0+bw,y0:by-7,y1:by+7};
-        if(boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)) continue; boxes.push(b); }
-      const [sx,sy]=t.apply([n.x,n.y]); if(sx<-50||sx>W+50||sy<-20||sy>H+20) continue;
-      const strong = (this.hover&&n.a===this.hover.a)||n.a===sel;
-      ctx.globalAlpha = strong?1:.88; ctx.font=`${strong?600:500} ${strong?12:10.5}px "Inter Tight", system-ui, sans-serif`;
-      ctx.lineWidth=4; ctx.strokeStyle=INK; ctx.strokeText(n.a.data.name,sx+n.r*t.k+5,sy);
-      ctx.fillStyle="#fff"; ctx.fillText(n.a.data.name,sx+n.r*t.k+5,sy);
+      const [bx,by]=t.apply([n.x,n.y]); if(bx<-50||bx>w+50||by<-20||by>h+20) continue;
+      const st=isStr(n), fs=st?12.5:11, wt=st?600:500, tw=textW(n.a.data.name,fs,wt), x0=bx+(n.dr||n.r)*t.k+6;
+      const b={x0:x0-2,x1:x0+tw+2,y0:by-fs*.62,y1:by+fs*.62};
+      if(boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)) continue; boxes.push(b);
+      ctx.font=`${wt} ${fs}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=st?1:.9;
+      halo(ctx,n.a.data.name,x0,by,"#fff");
     }
+    if(lens.length>=2){ hideTip(); this.drawLens(lens); }
+    else if(this.hover && !s.has(this.hover.a) && t.k<=2.1){ const [bx,by]=t.apply([this.hover.x,this.hover.y]); ctx.font=`600 12.5px "Inter Tight", system-ui, sans-serif`; halo(ctx,this.hover.a.data.name,bx+this.hover.r*t.k+6,by,"#fff"); }
     ctx.globalAlpha=1;
   },
-  update(){ this.draw(); }, sync(){ this.draw(); }, recolor(){ this.draw(); }
+  lensNodes(){
+    if(!this.mouse || this.dragging || this.t.k>2.1) return [];
+    const [mx,my]=this.mouse, R=44, out=[];
+    for(const n of this.nodes){ const [sx,sy]=this.t.apply([n.x,n.y]); const d=Math.hypot(sx-mx,sy-my); if(d<=R) out.push({n,sx,sy,d}); }
+    out.sort((a,b)=>a.d-b.d); return out.slice(0,14).map(o=>Object.assign(o.n,{_sx:o.sx,_sy:o.sy}));
+  },
+  drawLens(L){
+    const {ctx,w}=this, [mx,my]=this.mouse, R=44, right = mx < w-300, lh=16;
+    ctx.globalAlpha=.5; ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(mx,my,R,0,2*Math.PI); ctx.stroke();
+    const items=[...L].sort((a,b)=>a._sy-b._sy), top=my-(items.length-1)*lh/2, lx= right? mx+R+26 : mx-R-26;
+    items.forEach((n,i)=>{
+      const ly=top+i*lh, st=this.hover&&n.a===this.hover.a;
+      ctx.globalAlpha=.45; ctx.strokeStyle=leafColor(n.a); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(n._sx,n._sy); ctx.lineTo(right? mx+R+6 : mx-R-6, ly); ctx.lineTo(right? lx-4 : lx+4, ly); ctx.stroke();
+      ctx.globalAlpha=1; ctx.textAlign=right?"left":"right"; ctx.textBaseline="middle";
+      ctx.font=`${st?600:500} ${st?12.5:11.5}px "Inter Tight", system-ui, sans-serif`;
+      halo(ctx,n.a.data.name,lx,ly,st?"#fff":"#dfe2e8");
+    });
+    ctx.textAlign="left";
+  },
+  drawFocus(){
+    const {ctx,w,h,dpr,t}=this, F=this.focus, a=F.a, f=filtered();
+    const nodeOf=new Map(this.nodes.map(n=>[n.a,n])), C=nodeOf.get(a);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    ctx.save(); ctx.translate(t.x,t.y); ctx.scale(t.k,t.k);
+    // ring guides
+    ctx.lineWidth=1/t.k; ctx.strokeStyle="#fff";
+    [[F.R1,"SAME DISCIPLINE · "+a.parent.data.name.toUpperCase()],[F.R2,"KINDRED ACROSS FIELDS · SHARED THEMES"]].forEach(([r,l])=>{
+      ctx.globalAlpha=.09; ctx.setLineDash([3/t.k,5/t.k]); ctx.beginPath(); ctx.arc(F.cx,F.cy,r,0,2*Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    });
+    // spokes
+    for(const n of this.nodes){
+      const rel = F.sib.has(n.a) ? 1 : F.kin.has(n.a) ? 2 : 0; if(!rel) continue;
+      ctx.globalAlpha = rel===1 ? .55 : .18+.12*F.kin.get(n.a).sh.length; ctx.strokeStyle=leafColor(n.a); ctx.lineWidth=(rel===1?1.3:1)/t.k;
+      ctx.beginPath(); ctx.moveTo(C.x,C.y); ctx.lineTo(n.x,n.y); ctx.stroke();
+    }
+    for(const n of this.nodes){
+      const rel = n.a===a ? 3 : F.sib.has(n.a) ? 1 : F.kin.has(n.a) ? 2 : 0, r=n.dr||n.r;
+      ctx.globalAlpha = rel ? ((f&&!isActive(n.a))?.35:1) : .06; ctx.fillStyle=leafColor(n.a);
+      ctx.beginPath(); ctx.arc(n.x,n.y,r,0,2*Math.PI); ctx.fill();
+      if(rel && this.markNew && n.a.data.added){ ctx.globalAlpha=.8; ctx.strokeStyle=ACC; ctx.lineWidth=1/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,r+2.4,0,2*Math.PI); ctx.stroke(); }
+      if(rel===3 || (this.hover&&this.hover.a===n.a)){ ctx.globalAlpha=1; ctx.strokeStyle="#fff"; ctx.lineWidth=2/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,r+4,0,2*Math.PI); ctx.stroke(); }
+    }
+    ctx.restore();
+    // labels (screen space)
+    ctx.textBaseline="middle";
+    const [ccx,ccy]=t.apply([F.cx,F.cy]);
+    ctx.textAlign="center"; ctx.globalAlpha=.55; ctx.font=`500 9.5px "IBM Plex Mono", monospace`;
+    halo(ctx,"SAME DISCIPLINE",ccx,ccy-F.R1*t.k-12,"#8d929e");
+    halo(ctx,"KINDRED ACROSS FIELDS · SHARED THEMES",ccx,ccy-F.R2*t.k-14,"#8d929e");
+    ctx.globalAlpha=1;
+    const [sx,sy]=t.apply([C.x,C.y]);
+    ctx.font=`600 19px "Inter Tight", system-ui, sans-serif`; halo(ctx,a.data.name,sx,sy+28,"#fff",5);
+    ctx.font=`400 10px "IBM Plex Mono", monospace`; halo(ctx,pathOf(a).toUpperCase(),sx,sy+48,FC[a.data.fi],5);
+    for(const n of this.nodes){
+      const rel = F.sib.has(n.a) ? 1 : F.kin.has(n.a) ? 2 : 0; if(!rel) continue;
+      const [px,py]=t.apply([n.x,n.y]), ang=Math.atan2(n.y-F.cy,n.x-F.cx), c=Math.cos(ang), s=Math.sin(ang);
+      const st=this.hover&&this.hover.a===n.a, fs=st?13:(rel===1?12:11.5), wt=st||rel===1?600:500, off=(n.dr||n.r)*t.k+8;
+      let x=px+c*off, y=py+s*off; ctx.textAlign = Math.abs(c)<.25 ? "center" : c>0 ? "left" : "right";
+      if(Math.abs(c)<.25) y+= s>0? 6 : -6;
+      ctx.font=`${wt} ${fs}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=1;
+      halo(ctx,n.a.data.name,x,y,"#fff");
+      if(rel===2){ ctx.font=`400 9.5px "IBM Plex Mono", monospace`; ctx.globalAlpha=.85;
+        halo(ctx,F.kin.get(n.a).sh.map(k=>THEMES[k]).join(" + "),x,y+(Math.abs(c)<.25&&s<0?-13:13),leafColor(n.a)); }
+    }
+    ctx.textAlign="center"; ctx.globalAlpha=.6; ctx.font=`400 10px "IBM Plex Mono", monospace`;
+    halo(ctx,"click a node to move the centre · click empty space to return",ccx,h-22,"#8d929e");
+    ctx.globalAlpha=1; ctx.textAlign="left";
+  },
+  update(){ this.draw(); this.renderDock(); },
+  sync(){
+    const s=S.sel;
+    if(s.depth===3 && (this.focus || this.wantFocus)) this.enterFocus(s);
+    else if(s.depth!==3 && this.focus) this.exitFocus();
+    else this.draw();
+    this.wantFocus=false; this.renderDock();
+  },
+  recolor(){ this.draw(); }
 };
+function halo(ctx,text,x,y,fill,sw){ ctx.lineWidth=sw||4; ctx.lineJoin="round"; ctx.strokeStyle=INK; ctx.strokeText(text,x,y); ctx.fillStyle=fill; ctx.fillText(text,x,y); }
 
 /* =========================================================
    VIEW 3 — THREADS  (radial bundle: applications ↔ themes)
@@ -933,7 +1124,7 @@ const threads = {
   build(){
     const {w,h}=stageSize(); const host=d3.select("#v-threads").html("");
     const R = Math.max(130, Math.min(w,h)/2 - 120); this.R=R;
-    const svg=host.append("svg").attr("width",w).attr("height",h).attr("viewBox",[-w/2,-h/2+6,w,h]); this.svg=svg;
+    const svg=host.append("svg").attr("width",w).attr("height",h).attr("viewBox",[-w/2,-h/2+6,w,h]); this.svg=svg; const zg=svg.append("g"); this.zg=zg;
     let u=0, prev=null;
     apps.forEach(a=>{ if(prev){ if(prev.parent.parent!==a.parent.parent) u+=3; else if(prev.parent!==a.parent) u+=1.2; } a.tu=u; u+=1; prev=a; });
     const total=u+3, step=2*Math.PI/total; this.step=step;
@@ -946,7 +1137,7 @@ const threads = {
     const Ri=R*.3; this.hubs = ord.map((o,i)=>({k:o.k, a:off+i/ord.length*2*Math.PI, n:themeMembers[o.k].length}));
     this.hubs.forEach(hb=>{ [hb.x,hb.y]=P(Ri,hb.a); hb.r=3.5+Math.sqrt(hb.n)*1.25; });
     const hubBy = Object.fromEntries(this.hubs.map(hb=>[hb.k,hb]));
-    const bandArc=d3.arc(), bands=svg.append("g");
+    const bandArc=d3.arc(), bands=zg.append("g");
     root.children.forEach(f=>{ const L=f.leaves();
       bands.append("path").attr("fill",FC[f.data.fi]).attr("opacity",.9)
         .attr("d",bandArc({innerRadius:R-15,outerRadius:R-12,startAngle:L[0].ta-step*.5,endAngle:L[L.length-1].ta+step*.5})); });
@@ -955,29 +1146,29 @@ const threads = {
         .attr("d",bandArc({innerRadius:R-9,outerRadius:R-7,startAngle:L[0].ta-step*.4,endAngle:L[L.length-1].ta+step*.4})); });
     const line=d3.line().curve(d3.curveBundle.beta(.86));
     const E=[]; apps.forEach(a=>a.data.themes.forEach(k=>E.push({a,k})));
-    this.edges = svg.append("g").selectAll("path").data(E).join("path").attr("class","edge")
+    this.edges = zg.append("g").selectAll("path").data(E).join("path").attr("class","edge")
       .attr("d",e=>{ const hb=hubBy[e.k]; return line([P(R-4,e.a.ta), P(R*.72,e.a.parent.ta), P(Ri*1.6,hb.a), [hb.x,hb.y]]); });
     // discipline labels on the rim
-    this.catLabels = svg.append("g").selectAll("text").data(cats).join("text").attr("class","t-cat").attr("dy","0.32em")
+    this.catLabels = zg.append("g").selectAll("text").data(cats).join("text").attr("class","t-cat").attr("dy","0.32em")
       .attr("transform",c=>{ const deg=c.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+10},0) ${c.ta>Math.PI?"rotate(180)":""}`; })
       .attr("text-anchor",c=>c.ta>Math.PI?"end":"start").attr("fill",c=>mix(FC[c.data.fi],"#fff",.35))
       .text(c=>fit(c.data.name,118,9.5,500));
-    const ag = svg.append("g").selectAll("g").data(apps).join("g")
+    const ag = zg.append("g").selectAll("g").data(apps).join("g")
       .on("pointerenter",(e,a)=>{ this.hover={app:a}; showTip(a,e); this.update(); bg.focus(FC[a.data.fi]); })
       .on("pointermove",moveTip)
       .on("pointerleave",()=>{ this.hover={}; hideTip(); this.update(); bg.focus(colorOf(S.sel)); })
       .on("click",(e,a)=>select(a));
-    ag.append("circle").attr("r",7).attr("fill","transparent").attr("cx",a=>P(R,a.ta)[0]).attr("cy",a=>P(R,a.ta)[1]);
+    ag.append("circle").attr("r",9).attr("fill","transparent").attr("cx",a=>P(R,a.ta)[0]).attr("cy",a=>P(R,a.ta)[1]);
     this.dots = ag.append("circle").attr("class","t-dot").attr("r",2.6).attr("cx",a=>P(R,a.ta)[0]).attr("cy",a=>P(R,a.ta)[1]).attr("pointer-events","none");
-    this.tlabels = ag.append("text").attr("class","t-label").attr("dy","0.32em").attr("pointer-events","none")
+    this.tlabels = ag.append("text").attr("class","t-label").attr("dy","0.32em")
       .attr("transform",a=>{ const deg=a.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+9},0) ${a.ta>Math.PI?"rotate(180)":""}`; })
-      .attr("text-anchor",a=>a.ta>Math.PI?"end":"start").text(a=>fit(a.data.name,118,9.5,400));
-    const hg = svg.append("g").selectAll("g").data(this.hubs).join("g").attr("class","hub")
+      .attr("text-anchor",a=>a.ta>Math.PI?"end":"start").text(a=>a.data.name);
+    const hg = zg.append("g").selectAll("g").data(this.hubs).join("g").attr("class","hub")
       .attr("transform",hb=>`translate(${hb.x},${hb.y})`)
       .on("pointerenter",(e,hb)=>{ this.hover={theme:hb.k}; this.update(); })
       .on("pointerleave",()=>{ this.hover={}; this.update(); })
       .on("click",(e,hb)=>setTheme(S.theme===hb.k?null:hb.k));
-    this.hubDots = hg.append("circle").attr("r",hb=>hb.r).attr("fill",INK).attr("stroke","#fff").attr("stroke-width",1.2);
+    this.hubDots = hg.append("circle").attr("r",hb=>hb.r).attr("fill",INK).attr("stroke","#fff").attr("stroke-width",1.2).style("vector-effect","non-scaling-stroke");
     hg.each(function(hb){
       const g=d3.select(this), [ox,oy]=P(hb.r+8,hb.a), side=Math.sin(hb.a);
       const anchor = Math.abs(side)<.35 ? "middle" : side>0 ? "start":"end";
@@ -986,6 +1177,21 @@ const threads = {
       g.append("text").attr("class","hub-count").attr("x",ox).attr("y",oy+dy+12).attr("text-anchor",anchor).text(hb.n);
     });
     this.hubG=hg;
+    const zoom=d3.zoom().scaleExtent([1,6]).on("zoom",e=>{ zg.attr("transform",e.transform); this.k=e.transform.k; this.rescale(); });
+    svg.call(zoom).on("dblclick.zoom",null).on("dblclick",()=>svg.transition().duration(REDUCED?0:500).call(zoom.transform,d3.zoomIdentity));
+    svg.on("click",e=>{ if(e.target===svg.node()){ if(S.theme) setTheme(null); if(S.sel!==root) select(root); } });
+    host.append("div").attr("class","thint").text("scroll to zoom · drag to pan · double-click to reset · click empty space to clear");
+    this.k=1; this.rescale();
+  },
+  rescale(){
+    const k=this.k||1, R=this.R;
+    this.tlabels.style("font-size",(11.5/k)+"px")
+      .attr("transform",a=>{ const deg=a.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+9/k},0) ${a.ta>Math.PI?"rotate(180)":""}`; });
+    this.catLabels.style("font-size",(10.5/k)+"px")
+      .attr("transform",c=>{ const deg=c.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+10/k},0) ${c.ta>Math.PI?"rotate(180)":""}`; });
+    this.hubG.selectAll(".hub-label").style("font-size",(12/k)+"px").style("stroke-width",(4/k)+"px");
+    this.hubG.selectAll(".hub-count").style("font-size",(10/k)+"px").style("stroke-width",(4/k)+"px");
+    this.hubDots.attr("r",hb=>hb.r/Math.pow(k,.8));
     this.update();
   },
   update(){
@@ -1007,16 +1213,18 @@ const threads = {
     this.edges.filter(e=>e.lv>=2).raise();
     const isStrong=a=>strongApps&&strongApps.has(a);
     const appOp = a => { if(f && !isActive(a)) return .12; if(!anyFocus) return 1; return isStrong(a)?1 : related.has(a)?.85 : .2; };
-    this.dots.attr("fill",a=>leafColor(a)).style("opacity",appOp).attr("r",a=>a===sel?4.5:isStrong(a)?3.6:2.6)
-      .attr("stroke",a=>a===sel?"#fff":"none").attr("stroke-width",1.4);
+    const q=1/Math.sqrt(this.k||1);
+    this.dots.attr("fill",a=>leafColor(a)).style("opacity",appOp).attr("r",a=>(a===sel?4.8:isStrong(a)?3.8:2.8)*q)
+      .attr("stroke",a=>a===sel?"#fff":"none").attr("stroke-width",1.4*q);
     // rim: discipline labels by default; application labels for the focused set (when it fits)
     const shown = new Set(); if(hv.app) shown.add(hv.app);
     if(strongApps && strongApps.size<=8) strongApps.forEach(a=>shown.add(a));
     const relList=[...related].filter(a=>!f||isActive(a)); if(two && relList.length<=26) relList.forEach(a=>shown.add(a));
     if(theme && themeMembers[theme].length<=26) themeMembers[theme].forEach(a=>shown.add(a));
     if(S.q){ const m=apps.filter(a=>isActive(a)); if(m.length<=26) m.forEach(a=>shown.add(a)); }
-    this.tlabels.style("opacity",a=>shown.has(a)?1:0).attr("font-weight",a=>isStrong(a)?600:400);
-    this.catLabels.style("opacity",c=> shown.size ? .12 : (f&&!isActive(c)?.25:.9));
+    const all = this.R*this.step*(this.k||1) >= 12.5;
+    this.tlabels.style("opacity",a=> all ? appOp(a) : (shown.has(a)?1:0)).attr("font-weight",a=>isStrong(a)?600:400).attr("pointer-events",a=>(all||shown.has(a))?"auto":"none");
+    this.catLabels.style("opacity",c=> (all||shown.size) ? 0 : (f&&!isActive(c)?.25:.9));
     this.hubG.style("opacity",hb=> anyFocus ? (focusThemes.has(hb.k)?1:.25) : 1);
     this.hubDots.attr("fill",hb=>S.theme===hb.k?"#fff":INK);
   },
@@ -1237,7 +1445,7 @@ const compass = {
     }).sort((x,y)=>y.total-x.total);
   },
   pinnedApps(){ return this.st.pinned.map(id=>byId.get(id)).filter(Boolean); },
-  togglePin(a){ const p=this.st.pinned, i=p.indexOf(a.data.id); if(i>=0) p.splice(i,1); else { p.push(a.data.id); if(p.length>3) p.shift(); } this.save(); if(built.has("compass")) this.render(); renderPanel(); },
+  togglePin(a){ const p=this.st.pinned, i=p.indexOf(a.data.id); if(i>=0) p.splice(i,1); else { p.push(a.data.id); if(p.length>3) p.shift(); } this.save(); if(built.has("compass")) this.render(); renderPanel(); if(built.has("constel")) constel.renderDock(); },
   argument(F){
     const st=this.st, P=F.find(x=>x.k===st.primary)||F[0], alt=F.find(x=>x!==P);
     if(!P||!alt) return "";
@@ -1372,9 +1580,9 @@ const META = {
   atlas:{cap:"<b>01 Atlas</b> — zoomable sunburst · hierarchy & part-to-whole",
     guide:"Rings run outward from <b>field</b> to <b>discipline</b> to <b>application</b>; each segment's angle is proportional to the number of applications it holds. Click a segment to zoom in and the centre to zoom out."},
   constel:{cap:"<b>02 Constellation</b> — clustered node graph · regroup & overlay",
-    guide:"Every application is a node. <b>Cluster by</b> regroups the whole field (field, medium, maturity, theme, format, skill); <b>Overlay connections</b> draws who is related to whom. Rings mark applications added from research. Drag, zoom, hover to see kin."},
+    guide:"Every application is a node. <b>Cluster by</b> regroups the field; <b>Overlay connections</b> draws relations. <b>Click a node</b> to bring it to the centre with its discipline and its kin across fields around it; click empty space to return. Hover a crowded area to fan out its labels. <b>Drag</b> a node to move it, or onto the shortlist to pin it to your compass."},
   threads:{cap:"<b>03 Threads</b> — radial bundle · cross-field connections",
-    guide:"Every application on the rim is wired to the <b>themes</b> it carries, at the centre. Bundles show where disciplines from different fields converge. Hover an application to trace its kin; click a theme to filter by it."},
+    guide:"Every application on the rim is wired to the <b>themes</b> it carries, at the centre. Bundles show where disciplines from different fields converge. <b>Scroll to zoom</b>: application names appear once there is room. Hover to trace kin; click a theme to filter by it."},
   spectrum:{cap:"<b>04 Spectrum</b> — small-multiple matrix · distribution",
     guide:"Columns place each application by <b>maturity</b>, rows by its <b>primary medium</b>; marginal bars total each axis. Ringed dots are researched additions. Read it for where the discipline is settled and where it is still being invented."},
   index:{cap:"<b>05 Index</b> — typographic hierarchy · complete listing",
@@ -1560,7 +1768,7 @@ resEl.addEventListener("mousedown",e=>{ const li=e.target.closest("li"); if(li) 
    ========================================================= */
 function select(n){
   if(!n) return;
-  S.sel=n; hideTip(); renderPanel();
+  S.sel=n; hideTip(); renderPanel(); document.getElementById("app").classList.toggle("has-sel", n.depth>0);
   Object.entries(VIEWS).forEach(([k,v])=>{ if(!built.has(k)) return; if(k===S.view) v.sync&&v.sync(); else v.update&&v.update(); });
   bg.focus(colorOf(n)); writeHash();
 }
@@ -1582,6 +1790,15 @@ function setView(v){
 function writeHash(){ history.replaceState(null,"",`#${S.view}/${S.sel.data.id}`); }
 
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+function togglePresent(on){
+  const app=document.getElementById("app"), v = on===undefined ? !app.classList.contains("presenting") : on;
+  app.classList.toggle("presenting",v); document.getElementById("presentBtn").textContent = v?"✕ Exit":"⛶ Present";
+  try{ if(v && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+       if(!v && document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+  setTimeout(()=>dispatchEvent(new Event("resize")),120);
+}
+document.getElementById("presentBtn").addEventListener("click",()=>togglePresent());
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && document.getElementById("app").classList.contains("presenting")) togglePresent(false); });
 document.querySelectorAll("#colorSeg button").forEach(b=>b.addEventListener("click",()=>{
   S.color=b.dataset.m; renderRail(); Object.entries(VIEWS).forEach(([k,v])=>built.has(k)&&v.recolor()); renderPanel();
 }));
@@ -1589,6 +1806,7 @@ document.addEventListener("keydown",e=>{
   const tg=e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA") return;
   if(e.key==="/"){ e.preventDefault(); qEl.focus(); qEl.select(); }
   else if(/^[1-6]$/.test(e.key) && !e.metaKey && !e.ctrlKey){ setView(VIEW_ORDER[+e.key-1]); }
+  else if((e.key==="p"||e.key==="P") && !e.metaKey && !e.ctrlKey){ togglePresent(); }
   else if(e.key==="Escape"){ if(S.sel.parent) select(S.sel.parent); else if(S.theme) setTheme(null); }
 });
 let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ bg.resize(); [...built].forEach(k=>{ if(k!=="compass"&&k!=="index") built.delete(k); }); ensure(S.view); VIEWS[S.view].sync&&VIEWS[S.view].sync(); },160); });

@@ -1,6 +1,6 @@
 # Fields of Graphic Design — An Atlas of Applications
 
-An interactive atlas of 242 graphic design applications in 45 disciplines and 9 fields, with a graduation-project compass for students.
+An interactive atlas of 275 graphic design applications in 51 disciplines and 10 fields, with a graduation-project compass for students.
 
 Design and code: Efe Alpay, Department of Graphic Design, Bilkent University.
 
@@ -9,11 +9,13 @@ Design and code: Efe Alpay, Department of Graphic Design, Bilkent University.
 | Key | View | What it shows |
 |---|---|---|
 | 1 | Atlas | Zoomable sunburst: field → discipline → application |
-| 2 | Constellation | Clustered node graph with *Cluster by* and *Overlay connections* |
-| 3 | Threads | Radial bundle linking applications to shared themes |
+| 2 | Constellation | Clustered node graph: *Cluster by*, *Overlay connections*, click a node to centre it with its relations, drag nodes, drop onto the compass shortlist |
+| 3 | Threads | Radial bundle linking applications to shared themes; scroll to zoom |
 | 4 | Spectrum | Maturity × medium matrix |
 | 5 | Index | The full hierarchy as text |
 | 6 | Compass | Graduation-project finder: areas, medium matrix, seeds, plan, proposal draft |
+
+Press **P** (or the Present button) for a full-screen presentation mode.
 
 A URL hash opens a view and a selection, e.g. `#constel/a-data-sculptures` or `#compass/root`.
 
@@ -27,7 +29,7 @@ vendor/d3.min.js    D3 v7.8.5, bundled so the page doesn't depend on a CDN
 
 The data lives near the top of the script in `index.html`:
 
-- `FIELDS` — the nine fields, their colours and descriptions
+- `FIELDS` — the ten fields, their colours and descriptions
 - `CATS` — one line per discipline: field, name, description, skills, formats, source, and its applications as `Name|medium|maturity|themes`
 - `SOURCES` — references for the fields added from research
 - `FORMATS` — the compass's format scores and scope warnings
