@@ -13,9 +13,10 @@ Design and code: Efe Alpay, Department of Graphic Design, Bilkent University.
 | 3 | Threads | Radial bundle linking applications to shared themes; scroll to zoom |
 | 4 | Spectrum | Maturity × medium matrix |
 | 5 | Index | The full hierarchy as text |
-| 6 | Compass | Graduation-project finder: areas, medium matrix, seeds, plan, proposal draft |
+| 6 | Roles | 34 common job titles × the ten fields; click a role to highlight its territory everywhere |
+| 7 | Compass | Graduation-project finder: areas, roles, medium matrix, seeds, plan, proposal draft |
 
-Press **P** (or the Present button) for a full-screen presentation mode.
+Press **P** (or the Present button) for a full-screen presentation mode. The **A A A A** control (or − / +) sets the text size for every view.
 
 A URL hash opens a view and a selection, e.g. `#constel/a-data-sculptures` or `#compass/root`.
 
@@ -33,6 +34,7 @@ The data lives near the top of the script in `index.html`:
 - `CATS` — one line per discipline: field, name, description, skills, formats, source, and its applications as `Name|medium|maturity|themes`
 - `SOURCES` — references for the fields added from research
 - `FORMATS` — the compass's format scores and scope warnings
+- `ROLES_RAW` — job titles: family, where they work, what they do, linked disciplines, other titles, source
 
 Medium codes: `P` print, `D` screen, `M` time-based, `S` space, `X` cross-media. Maturity: `1` established, `2` evolving, `3` emerging.
 

@@ -58,6 +58,41 @@ h1 em{font-style:normal;font-weight:300;color:var(--dim)}
 .results .none{color:var(--dim);cursor:default}
 mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 
+:root{--ts:1}
+.rail,.panel,#v-index .index,#v-compass .cp,#v-roles .rv,.tip,.cctl,.cdock,.results,.caption,.thint{zoom:var(--ts)}
+.tsz{display:flex;align-items:baseline;border:1px solid var(--line2);border-radius:999px;padding:2px 4px}
+.tsz button{padding:4px 7px;border-radius:999px;color:var(--dim);line-height:1}
+.tsz button:hover{color:#fff}
+.tsz button.on{background:rgba(255,255,255,.14);color:#fff}
+/* roles */
+#v-roles{overflow-y:auto}
+.rv{padding:52px 30px 60px}
+.rv-head{max-width:760px;margin-bottom:18px}
+.rv-head h2{margin:6px 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.rv-head p{margin:0;font-size:13px;line-height:1.6;color:var(--dim)}
+.ladder-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:18px 0 26px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.ladder-strip .lk{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em;margin-right:6px}
+.ladder-strip .st{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2)}
+.ladder-strip .arr{color:var(--faint);font-size:12px}
+.ladder-strip .lsrc{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.rgrid{display:grid;grid-template-columns:1fr}
+.rrow{display:grid;grid-template-columns:minmax(240px,1.6fr) repeat(var(--n),minmax(46px,1fr)) 54px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;border-radius:6px;transition:background .15s}
+button.rrow:hover{background:rgba(255,255,255,.04)}
+.rrow.on{background:rgba(226,255,59,.08);box-shadow:inset 3px 0 0 #E2FF3B}
+.rhead{position:sticky;top:0;z-index:2;background:rgba(10,12,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
+.rhead .rname span,.rbr{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.rfh{font-size:10px;font-weight:600;text-align:center;line-height:1.15;padding:0 2px}
+.rname b{font-size:13.5px;font-weight:600}
+.rname small{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.rise{font-family:var(--mono);font-size:8.5px;color:#E2FF3B;border:1px solid rgba(226,255,59,.45);border-radius:3px;padding:0 4px;margin-left:7px;vertical-align:2px}
+.rcell{display:flex;justify-content:center;align-items:center;height:30px}
+.rcell i{display:block;border-radius:50%}
+.rcell i.z{width:3px;height:3px;background:rgba(255,255,255,.12)}
+.rrow .rbr{text-align:center;color:var(--dim);font-size:11px}
+.rfam{font-family:var(--mono);font-size:10px;color:#E2FF3B;letter-spacing:.1em;text-transform:uppercase;padding:20px 6px 6px}
+.rolecard{text-align:left;cursor:pointer}
+.rolecard span{font-size:12px;color:var(--dim);line-height:1.45}
+.rolecard:hover{border-color:#fff}
 /* present mode */
 .pbtn{font-size:12.5px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--dim);white-space:nowrap;transition:all .2s}
 .pbtn:hover{color:#fff;border-color:#fff}
@@ -100,7 +135,7 @@ mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 .view svg,.view canvas{display:block}
 .caption{position:absolute;left:22px;top:16px;z-index:3;pointer-events:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
 .caption b{color:var(--text);font-weight:500}
-.app.compassing .caption{display:none}
+.app.compassing .caption,.app.nocap .caption{display:none}
 .app.compassing{grid-template-columns:0 minmax(0,1fr) 368px}
 .app.compassing .rail{visibility:hidden;padding:0;border:0;overflow:hidden}
 .arc{cursor:pointer;transition:opacity .25s}
@@ -338,8 +373,10 @@ footer .r{margin-left:auto}
       <button role="tab" data-v="threads"><span>03</span>Threads</button>
       <button role="tab" data-v="spectrum"><span>04</span>Spectrum</button>
       <button role="tab" data-v="index"><span>05</span>Index</button>
-      <button role="tab" data-v="compass" class="cmp"><span>06</span>Compass</button>
+      <button role="tab" data-v="roles"><span>06</span>Roles</button>
+      <button role="tab" data-v="compass" class="cmp"><span>07</span>Compass</button>
     </nav>
+    <div class="tsz" id="tsz" title="Text size (− / +)"><button data-ts="1" style="font-size:11px">A</button><button data-ts="1.15" style="font-size:13px">A</button><button data-ts="1.3" style="font-size:15px">A</button><button data-ts="1.5" style="font-size:17px">A</button></div>
     <button class="pbtn" id="presentBtn" title="Present full screen (P)">⛶ Present</button>
     <div class="search">
       <input id="q" type="search" placeholder="Search applications, themes" autocomplete="off" aria-label="Search" aria-controls="results">
@@ -353,6 +390,10 @@ footer .r{margin-left:auto}
       <h3>Fields</h3>
       <div class="chips" id="fieldChips"></div>
       <p class="note">click toggle · shift-click solo · <span style="color:#E2FF3B">+</span> added from research</p>
+    </section>
+    <section id="roleSec" style="display:none">
+      <h3>Role</h3>
+      <div class="chips" id="roleChip"></div>
     </section>
     <section>
       <h3>Themes</h3>
@@ -378,13 +419,14 @@ footer .r{margin-left:auto}
     <div class="view" id="v-threads" role="tabpanel" aria-label="Threads"></div>
     <div class="view" id="v-spectrum" role="tabpanel" aria-label="Spectrum"></div>
     <div class="view" id="v-index" role="tabpanel" aria-label="Index"></div>
+    <div class="view" id="v-roles" role="tabpanel" aria-label="Roles"></div>
     <div class="view" id="v-compass" role="tabpanel" aria-label="Graduation project compass"></div>
   </main>
 
   <aside class="panel" id="panel" aria-live="polite"></aside>
 
   <footer>
-    <span><kbd>/</kbd>search</span><span><kbd>1–6</kbd>switch view</span><span><kbd>Esc</kbd>up one level</span><span><kbd>P</kbd>present</span>
+    <span><kbd>/</kbd>search</span><span><kbd>1–7</kbd>switch view</span><span><kbd>Esc</kbd>up one level</span><span><kbd>P</kbd>present</span><span><kbd>− +</kbd>text size</span>
     <span class="r">Structure from the source dataset + researched additions · medium, maturity, theme &amp; format codes are editorial</span>
   </footer>
 </div>
@@ -593,6 +635,7 @@ const MAT_COLORS = {1:"#5f6574", 2:"#b8beca", 3:"#E2FF3B"};
 const FC = FIELDS.map(f=>f.color);
 const INK = "#07080c", ACC="#E2FF3B";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let TS = (()=>{ try{ return +JSON.parse(localStorage.getItem("gd-ts"))||1; }catch(e){ return 1; } })();
 
 /* ---------- hierarchy ---------- */
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
@@ -620,11 +663,12 @@ const themeMembers = {}; Object.keys(THEMES).forEach(k=> themeMembers[k] = apps.
 /* =========================================================
    STATE & HELPERS
    ========================================================= */
-const S = {view:"atlas", sel:root, fields:new Set(FIELDS.map((f,i)=>i)), theme:null, q:"", color:"field"};
-const filtered = () => S.fields.size<FIELDS.length || !!S.theme || !!S.q;
+const S = {view:"atlas", sel:root, fields:new Set(FIELDS.map((f,i)=>i)), theme:null, role:null, panelRole:null, q:"", color:"field"};
+const filtered = () => S.fields.size<FIELDS.length || !!S.theme || !!S.q || !!S.role;
 function appActive(a){
   if(!S.fields.has(a.data.fi)) return false;
   if(S.theme && !a.data.themes.includes(S.theme)) return false;
+  if(S.role && !ROLE_BY_ID.get(S.role).catSet.has(a.parent)) return false;
   if(S.q){
     const hay=[a.data.name, a.parent.data.name, a.parent.parent.data.name, ...a.data.themes.map(k=>THEMES[k])].join(" ").toLowerCase();
     if(!hay.includes(S.q)) return false;
@@ -752,7 +796,7 @@ const atlas = {
     root.descendants().slice(1).forEach(d=>{
       const c=d.current; if(!this.vis(c)) return;
       const y1=d.children?c.y1:root.height+1, ring=Math.round(c.y0), rMid=(c.y0+y1)/2*rad, span=c.x1-c.x0, arcLen=span*rMid, width=(y1-c.y0)*rad-16;
-      const fs = ring===1?12.5:ring===2?10.5:9.5, wt = d.children?(ring===1?600:500):400;
+      const fs = (ring===1?12.5:ring===2?10.5:9.5)*TS, wt = d.children?(ring===1?600:500):400;
       const name = d.depth===1?FIELDS[d.data.fi].tiny:d.data.name;
       const col = textOn(this.fill(d));
       if(arcLen > width*1.3 && arcLen>48){
@@ -780,15 +824,15 @@ const atlas = {
     const p=this.focus, G=this.centerText; G.selectAll("*").remove();
     const maxW=this.rad*1.55;
     G.append("text").attr("y",-this.rad*.36).attr("text-anchor","middle").attr("font-family","IBM Plex Mono, monospace")
-      .attr("font-size",9.5).attr("letter-spacing",".12em").attr("fill", p.depth?FC[p.data.fi]:"#8d929e").text(LEVEL[p.depth].toUpperCase());
+      .attr("font-size",9.5*TS).attr("letter-spacing",".12em").attr("fill", p.depth?FC[p.data.fi]:"#8d929e").text(LEVEL[p.depth].toUpperCase());
     const name = p.depth===0 ? "Graphic Design" : p.data.name;
-    const fs = Math.max(12, Math.min(19, this.rad*.17));
+    const fs = Math.max(12, Math.min(19, this.rad*.17))*TS;
     const lines = wrap(name, maxW, fs, 600, 3);
     const t=G.append("text").attr("text-anchor","middle").attr("font-size",fs).attr("font-weight",600).attr("fill","#fff").attr("letter-spacing","-.01em");
     lines.forEach((l,i)=>t.append("tspan").attr("x",0).attr("y",(i-(lines.length-1)/2)*fs*1.1+fs*.3).text(l));
-    G.append("text").attr("y",this.rad*.42).attr("text-anchor","middle").attr("font-family","IBM Plex Mono, monospace").attr("font-size",10).attr("fill","#8d929e")
+    G.append("text").attr("y",this.rad*.42).attr("text-anchor","middle").attr("font-family","IBM Plex Mono, monospace").attr("font-size",10*TS).attr("fill","#8d929e")
       .text(p.depth===3 ? MEDIUM[p.data.medium].name : `${p.leaves().length} applications`);
-    if(p.depth) G.append("text").attr("y",this.rad*.6).attr("text-anchor","middle").attr("font-family","IBM Plex Mono, monospace").attr("font-size",9).attr("fill","#5a5f6b").text("↑ zoom out");
+    if(p.depth) G.append("text").attr("y",this.rad*.6).attr("text-anchor","middle").attr("font-family","IBM Plex Mono, monospace").attr("font-size",9*TS).attr("fill","#5a5f6b").text("↑ zoom out");
   },
   update(){
     if(!this.paths) return;
@@ -1005,10 +1049,10 @@ const constel = {
       ctx.textAlign = Math.abs(c)<.3 ? "center" : c>0 ? "left":"right";
       const ox = Math.abs(c)<.3 ? 0 : (c>0?6:-6), oy = s>.3?7:s<-.3?-7:0;
       ctx.globalAlpha = (!f || ns.some(n=>isActive(n.a))) ? 1 : .3;
-      const lab = big ? C.label(k) : fit(C.label(k),130,10.5,600)||"";
-      ctx.font=`600 ${big?13:10.5}px "Inter Tight", system-ui, sans-serif`;
+      const lab = big ? C.label(k) : fit(C.label(k),130*TS,10.5*TS,600)||"";
+      ctx.font=`600 ${(big?13:10.5)*TS}px "Inter Tight", system-ui, sans-serif`;
       halo(ctx,lab,sx+ox,sy+oy,C.color(k));
-      if(big){ ctx.font=`400 9.5px "IBM Plex Mono", monospace`; halo(ctx,ns.length+" applications",sx+ox,sy+oy+(s<-.3?-14:14),"#8d929e"); }
+      if(big){ ctx.font=`400 ${9.5*TS}px "IBM Plex Mono", monospace`; halo(ctx,ns.length+" applications",sx+ox,sy+oy+(s<-.3?-14:14),"#8d929e"); }
     }
     // node labels with collision; strong ones first
     const s=new Set();
@@ -1025,14 +1069,14 @@ const constel = {
     const boxes=[]; ctx.textAlign="left";
     for(const n of lab){
       const [bx,by]=t.apply([n.x,n.y]); if(bx<-50||bx>w+50||by<-20||by>h+20) continue;
-      const st=isStr(n), fs=st?12.5:11, wt=st?600:500, tw=textW(n.a.data.name,fs,wt), x0=bx+(n.dr||n.r)*t.k+6;
+      const st=isStr(n), fs=st?12.5:11, wt=st?600:500, tw=textW(n.a.data.name,fs*TS,wt), x0=bx+(n.dr||n.r)*t.k+6;
       const b={x0:x0-2,x1:x0+tw+2,y0:by-fs*.62,y1:by+fs*.62};
       if(boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)) continue; boxes.push(b);
-      ctx.font=`${wt} ${fs}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=st?1:.9;
+      ctx.font=`${wt} ${(fs)*TS}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=st?1:.9;
       halo(ctx,n.a.data.name,x0,by,"#fff");
     }
     if(lens.length>=2){ hideTip(); this.drawLens(lens); }
-    else if(this.hover && !s.has(this.hover.a) && t.k<=2.1){ const [bx,by]=t.apply([this.hover.x,this.hover.y]); ctx.font=`600 12.5px "Inter Tight", system-ui, sans-serif`; halo(ctx,this.hover.a.data.name,bx+this.hover.r*t.k+6,by,"#fff"); }
+    else if(this.hover && !s.has(this.hover.a) && t.k<=2.1){ const [bx,by]=t.apply([this.hover.x,this.hover.y]); ctx.font=`600 ${12.5*TS}px "Inter Tight", system-ui, sans-serif`; halo(ctx,this.hover.a.data.name,bx+this.hover.r*t.k+6,by,"#fff"); }
     ctx.globalAlpha=1;
   },
   lensNodes(){
@@ -1042,7 +1086,7 @@ const constel = {
     out.sort((a,b)=>a.d-b.d); return out.slice(0,14).map(o=>Object.assign(o.n,{_sx:o.sx,_sy:o.sy}));
   },
   drawLens(L){
-    const {ctx,w}=this, [mx,my]=this.mouse, R=44, right = mx < w-300, lh=16;
+    const {ctx,w}=this, [mx,my]=this.mouse, R=44, right = mx < w-300, lh=16*TS;
     ctx.globalAlpha=.5; ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(mx,my,R,0,2*Math.PI); ctx.stroke();
     const items=[...L].sort((a,b)=>a._sy-b._sy), top=my-(items.length-1)*lh/2, lx= right? mx+R+26 : mx-R-26;
     items.forEach((n,i)=>{
@@ -1050,7 +1094,7 @@ const constel = {
       ctx.globalAlpha=.45; ctx.strokeStyle=leafColor(n.a); ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(n._sx,n._sy); ctx.lineTo(right? mx+R+6 : mx-R-6, ly); ctx.lineTo(right? lx-4 : lx+4, ly); ctx.stroke();
       ctx.globalAlpha=1; ctx.textAlign=right?"left":"right"; ctx.textBaseline="middle";
-      ctx.font=`${st?600:500} ${st?12.5:11.5}px "Inter Tight", system-ui, sans-serif`;
+      ctx.font=`${st?600:500} ${(st?12.5:11.5)*TS}px "Inter Tight", system-ui, sans-serif`;
       halo(ctx,n.a.data.name,lx,ly,st?"#fff":"#dfe2e8");
     });
     ctx.textAlign="left";
@@ -1082,25 +1126,25 @@ const constel = {
     // labels (screen space)
     ctx.textBaseline="middle";
     const [ccx,ccy]=t.apply([F.cx,F.cy]);
-    ctx.textAlign="center"; ctx.globalAlpha=.55; ctx.font=`500 9.5px "IBM Plex Mono", monospace`;
+    ctx.textAlign="center"; ctx.globalAlpha=.55; ctx.font=`500 ${9.5*TS}px "IBM Plex Mono", monospace`;
     halo(ctx,"SAME DISCIPLINE",ccx,ccy-F.R1*t.k-12,"#8d929e");
     halo(ctx,"KINDRED ACROSS FIELDS · SHARED THEMES",ccx,ccy-F.R2*t.k-14,"#8d929e");
     ctx.globalAlpha=1;
     const [sx,sy]=t.apply([C.x,C.y]);
-    ctx.font=`600 19px "Inter Tight", system-ui, sans-serif`; halo(ctx,a.data.name,sx,sy+28,"#fff",5);
-    ctx.font=`400 10px "IBM Plex Mono", monospace`; halo(ctx,pathOf(a).toUpperCase(),sx,sy+48,FC[a.data.fi],5);
+    ctx.font=`600 ${19*TS}px "Inter Tight", system-ui, sans-serif`; halo(ctx,a.data.name,sx,sy+28*TS,"#fff",5);
+    ctx.font=`400 ${10*TS}px "IBM Plex Mono", monospace`; halo(ctx,pathOf(a).toUpperCase(),sx,sy+48*TS,FC[a.data.fi],5);
     for(const n of this.nodes){
       const rel = F.sib.has(n.a) ? 1 : F.kin.has(n.a) ? 2 : 0; if(!rel) continue;
       const [px,py]=t.apply([n.x,n.y]), ang=Math.atan2(n.y-F.cy,n.x-F.cx), c=Math.cos(ang), s=Math.sin(ang);
       const st=this.hover&&this.hover.a===n.a, fs=st?13:(rel===1?12:11.5), wt=st||rel===1?600:500, off=(n.dr||n.r)*t.k+8;
       let x=px+c*off, y=py+s*off; ctx.textAlign = Math.abs(c)<.25 ? "center" : c>0 ? "left" : "right";
       if(Math.abs(c)<.25) y+= s>0? 6 : -6;
-      ctx.font=`${wt} ${fs}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=1;
+      ctx.font=`${wt} ${(fs)*TS}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=1;
       halo(ctx,n.a.data.name,x,y,"#fff");
-      if(rel===2){ ctx.font=`400 9.5px "IBM Plex Mono", monospace`; ctx.globalAlpha=.85;
-        halo(ctx,F.kin.get(n.a).sh.map(k=>THEMES[k]).join(" + "),x,y+(Math.abs(c)<.25&&s<0?-13:13),leafColor(n.a)); }
+      if(rel===2){ ctx.font=`400 ${9.5*TS}px "IBM Plex Mono", monospace`; ctx.globalAlpha=.85;
+        halo(ctx,F.kin.get(n.a).sh.map(k=>THEMES[k]).join(" + "),x,y+(Math.abs(c)<.25&&s<0?-13:13)*TS,leafColor(n.a)); }
     }
-    ctx.textAlign="center"; ctx.globalAlpha=.6; ctx.font=`400 10px "IBM Plex Mono", monospace`;
+    ctx.textAlign="center"; ctx.globalAlpha=.6; ctx.font=`400 ${10*TS}px "IBM Plex Mono", monospace`;
     halo(ctx,"click a node to move the centre · click empty space to return",ccx,h-22,"#8d929e");
     ctx.globalAlpha=1; ctx.textAlign="left";
   },
@@ -1185,12 +1229,12 @@ const threads = {
   },
   rescale(){
     const k=this.k||1, R=this.R;
-    this.tlabels.style("font-size",(11.5/k)+"px")
+    this.tlabels.style("font-size",(11.5*TS/k)+"px")
       .attr("transform",a=>{ const deg=a.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+9/k},0) ${a.ta>Math.PI?"rotate(180)":""}`; });
-    this.catLabels.style("font-size",(10.5/k)+"px")
+    this.catLabels.style("font-size",(10.5*TS/k)+"px")
       .attr("transform",c=>{ const deg=c.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+10/k},0) ${c.ta>Math.PI?"rotate(180)":""}`; });
-    this.hubG.selectAll(".hub-label").style("font-size",(12/k)+"px").style("stroke-width",(4/k)+"px");
-    this.hubG.selectAll(".hub-count").style("font-size",(10/k)+"px").style("stroke-width",(4/k)+"px");
+    this.hubG.selectAll(".hub-label").style("font-size",(12*TS/k)+"px").style("stroke-width",(4/k)+"px");
+    this.hubG.selectAll(".hub-count").style("font-size",(10*TS/k)+"px").style("stroke-width",(4/k)+"px");
     this.hubDots.attr("r",hb=>hb.r/Math.pow(k,.8));
     this.update();
   },
@@ -1222,7 +1266,7 @@ const threads = {
     const relList=[...related].filter(a=>!f||isActive(a)); if(two && relList.length<=26) relList.forEach(a=>shown.add(a));
     if(theme && themeMembers[theme].length<=26) themeMembers[theme].forEach(a=>shown.add(a));
     if(S.q){ const m=apps.filter(a=>isActive(a)); if(m.length<=26) m.forEach(a=>shown.add(a)); }
-    const all = this.R*this.step*(this.k||1) >= 12.5;
+    const all = this.R*this.step*(this.k||1) >= 12.5*TS;
     this.tlabels.style("opacity",a=> all ? appOp(a) : (shown.has(a)?1:0)).attr("font-weight",a=>isStrong(a)?600:400).attr("pointer-events",a=>(all||shown.has(a))?"auto":"none");
     this.catLabels.style("opacity",c=> (all||shown.size) ? 0 : (f&&!isActive(c)?.25:.9));
     this.hubG.style("opacity",hb=> anyFocus ? (focusThemes.has(hb.k)?1:.25) : 1);
@@ -1249,32 +1293,32 @@ const spectrum = {
     const maxC=d3.max(colT), maxR=d3.max(rowT);
     [1,2,3].forEach((mt,j)=>{
       const x=m.l+j*cw+8, g=svg.append("g").attr("transform",`translate(${x},${m.t-82})`);
-      g.append("text").attr("font-family","IBM Plex Mono, monospace").attr("font-size",9.5).attr("fill","#5a5f6b").attr("letter-spacing",".1em").text("MATURITY 0"+mt);
-      g.append("text").attr("y",22).attr("font-size",17).attr("font-weight",600).attr("fill","#fff").attr("letter-spacing","-.01em").text(MATURITY[mt].name);
-      g.append("text").attr("y",39).attr("font-size",11.5).attr("fill","#8d929e").text(fit(MATURITY[mt].desc, cw-56, 11.5, 400)||"");
+      g.append("text").attr("font-family","IBM Plex Mono, monospace").attr("font-size",9.5*TS).attr("fill","#5a5f6b").attr("letter-spacing",".1em").text("MATURITY 0"+mt);
+      g.append("text").attr("y",22).attr("font-size",17*TS).attr("font-weight",600).attr("fill","#fff").attr("letter-spacing","-.01em").text(MATURITY[mt].name);
+      g.append("text").attr("y",39).attr("font-size",11.5*TS).attr("fill","#8d929e").text(fit(MATURITY[mt].desc, cw-56, 11.5, 400)||"");
       g.append("rect").attr("y",52).attr("height",3).attr("rx",1.5).attr("fill","rgba(255,255,255,.12)").attr("width",cw-16);
       g.append("rect").attr("y",52).attr("height",3).attr("rx",1.5).attr("fill",MAT_COLORS[mt]).attr("width",0)
         .transition().duration(REDUCED?0:900).delay(j*80).attr("width",(cw-16)*colT[j]/maxC);
-      g.append("text").attr("x",cw-16).attr("y",44).attr("text-anchor","end").attr("font-family","IBM Plex Mono, monospace").attr("font-size",10.5).attr("fill","#cfd2d9").text(colT[j]);
+      g.append("text").attr("x",cw-16).attr("y",44).attr("text-anchor","end").attr("font-family","IBM Plex Mono, monospace").attr("font-size",10.5*TS).attr("fill","#cfd2d9").text(colT[j]);
     });
     MEDIUM_ORDER.forEach((md,i)=>{
       const y=m.t+i*ch, g=svg.append("g").attr("transform",`translate(22,${y+28})`);
       g.append("rect").attr("x",0).attr("y",-11).attr("width",8).attr("height",8).attr("rx",2).attr("fill",MED_COLORS[md]);
-      g.append("text").attr("x",15).attr("font-size",15).attr("font-weight",600).attr("fill","#fff").text(MEDIUM[md].name);
-      wrap(MEDIUM[md].desc, m.l-44, 11, 400, 3).forEach((l,k)=>g.append("text").attr("x",15).attr("y",18+k*14).attr("font-size",11).attr("fill","#8d929e").text(l));
+      g.append("text").attr("x",15).attr("font-size",15*TS).attr("font-weight",600).attr("fill","#fff").text(MEDIUM[md].name);
+      wrap(MEDIUM[md].desc, m.l-44, 11, 400, 3).forEach((l,k)=>g.append("text").attr("x",15).attr("y",18+k*14).attr("font-size",11*TS).attr("fill","#8d929e").text(l));
       const bx=w-m.r+12, bw=m.r-34;
       svg.append("rect").attr("x",bx).attr("y",y+22).attr("width",bw).attr("height",3).attr("rx",1.5).attr("fill","rgba(255,255,255,.12)");
       svg.append("rect").attr("x",bx).attr("y",y+22).attr("height",3).attr("rx",1.5).attr("fill",MED_COLORS[md]).attr("width",0)
         .transition().duration(REDUCED?0:900).delay(i*80).attr("width",bw*rowT[i]/maxR);
-      svg.append("text").attr("x",bx).attr("y",y+14).attr("font-family","IBM Plex Mono, monospace").attr("font-size",10.5).attr("fill","#cfd2d9").text(rowT[i]);
+      svg.append("text").attr("x",bx).attr("y",y+14).attr("font-family","IBM Plex Mono, monospace").attr("font-size",10.5*TS).attr("fill","#cfd2d9").text(rowT[i]);
     });
     const pos=[];
     MEDIUM_ORDER.forEach((md,i)=>[1,2,3].forEach((mt,j)=>{
       const x=m.l+j*cw, y=m.t+i*ch, items=cells.get(md+mt).sort((a,b)=>a.data.fi-b.data.fi);
       svg.append("rect").attr("x",x+4).attr("y",y+4).attr("width",cw-8).attr("height",ch-8).attr("rx",3)
         .attr("fill","rgba(255,255,255,.018)").attr("stroke","rgba(255,255,255,.07)");
-      svg.append("text").attr("x",x+16).attr("y",y+28).attr("font-size",20).attr("font-weight",300).attr("fill",items.length?"#fff":"#3a3e48").text(items.length);
-      svg.append("text").attr("x",x+16+textW(String(items.length),20,300)+5).attr("y",y+28).attr("font-family","IBM Plex Mono, monospace").attr("font-size",9.5).attr("fill","#5a5f6b").text("/ "+N_APPS);
+      svg.append("text").attr("x",x+16).attr("y",y+28).attr("font-size",20*TS).attr("font-weight",300).attr("fill",items.length?"#fff":"#3a3e48").text(items.length);
+      svg.append("text").attr("x",x+16+textW(String(items.length),20*TS,300)+5).attr("y",y+28).attr("font-family","IBM Plex Mono, monospace").attr("font-size",9.5*TS).attr("fill","#5a5f6b").text("/ "+N_APPS);
       items.forEach((a,k)=>pos.push({a, x:x+18+(k%nc)*s+s/2, y:y+40+Math.floor(k/nc)*s+s/2, k}));
     }));
     this.dots = svg.append("g").selectAll("circle").data(pos).join("circle").attr("class","s-dot")
@@ -1300,7 +1344,7 @@ const spectrum = {
     if(show.length<=14) show.forEach(p=>{
       const right = p.x < this.w*.7;
       this.selG.append("text").attr("class","halo").attr("x",p.x+(right?this.r+7:-this.r-7)).attr("y",p.y).attr("dy","0.34em")
-        .attr("text-anchor",right?"start":"end").attr("font-size",11.5).attr("font-weight",p.a===sel?600:500).attr("fill","#fff").text(p.a.data.name);
+        .attr("text-anchor",right?"start":"end").attr("font-size",11.5*TS).attr("font-weight",p.a===sel?600:500).attr("fill","#fff").text(p.a.data.name);
     });
   },
   sync(){ this.update(); }, recolor(){ this.update(); }
@@ -1496,6 +1540,7 @@ const compass = {
 `**Scope / vertical slice:** ${Pf?Pf.c:"…"}`,
 `**Research methods:** ${st.methods.length?st.methods.join(", "):"…"}`,
 `**Skills I use:** ${used.join(", ")||"…"} · **Skills I'll learn:** ${learn.join(", ")||"none"}`,
+`**Roles this could lead to:** ${(this.roleHits||[]).map(r=>r.name).join(", ")||"…"}`,
 `**Timeline (${st.weeks} weeks):**`, ...tl.map(p=>`- W${p.from}${p.to>p.from?"–"+p.to:""}: ${p.n}`),
 `**Risks:** ${[Pf?Pf.c:null, Sf?Sf.c:null, learn.length>1?"Learning more than one new skill in a semester.":null].filter(Boolean).join(" ")||"…"}`,
 `**AI use plan:** ${st.ai||"… (if you use AI at any stage, keep the AI document the course requires)"}`
@@ -1519,6 +1564,13 @@ const compass = {
       const others=this.pinnedApps().filter(a=>!top.some(r=>r.a===a));
       if(others.length) A.append("p").attr("class","h").style("font-size","11.5px").style("color","var(--dim)").html("Also pinned from the atlas: "+others.map(a=>`<b>${esc(a.data.name)}</b>`).join(", "));
     }
+    // A2 — roles
+    if(hasInput){ const basis=this.pinnedApps().length?this.pinnedApps():top.slice(0,6).map(r=>r.a);
+      const rr=ROLES.map(r=>({r,s:basis.filter(a=>r.catSet.has(a.parent)).length})).filter(x=>x.s).sort((x,y)=>y.s-x.s||x.r.i-y.r.i).slice(0,4);
+      this.roleHits=rr.map(x=>x.r);
+      if(rr.length){ const R2=O.append("section"); R2.append("h3").html(`Roles this direction leads to <small>${this.pinnedApps().length?"from your pinned areas":"from the top areas"}</small>`);
+        const g=R2.append("div").attr("class","seeds");
+        rr.forEach(({r})=>g.append("button").attr("class","seed rolecard").on("click",()=>selectRole(r)).html(`<small>${esc(ROLE_FAMILIES[r.fam].toUpperCase())}${r.rising?" · RISING":""}</small><b>${esc(r.name)}</b><br><span>${esc(r.does)}</span>`)); } }
     // B — medium matrix
     const F=this.rankFormats(top); if(!st.primary || !FORMATS[st.primary] || !st.chosen) st.primary=F[0].k;
     const B=O.append("section"); B.append("h3").html(`Medium decision matrix <small>click a row for primary · shift-click for supporting</small>`);
@@ -1574,8 +1626,127 @@ const compass = {
 };
 function confirmReset(){ return window.confirm ? window.confirm("Clear everything in the compass?") : true; }
 
-const VIEWS = {atlas, constel, threads, spectrum, index, compass};
-const VIEW_ORDER = ["atlas","constel","threads","spectrum","index","compass"];
+/* =========================================================
+   ROLES — common job titles, linked to disciplines
+   [family, name, where they work, what they do, disciplines, also called, source, rising]
+   ========================================================= */
+const ROLE_FAMILIES = ["Brand & communication","Direction & leadership","Digital product","Editorial, image & information","Motion, 3D & games","Space & experience","Independent, research & education"];
+const ROLE_SRC = {
+  onet:{t:"O*NET 27-1024 Graphic Designers — sample of reported job titles", u:"https://www.onetonline.org/link/summary/27-1024.00"},
+  onetad:{t:"O*NET 27-1011 Art Directors — sample of reported job titles", u:"https://www.onetonline.org/link/summary/27-1011.00"},
+  bls:{t:"US BLS Occupational Outlook Handbook — Graphic Designers", u:"https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm"},
+  teal:{t:"Teal — Graphic designer job titles and career levels", u:"https://www.tealhq.com/job-titles/graphic-designer"},
+  mondo:{t:"Mondo — Creative hiring trends moving into 2026", u:"https://mondo.com/insights/creative-hiring-trends-moving-into-2026/"},
+  coursera:{t:"Coursera — Types of graphic design and job titles", u:"https://www.coursera.org/articles/types-of-graphic-design"}
+};
+const ROLES_RAW = [
+ [0,"Graphic Designer","Agencies, in-house teams, studios","Creates layouts, graphics and campaigns across print and screen; the broadest entry point into the profession.","Branding|Advertising|Marketing Materials|Social Media|Book and Editorial Design|Non-Profit Sector|Government","Graphic Artist, Communication Designer, Visual Designer","onet",0],
+ [0,"Brand / Identity Designer","Branding agencies, studios, in-house brand teams","Builds identity systems (marks, type, colour, imagery, guidelines) and keeps them consistent across touchpoints.","Branding|Packaging|Type Design|Retail and Branded Environments|Placemaking and Public Space|Music and Entertainment Visuals","Brand Designer, Identity Designer","onet",0],
+ [0,"Packaging Designer","Packaging agencies, consumer-goods companies, printers","Designs packs, labels and point-of-sale, from structure and materials to print finish.","Packaging|Sustainable Communication Design|Digital Fabrication|3D Visualization and CGI","Structural Packaging Designer","coursera",0],
+ [0,"Marketing / Content Designer","In-house marketing teams, e-commerce, agencies","Produces campaign assets, social content and templates at volume, increasingly with AI tools.","Advertising|Social Media|Marketing Materials|AI-Assisted Practice|Photography and Art Direction","Marketing Designer, Social Media Designer, Digital Designer","coursera",0],
+ [0,"Production Artist","Agencies, printers, in-house studios","Turns approved designs into accurate print- and screen-ready files: adaptations, resizes, prepress.","Marketing Materials|Packaging|Book and Editorial Design|Advertising|Localization Design","Prepress Artist, Artworker, Desktop Publisher","onet",0],
+ [1,"Art Director","Advertising agencies, magazines, studios, game studios","Sets the visual concept and style of a project and directs designers, illustrators and photographers.","Advertising|Photography and Art Direction|Book and Editorial Design|Branding|Title Design and Broadcast Graphics|Game Design|3D Visualization and CGI","Senior Art Director, Associate Creative Director","onetad",0],
+ [1,"Creative Director","Agencies, brands, studios","Owns the creative vision across campaigns and teams, from idea to delivery.","Advertising|Branding|Social Media|Music and Entertainment Visuals|Photography and Art Direction","Executive Creative Director, Head of Creative","onetad",0],
+ [1,"Design Director / Head of Design","In-house teams, tech companies, consultancies","Leads a design team and its standards, and connects design decisions to the organisation's strategy.","Branding|Design Systems Management|Web Design|Mobile Applications|Design Research","Design Manager, Director of Design","teal",0],
+ [1,"DesignOps Lead","Tech companies, large in-house teams","Runs the tools, processes and systems that let a design team work at scale.","Design Systems Management|AI-Assisted Practice|Design Research","Design Operations Manager","mondo",1],
+ [2,"UI Designer","Tech companies, digital agencies","Designs screens, components and interaction states for apps and websites.","Web Design|Mobile Applications|Emerging Digital Interfaces|Game UI and Visual Design","Interface Designer, Visual Designer","coursera",0],
+ [2,"UX Designer","Tech companies, consultancies, public sector","Shapes flows and structures from research so that products are usable and understandable.","Web Design|Mobile Applications|Healthcare|Government|Design Research|Ethical Design Practices","User Experience Designer, Interaction Designer","coursera",0],
+ [2,"Product Designer","Tech companies, startups","Designs a digital product end to end: research, flows, interface and iteration with engineers.","Mobile Applications|Web Design|Emerging Technology Design|Design Systems Management|Ethical Design Practices","Senior Product Designer, UX/UI Designer","mondo",1],
+ [2,"Web Designer","Studios, freelance, agencies","Designs, and often builds, websites for organisations and campaigns.","Web Design|Digital Publications|Accessibility-Focused Design|Sustainable Communication Design","Website Designer, Front-end Designer","coursera",0],
+ [2,"Design Systems Designer","Tech companies, large in-house teams","Builds and documents the reusable components, tokens and rules a product team shares.","Design Systems Management|Type Design|Accessibility-Focused Design|Web Design","Design System Lead","teal",0],
+ [2,"Accessibility Designer","Public sector, tech companies, consultancies","Makes products and information usable for people with disabilities, and audits what exists.","Accessibility-Focused Design|Government|Legal and Civic Information Design|Wayfinding and Signage","Accessibility Specialist, Inclusive Designer","mondo",1],
+ [2,"Content Designer","Tech companies, government digital services","Designs the words and information structures of a product so people can act on them.","Legal and Civic Information Design|Government|Localization Design|Healthcare","UX Writer, Content Strategist","mondo",1],
+ [3,"Editorial / Publication Designer","Publishers, magazines, museums, NGOs","Designs books, magazines, reports and catalogues: long-form reading in print and on screen.","Book and Editorial Design|Digital Publications|Exhibition Design|Comics and Graphic Narrative","Publications Designer, Book Designer, Layout Designer","onet",0],
+ [3,"Illustrator","Freelance, publishers, studios, game studios","Creates images for editorial, books, brands, products and games.","Illustration|Comics and Graphic Narrative|Music and Entertainment Visuals|Packaging|Scientific and Medical Visualization","Editorial Illustrator, Concept Artist, Technical Illustrator","onet",0],
+ [3,"Type Designer","Type foundries, freelance, tech companies","Designs typefaces, variable fonts and custom lettering.","Type Design|Localization Design|Branding","Font Designer, Lettering Artist","teal",0],
+ [3,"Information / Data Visualization Designer","Newsrooms, research groups, consultancies, public sector","Turns data and complex information into charts, maps, diagrams and explainers.","Data Visualization|Information Graphics|Cartography and Map Design|Government|Healthcare|Data Physicalization","Information Designer, News Graphics Designer, Data Designer","coursera",0],
+ [3,"Medical / Scientific Illustrator","Medical publishers, research institutes, museums","Visualises anatomy, biology and science accurately for teaching, research and patients.","Scientific and Medical Visualization|Healthcare|Illustration","Medical Illustrator, Scientific Visualizer","coursera",0],
+ [4,"Motion Designer","Studios, agencies, broadcasters, tech companies","Animates type, identities, interfaces and explainers.","Motion Design|Title Design and Broadcast Graphics|Social Media|Advertising|Music and Entertainment Visuals","Motion Graphics Designer, Animator, Broadcast Designer","coursera",0],
+ [4,"3D Artist / CGI Generalist","CGI studios, agencies, brands","Models, lights and renders products, spaces and brand assets.","3D Visualization and CGI|3D Modeling and Asset Creation|Procedural and Generative 3D|Real Estate","3D Visualizer, CGI Artist, 3D Designer","coursera",0],
+ [4,"Game UI Artist","Game studios","Designs HUDs, menus, icons and the visual identity of games.","Game UI and Visual Design|Game Design","UI Artist, Game Artist","coursera",0],
+ [4,"Game Designer","Game studios, indie teams","Designs the mechanics, levels and narrative players move through.","Game Design|Game UI and Visual Design|Comics and Graphic Narrative","Level Designer, Narrative Designer","coursera",0],
+ [4,"Creative Technologist","Studios, agencies, tech companies","Bridges design and code: generative systems, real-time work, tools and installations.","Creative Coding and Generative Design|Real-time 3D and Virtual Production|Projection and Installation|Procedural and Generative 3D|AI-Assisted Practice","Technical Artist, Creative Developer","coursera",0],
+ [5,"Experiential / Environmental Graphic Designer","Architecture practices, specialist studios","Designs graphics in built space: signage, supergraphics, interiors and brand environments.","Wayfinding and Signage|Placemaking and Public Space|Retail and Branded Environments|Exhibition Design","Environmental Graphic Designer, Signage Designer","coursera",0],
+ [5,"Exhibition Designer","Museums, galleries, exhibition studios","Plans and designs exhibitions, from spatial layout to labels and interactives.","Exhibition Design|Projection and Installation|Design Education and Writing","Exhibition Graphic Designer","coursera",0],
+ [5,"Wayfinding Designer","Specialist studios, architecture practices, transit authorities","Designs navigation systems for buildings, campuses and cities.","Wayfinding and Signage|Cartography and Map Design|Accessibility-Focused Design","Signage and Wayfinding Consultant","coursera",0],
+ [6,"Freelance Designer / Studio Founder","Self-employed","Runs a one-person practice or small studio, combining design work with finding and managing clients.","Branding|Web Design|Illustration|Book and Editorial Design|Packaging","Independent Designer, Studio Principal","bls",0],
+ [6,"Design Researcher","Consultancies, tech companies, universities","Studies people and contexts to inform what gets designed and why.","Design Research|Speculative and Critical Design|Ethical Design Practices","User Researcher, Design Strategist","coursera",0],
+ [6,"Service / Social Designer","Public sector, NGOs, consultancies","Designs services and campaigns with and for communities, across many touchpoints.","Government|Healthcare|Social Design and Activism|Non-Profit Sector|Legal and Civic Information Design","Service Designer, Civic Designer","coursera",0],
+ [6,"Design Educator / Writer / Curator","Universities, schools, magazines, museums","Teaches, writes about, researches and curates design.","Design Education and Writing|Design Research|Exhibition Design","Lecturer, Design Critic, Curator","coursera",0],
+ [6,"AI Design Specialist","Tech companies, agencies, in-house teams","Designs AI-powered tools and pipelines, and the rules for how a brand or team uses them.","AI-Assisted Practice|Emerging Technology Design|Ethical Design Practices|Creative Coding and Generative Design","AI Content Designer, Creative AI Lead","mondo",1]
+];
+const LADDER = ["Intern / Junior Designer","Designer","Senior Designer","Lead Designer / Art Director","Design or Creative Director","Head of Design / Chief Creative Officer"];
+const catByName = new Map(cats.map(c=>[c.data.name,c]));
+const ROLES = ROLES_RAW.map(([fam,name,where,does,cs,also,src,rising],i)=>{
+  const list=cs.split("|").map(n=>{ const c=catByName.get(n); if(!c) console.warn("Role link missing:",n); return c; }).filter(Boolean);
+  return {id:"r-"+slug(name), i, fam, name, where, does, cats:list, catSet:new Set(list), also, src, rising:!!rising};
+});
+const ROLE_BY_ID = new Map(ROLES.map(r=>[r.id,r]));
+const rolesForCat = c => ROLES.filter(r=>r.catSet.has(c));
+
+/* VIEW 7 — ROLES */
+const roles = {
+  build(){
+    const host=d3.select("#v-roles").html(""), rv=host.append("div").attr("class","rv");
+    const hd=rv.append("div").attr("class","rv-head");
+    hd.append("div").attr("class","kicker").text("Roles");
+    hd.append("h2").text("Where graphic designers work, and as what");
+    hd.append("p").html(`Common job titles, what each one does, where it is employed, and which disciplines of the atlas it draws on. Dot size shows how many of a field's disciplines a role touches: a row of small dots across many fields is a generalist, one large dot is a specialist. Click a role to highlight its territory in every view.`);
+    const ld=rv.append("div").attr("class","ladder-strip");
+    ld.append("span").attr("class","lk").text("A TYPICAL LADDER");
+    LADDER.forEach((l,i)=>{ if(i) ld.append("span").attr("class","arr").text("→"); ld.append("span").attr("class","st").text(l); });
+    ld.append("a").attr("class","lsrc").attr("href",ROLE_SRC.teal.u).attr("target","_blank").attr("rel","noopener").text("source: Teal");
+    const grid=rv.append("div").attr("class","rgrid").style("--n",FIELDS.length);
+    const hrow=grid.append("div").attr("class","rrow rhead");
+    hrow.append("div").attr("class","rname").html("<span>Role</span>");
+    FIELDS.forEach((f,i)=>hrow.append("div").attr("class","rfh").attr("title",f.name).html(`<span style="color:${f.color}">${esc(f.tiny)}</span>`));
+    hrow.append("div").attr("class","rbr").text("Fields");
+    ROLE_FAMILIES.forEach((fam,fi)=>{
+      grid.append("div").attr("class","rfam").text(fam);
+      ROLES.filter(r=>r.fam===fi).forEach(r=>{
+        const row=grid.append("button").attr("class","rrow").attr("data-id",r.id).on("click",()=>selectRole(r));
+        row.append("div").attr("class","rname").html(`<b>${esc(r.name)}</b>${r.rising?'<span class="rise">RISING</span>':""}<small>${esc(r.where)}</small>`);
+        const per=FIELDS.map((f,i)=>r.cats.filter(c=>c.data.fi===i).length), mx=d3.max(per)||1;
+        per.forEach((v,i)=>row.append("div").attr("class","rcell").html(v?`<i style="width:${6+v*5}px;height:${6+v*5}px;background:${FC[i]}" title="${v} discipline${v>1?"s":""} in ${esc(FIELDS[i].short)}"></i>`:`<i class="z"></i>`));
+        row.append("div").attr("class","rbr").text(per.filter(v=>v).length);
+      });
+    });
+    rv.append("p").attr("class","fine").html(`Titles from <a href="${ROLE_SRC.onet.u}" target="_blank" rel="noopener">O*NET</a> reported job titles, the <a href="${ROLE_SRC.bls.u}" target="_blank" rel="noopener">US BLS</a> profile, career guides and 2026 hiring reports. Links between roles and disciplines are editorial; titles vary by country and employer.`);
+    this.host=host; this.update();
+  },
+  update(){ if(!this.host) return; this.host.selectAll(".rrow[data-id]").classed("on",function(){ return this.dataset.id===S.role; }); },
+  sync(){ this.update(); }, recolor(){}
+};
+function selectRole(r){
+  S.role = (S.role===r.id) ? null : r.id;
+  S.panelRole = S.role ? r : null;
+  refresh(); S.panelRole ? renderRolePanel(r) : renderPanel();
+  document.getElementById("app").classList.toggle("has-sel", !!S.role || S.sel.depth>0);
+}
+function renderRolePanel(r){
+  const el=d3.select("#panel").html("");
+  el.append("nav").attr("class","crumbs").html(`<button>Atlas</button><span>/</span><button>Roles</button><span>/</span><span style="color:#fff">${esc(r.name)}</span>`)
+    .selectAll("button").on("click",(e)=>{ if(e.target.textContent==="Roles") setView("roles"); else { S.panelRole=null; renderPanel(); } });
+  el.append("div").attr("class","level").html(`<i style="background:${ACC}"></i>Role · ${esc(ROLE_FAMILIES[r.fam])}${r.rising?' <span class="newtag">RISING</span>':""}`);
+  el.append("h2").text(r.name);
+  el.append("p").attr("class","lede").text(r.does);
+  const b=el.append("div").attr("class","block");
+  b.append("dl").attr("class","spec").html(`<dt>Works in</dt><dd>${esc(r.where)}</dd><dt>Also called</dt><dd>${esc(r.also)}</dd>`);
+  const d=el.append("div").attr("class","block"); d.append("h3").text(`Draws on ${r.cats.length} disciplines`);
+  const list=d.append("div").attr("class","list");
+  r.cats.forEach(c=>list.append("button").on("click",()=>{ S.panelRole=null; select(c); }).html(`<i style="background:${FC[c.data.fi]}"></i>${esc(c.data.name)}<small>${esc(FIELDS[c.data.fi].short)}</small>`));
+  const near=ROLES.filter(o=>o!==r).map(o=>({o,s:o.cats.filter(c=>r.catSet.has(c)).length})).filter(x=>x.s).sort((x,y)=>y.s-x.s).slice(0,5);
+  if(near.length){ const n=el.append("div").attr("class","block"); n.append("h3").text("Neighbouring roles"); const t=n.append("div").attr("class","tags");
+    near.forEach(({o})=>t.append("button").attr("class","tag").text(o.name).on("click",()=>selectRole(o))); }
+  const act=el.append("div").attr("class","btnrow").style("margin-top","18px");
+  act.append("button").attr("class","btn acc on").text(S.role===r.id?"✓ Highlighted in every view":"Highlight in every view").on("click",()=>selectRole(r));
+  act.append("button").attr("class","btn").text("See in constellation →").on("click",()=>{ if(S.role!==r.id) selectRole(r); setView("constel"); });
+  const s=ROLE_SRC[r.src]; if(s) el.append("div").attr("class","src").html(`${r.rising?"Listed among rising roles":"Title source"}: <a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>`);
+  document.getElementById("panel").scrollTop=0;
+}
+
+const VIEWS = {atlas, constel, threads, spectrum, index, roles, compass};
+const VIEW_ORDER = ["atlas","constel","threads","spectrum","index","roles","compass"];
 const META = {
   atlas:{cap:"<b>01 Atlas</b> — zoomable sunburst · hierarchy & part-to-whole",
     guide:"Rings run outward from <b>field</b> to <b>discipline</b> to <b>application</b>; each segment's angle is proportional to the number of applications it holds. Click a segment to zoom in and the centre to zoom out."},
@@ -1587,6 +1758,8 @@ const META = {
     guide:"Columns place each application by <b>maturity</b>, rows by its <b>primary medium</b>; marginal bars total each axis. Ringed dots are researched additions. Read it for where the discipline is settled and where it is still being invented."},
   index:{cap:"<b>05 Index</b> — typographic hierarchy · complete listing",
     guide:"The whole atlas as text, ordered as the data is structured. The fastest way to scan, search and cite; every entry opens its record in the panel."},
+  roles:{cap:"<b>06 Roles</b> — role × field matrix · careers",
+    guide:"Common <b>job titles</b> and the territory each draws on. Dot size is the number of disciplines a role touches in each field. Click a role to read about it and to highlight its disciplines and applications in every other view."},
   compass:{cap:"",
     guide:"A thinking tool for the <b>graduation project</b>. It ranks areas from the atlas against your concern, themes and skills; weighs formats against criteria you set; and drafts a proposal skeleton with a problem ladder and a realistic semester plan."}
 };
@@ -1645,6 +1818,7 @@ function renderPanel(){
     b.append("h3").text(`Profile · ${L.length} applications`);
     if(d.depth===0){ stackBar(b,"Field",root.children.map(f=>({l:FIELDS[f.data.fi].short, v:f.leaves().length, c:FC[f.data.fi]}))); stackBar(b,"Origin",[{l:"Source dataset",v:N_APPS-N_ADDED,c:"#8d929e"},{l:"Added from research",v:N_ADDED,c:ACC}]); }
     distributions(b,L);
+    if(d.depth===2){ const rl=rolesForCat(d); if(rl.length){ const rb=el.append("div").attr("class","block"); rb.append("h3").text("Typical roles"); const rt=rb.append("div").attr("class","tags"); rl.forEach(r=>rt.append("button").attr("class","tag"+(S.role===r.id?" on":"")).text(r.name).on("click",()=>selectRole(r))); } }
     if(d.depth===2){ const f=el.append("div").attr("class","block"); f.append("h3").text("Typical formats · skills");
       const t=f.append("div").attr("class","tags"); d.data.formats.forEach(k=>t.append("span").attr("class","tag flat").text(FORMATS[k].n));
       const t2=f.append("div").attr("class","tags").style("margin-top","6px"); d.data.skills.forEach(k=>t2.append("span").attr("class","tag flat").style("border-style","dashed").text(SKILLS[k])); }
@@ -1674,6 +1848,7 @@ function renderPanel(){
       <dt>Skills</dt><dd>${a.skills.map(k=>SKILLS[k]).join(" · ")}</dd>`);
     const tg=b.select(".tagcell").append("div").attr("class","tags");
     a.themes.forEach(k=>tg.append("button").attr("class","tag"+(S.theme===k?" on":"")).text(THEMES[k]).on("click",()=>setTheme(S.theme===k?null:k)));
+    const rl=rolesForCat(d.parent); if(rl.length){ const rb=el.append("div").attr("class","block"); rb.append("h3").text("Roles that do this work"); const rt=rb.append("div").attr("class","tags"); rl.forEach(r=>rt.append("button").attr("class","tag"+(S.role===r.id?" on":"")).text(r.name).on("click",()=>selectRole(r))); }
     const pinned=compass.st.pinned.includes(a.id);
     const pr=el.append("div").style("margin-top","16px").attr("class","btnrow");
     pr.append("button").attr("class","btn acc"+(pinned?" on":"")).text(pinned?"✓ Pinned to my compass":"+ Pin to my graduation compass").on("click",()=>compass.togglePin(d));
@@ -1722,6 +1897,8 @@ function renderRail(){
       .html(`<span class="sw"></span>${THEMES[k]}<span class="n">${themeMembers[k].length}</span>`)
       .on("click",()=>setTheme(S.theme===k?null:k));
   });
+  const rs=document.getElementById("roleSec"); rs.style.display=S.role?"":"none";
+  if(S.role){ const r=ROLE_BY_ID.get(S.role); d3.select("#roleChip").html("").append("button").attr("class","chip theme on").html(`<span class="sw"></span>${esc(r.name)}<span class="n">✕</span>`).on("click",()=>selectRole(r)); }
   d3.selectAll("#colorSeg button").classed("on",function(){ return this.dataset.m===S.color; });
   const key = S.color==="field" ? FIELDS.map((f,i)=>[FC[i],f.short]) : S.color==="maturity" ? [1,2,3].map(k=>[MAT_COLORS[k],MATURITY[k].name]) : MEDIUM_ORDER.map(k=>[MED_COLORS[k],MEDIUM[k].name]);
   d3.select("#colorKey").html(key.map(([c,l])=>`<div><i style="background:${c}"></i>${l}</div>`).join(""));
@@ -1768,7 +1945,7 @@ resEl.addEventListener("mousedown",e=>{ const li=e.target.closest("li"); if(li) 
    ========================================================= */
 function select(n){
   if(!n) return;
-  S.sel=n; hideTip(); renderPanel(); document.getElementById("app").classList.toggle("has-sel", n.depth>0);
+  S.sel=n; S.panelRole=null; hideTip(); renderPanel(); document.getElementById("app").classList.toggle("has-sel", n.depth>0);
   Object.entries(VIEWS).forEach(([k,v])=>{ if(!built.has(k)) return; if(k===S.view) v.sync&&v.sync(); else v.update&&v.update(); });
   bg.focus(colorOf(n)); writeHash();
 }
@@ -1781,6 +1958,7 @@ function setView(v){
   const run=()=>{
     S.view=v;
     document.getElementById("app").classList.toggle("compassing", v==="compass");
+    document.getElementById("app").classList.toggle("nocap", v==="roles");
     document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
     document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
     ensure(v); VIEWS[v].sync&&VIEWS[v].sync(); if(v==="compass") compass.render(); renderRail(); writeHash();
@@ -1798,6 +1976,14 @@ function togglePresent(on){
   setTimeout(()=>dispatchEvent(new Event("resize")),120);
 }
 document.getElementById("presentBtn").addEventListener("click",()=>togglePresent());
+const TS_STEPS=[1,1.15,1.3,1.5];
+function setTS(v){
+  TS=v; try{ localStorage.setItem("gd-ts",JSON.stringify(v)); }catch(e){}
+  document.documentElement.style.setProperty("--ts",v);
+  document.querySelectorAll("#tsz button").forEach(b=>b.classList.toggle("on",+b.dataset.ts===v));
+  [...built].forEach(k=>{ if(k!=="compass"&&k!=="index"&&k!=="roles") built.delete(k); }); ensure(S.view); VIEWS[S.view].sync&&VIEWS[S.view].sync();
+}
+document.querySelectorAll("#tsz button").forEach(b=>b.addEventListener("click",()=>setTS(+b.dataset.ts)));
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && document.getElementById("app").classList.contains("presenting")) togglePresent(false); });
 document.querySelectorAll("#colorSeg button").forEach(b=>b.addEventListener("click",()=>{
   S.color=b.dataset.m; renderRail(); Object.entries(VIEWS).forEach(([k,v])=>built.has(k)&&v.recolor()); renderPanel();
@@ -1805,8 +1991,9 @@ document.querySelectorAll("#colorSeg button").forEach(b=>b.addEventListener("cli
 document.addEventListener("keydown",e=>{
   const tg=e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA") return;
   if(e.key==="/"){ e.preventDefault(); qEl.focus(); qEl.select(); }
-  else if(/^[1-6]$/.test(e.key) && !e.metaKey && !e.ctrlKey){ setView(VIEW_ORDER[+e.key-1]); }
+  else if(/^[1-7]$/.test(e.key) && !e.metaKey && !e.ctrlKey){ setView(VIEW_ORDER[+e.key-1]); }
   else if((e.key==="p"||e.key==="P") && !e.metaKey && !e.ctrlKey){ togglePresent(); }
+  else if((e.key==="+"||e.key==="="||e.key==="-") && !e.metaKey && !e.ctrlKey){ const i=TS_STEPS.indexOf(TS); setTS(TS_STEPS[Math.max(0,Math.min(TS_STEPS.length-1,(i<0?0:i)+(e.key==="-"?-1:1)))]); }
   else if(e.key==="Escape"){ if(S.sel.parent) select(S.sel.parent); else if(S.theme) setTheme(null); }
 });
 let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ bg.resize(); [...built].forEach(k=>{ if(k!=="compass"&&k!=="index") built.delete(k); }); ensure(S.view); VIEWS[S.view].sync&&VIEWS[S.view].sync(); },160); });
@@ -1865,6 +2052,7 @@ void main(){
 (function init(){
   const [v,id] = location.hash.slice(1).split("/");
   if(id && byId.get(id)) S.sel=byId.get(id);
+  document.documentElement.style.setProperty("--ts",TS); document.querySelectorAll("#tsz button").forEach(b=>b.classList.toggle("on",+b.dataset.ts===TS));
   computeActive(); renderStats(); renderRail(); renderPanel();
   const start = VIEWS[v] ? v : "atlas";
   if(S.sel!==root) atlas.focus = S.sel.children ? S.sel : S.sel.parent;
