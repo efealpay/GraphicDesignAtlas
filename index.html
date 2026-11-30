@@ -64,6 +64,63 @@ mark{background:none;color:#fff;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
 .tsz button{padding:4px 7px;border-radius:999px;color:var(--dim);line-height:1}
 .tsz button:hover{color:#fff}
 .tsz button.on{background:rgba(255,255,255,.14);color:#fff}
+/* compass hierarchy */
+.cp-in .step{opacity:.9}
+.cp-in .step.next{opacity:1}
+.cp-in .step.next h4{color:#E2FF3B}
+.shead{display:flex;justify-content:space-between;align-items:baseline}
+.sst{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.08em}
+.cp-in .step.done .sst::before{content:"✓ DONE";color:#8FE06A}
+.cp-in .step.next .sst::before{content:"NEXT";color:#E2FF3B}
+.cp-in .step.done .sst,.cp-in .step.next .sst{font-size:0}
+.cp-in .step.done .sst::before,.cp-in .step.next .sst::before{font-size:9.5px}
+.chero{border:1px solid rgba(226,255,59,.35);border-radius:16px;padding:20px 22px;margin-bottom:28px;background:linear-gradient(150deg,rgba(226,255,59,.07),rgba(255,255,255,.01) 60%)}
+.chero h2{margin:8px 0 6px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.csub{margin:0;font-size:13px;line-height:1.55;color:var(--dim);max-width:640px}
+.cdir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 16px}
+.cd label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;margin-bottom:5px}
+.cd b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.cd b .plus,.rech .plus{font-weight:400;color:var(--dim);font-size:.75em}
+.cd small{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:4px}
+.cprog{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:12px;border-top:1px solid var(--line)}
+.cprog span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--faint)}
+.cprog i{width:9px;height:9px;border-radius:50%;border:1px solid var(--faint)}
+.cprog .ok{color:#cfd2d9}.cprog .ok i{background:#8FE06A;border-color:#8FE06A}
+.cprog .now{color:#E2FF3B}.cprog .now i{border-color:#E2FF3B;box-shadow:0 0 0 3px rgba(226,255,59,.2)}
+.cnext{margin-top:12px;font-size:13.5px;color:#fff}
+.cnext span{font-family:var(--mono);font-size:10px;color:var(--ink);background:#E2FF3B;border-radius:4px;padding:2px 6px;margin-right:9px;vertical-align:1px}
+.cnext.ok span{background:#8FE06A}
+.cstage{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;opacity:.78;transition:opacity .2s,border-color .2s}
+.cstage.next{opacity:1;border-color:rgba(226,255,59,.55);box-shadow:0 0 0 1px rgba(226,255,59,.15)}
+.cstage.done{opacity:.92}
+.cstage header{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;margin-bottom:12px}
+.cnum{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;border:1px solid var(--line2)}
+.cstage.next .cnum{background:#E2FF3B;color:var(--ink);border-color:#E2FF3B}
+.cstage.done .cnum{background:rgba(143,224,106,.15);border-color:#8FE06A;color:#8FE06A}
+.cstage h3{margin:3px 0 3px!important;font-family:var(--sans)!important;font-size:17px!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;color:#fff!important}
+.cstage header p{margin:0;font-size:12.5px;line-height:1.5;color:var(--dim)}
+.cstat{font-family:var(--mono);font-size:10px;color:#8FE06A;padding-top:6px}
+.cstage.next .cstat{color:#E2FF3B}
+.topcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.acard{position:relative;border:1px solid var(--line2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.02)}
+.acard.pinned{border-color:#E2FF3B;background:rgba(226,255,59,.06)}
+.ark{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.anm{text-align:left;font-size:15.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.anm:hover{text-decoration:underline;text-underline-offset:3px}
+.apa{font-family:var(--mono);font-size:9.5px;color:var(--dim);line-height:1.5}
+.acard .why{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:auto}
+.acard .why span{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.06);color:#bfc3cb}
+.acard .btn{align-self:flex-start;margin-top:6px}
+details.more{margin-top:12px}
+details.more>summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;color:var(--dim);list-style:none}
+details.more>summary::before{content:"+ ";color:#E2FF3B}
+details.more[open]>summary::before{content:"− "}
+details.more>summary:hover{color:#fff}
+.rec label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#E2FF3B}
+.rech{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 4px}
+.ladder label.root span{color:#E2FF3B}
+.ladder label.root input{border-color:rgba(226,255,59,.45)}
+@media (max-width:1400px){ .topcards{grid-template-columns:1fr} .cdir{grid-template-columns:1fr} }
 /* roles */
 #v-roles{overflow-y:auto}
 .rv{padding:52px 30px 60px}
@@ -140,7 +197,13 @@ button.rrow:hover{background:rgba(255,255,255,.04)}
 .app.compassing .rail{visibility:hidden;padding:0;border:0;overflow:hidden}
 .arc{cursor:pointer;transition:opacity .25s}
 .center-hit{cursor:pointer}
-.edge{fill:none;mix-blend-mode:screen;vector-effect:non-scaling-stroke}
+.edge{fill:none;vector-effect:non-scaling-stroke}
+#v-threads svg{--k:1}
+#v-threads .t-label{font-size:calc(11.5px * var(--ts) / var(--k))}
+#v-threads .t-cat{font-size:calc(10.5px * var(--ts) / var(--k))}
+#v-threads .hub-label{font-size:calc(12px * var(--ts) / var(--k));stroke-width:calc(4px / var(--k))}
+#v-threads .hub-count{font-size:calc(10px * var(--ts) / var(--k));stroke-width:calc(4px / var(--k))}
+#v-threads.zooming .edge{transition:none}
 .thint{position:absolute;left:22px;bottom:14px;font-family:var(--mono);font-size:10px;color:var(--faint);pointer-events:none}
 .t-dot,.t-label,.hub{cursor:pointer}
 .t-label{fill:#e4e6eb;transition:opacity .2s;paint-order:stroke;stroke:var(--ink);stroke-width:.25em;stroke-linejoin:round}
@@ -1221,21 +1284,19 @@ const threads = {
       g.append("text").attr("class","hub-count").attr("x",ox).attr("y",oy+dy+12).attr("text-anchor",anchor).text(hb.n);
     });
     this.hubG=hg;
-    const zoom=d3.zoom().scaleExtent([1,6]).on("zoom",e=>{ zg.attr("transform",e.transform); this.k=e.transform.k; this.rescale(); });
+    const zoom=d3.zoom().scaleExtent([1,6])
+      .on("zoom",e=>{ zg.attr("transform",e.transform); this.k=e.transform.k; this.svg.style("--k",this.k);
+        const all=this.R*this.step*this.k>=12.5*TS; if(all!==this._all){ this._all=all; this.update(); } })
+      .on("end",()=>this.rescale());
     svg.call(zoom).on("dblclick.zoom",null).on("dblclick",()=>svg.transition().duration(REDUCED?0:500).call(zoom.transform,d3.zoomIdentity));
     svg.on("click",e=>{ if(e.target===svg.node()){ if(S.theme) setTheme(null); if(S.sel!==root) select(root); } });
     host.append("div").attr("class","thint").text("scroll to zoom · drag to pan · double-click to reset · click empty space to clear");
     this.k=1; this.rescale();
   },
   rescale(){
-    const k=this.k||1, R=this.R;
-    this.tlabels.style("font-size",(11.5*TS/k)+"px")
-      .attr("transform",a=>{ const deg=a.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+9/k},0) ${a.ta>Math.PI?"rotate(180)":""}`; });
-    this.catLabels.style("font-size",(10.5*TS/k)+"px")
-      .attr("transform",c=>{ const deg=c.ta*180/Math.PI-90; return `rotate(${deg}) translate(${R+10/k},0) ${c.ta>Math.PI?"rotate(180)":""}`; });
-    this.hubG.selectAll(".hub-label").style("font-size",(12*TS/k)+"px").style("stroke-width",(4/k)+"px");
-    this.hubG.selectAll(".hub-count").style("font-size",(10*TS/k)+"px").style("stroke-width",(4/k)+"px");
+    const k=this.k||1; this.svg.style("--k",k);
     this.hubDots.attr("r",hb=>hb.r/Math.pow(k,.8));
+    this._all=this.R*this.step*k>=12.5*TS;
     this.update();
   },
   update(){
@@ -1400,8 +1461,9 @@ const compass = {
     const head=L.append("div").attr("class","cp-head");
     head.append("div").attr("class","kicker").style("color",ACC).text("Graduation project compass");
     head.append("h2").text("Find the area, then argue the medium.");
-    head.append("p").text("Four short steps. The compass ranks application areas from the atlas against what you care about and what you can do, then helps you choose a medium as an argument rather than a preference, and drafts a proposal skeleton. It suggests; you decide.");
-    const step=(n,t,h)=>{ const s=L.append("div").attr("class","step"); s.append("div").attr("class","sn").text("STEP 0"+n); s.append("h4").text(t); if(h) s.append("p").attr("class","h").html(h); return s; };
+    head.append("p").text("Answer on the left; your direction builds up on the right, stage by stage (A to E). It suggests; you decide.");
+    this.stepEls={};
+    const step=(n,t,h,opt)=>{ const s=L.append("div").attr("class","step"); const top=s.append("div").attr("class","shead"); top.append("span").attr("class","sn").text("STEP 0"+n); top.append("span").attr("class","sst").text(opt||""); s.append("h4").text(t); if(h) s.append("p").attr("class","h").html(h); this.stepEls[n]=s; return s; };
     const onIn=()=>{ this.save(); this.render(); };
 
     // 1
@@ -1431,7 +1493,7 @@ const compass = {
     });
 
     // 3
-    const s3=step(3,"What does the semester allow?","");
+    const s3=step(3,"What does the semester allow?","Sensible defaults are set; adjust them if your situation differs.","DEFAULTS SET");
     const wk=s3.append("div").attr("class","rng");
     wk.append("span").text("Weeks"); const wkI=wk.append("input").attr("type","range").attr("min",8).attr("max",16).attr("value",st.weeks); const wkB=wk.append("b").text(st.weeks);
     wkI.on("input",e=>{ st.weeks=+e.target.value; wkB.text(st.weeks); onIn(); });
@@ -1442,7 +1504,7 @@ const compass = {
     segs("Ground","mat",[[1,"Proven"],[2,"Mixed"],[3,"Frontier"]]);
 
     // 4
-    const s4=step(4,"What should the medium do for you?","Weight what matters. These weights drive the medium matrix; changing them is how you test your own argument.");
+    const s4=step(4,"What should the medium do for you?","Optional. Weight what matters; these weights drive the medium recommendation in stage B.","OPTIONAL");
     CRIT.forEach(([k,n,h])=>{ const r=s4.append("div").attr("class","rng").attr("title",h); r.append("span").text(n);
       const i=r.append("input").attr("type","range").attr("min",0).attr("max",5).attr("value",st.w[k]); const b=r.append("b").text(st.w[k]);
       i.on("input",e=>{ st.w[k]=+e.target.value; b.text(st.w[k]); onIn(); }); });
@@ -1546,35 +1608,107 @@ const compass = {
 `**AI use plan:** ${st.ai||"… (if you use AI at any stage, keep the AI document the course requires)"}`
     ].join("\n");
   },
+  progress(){
+    const st=this.st;
+    return [
+      {k:"concern", l:"Concern", done:!!st.topic.trim(), stage:"in", hint:"Write the concern you keep returning to (step 01)."},
+      {k:"themes",  l:"Themes",  done:st.themes.length>0, stage:"in", hint:"Pick one to three themes that pull you (step 01)."},
+      {k:"skills",  l:"Skills",  done:Object.keys(st.skills).length>0, stage:"in", hint:"Mark the skills you have, and one you want to learn (step 02)."},
+      {k:"area",    l:"Area",    done:st.pinned.length>0, stage:"A", hint:"Pin the application area you want to pursue."},
+      {k:"medium",  l:"Medium",  done:!!st.chosen, stage:"B", hint:"Confirm a medium: accept the recommendation or pick another."},
+      {k:"problem", l:"Problem", done:!!st.why[2].trim(), stage:"C", hint:"Climb the problem ladder down to a root you can act on."},
+      {k:"plan",    l:"Methods", done:st.methods.length>0, stage:"D", hint:"Choose the research methods you'll use."},
+      {k:"title",   l:"Title",   done:!!st.title.trim(), stage:"E", hint:"Give the project a working title and export the draft."}
+    ];
+  },
+  stage(O, key, num, title, purpose, nextStage){
+    const sec=O.append("section").attr("class","cstage"+(nextStage===key?" next":"")+(this.progress().filter(p=>p.stage===key).every(p=>p.done)?" done":""));
+    const h=sec.append("header");
+    h.append("span").attr("class","cnum").text(num);
+    const t=h.append("div"); t.append("h3").text(title); t.append("p").text(purpose);
+    const done=this.progress().filter(p=>p.stage===key).every(p=>p.done);
+    h.append("span").attr("class","cstat").text(nextStage===key?"NEXT":done?"✓ DONE":"");
+    return sec.append("div").attr("class","cbody");
+  },
   render(){
     if(!this.out) return;
-    const st=this.st, O=this.out.html(""), top=this.rankApps(), hasInput = st.themes.length||st.fields.length||Object.keys(st.skills).length||st.topic.trim();
-    // A — areas
-    const A=O.append("section"); A.append("h3").html(`Application areas to explore <small>pin up to 3 for your proposal</small>`);
-    if(!hasInput) A.append("div").attr("class","empty").text("Start on the left: write a concern, pick a theme or two, and mark your skills. Areas from all nine fields will rank here, with the reason for each.");
-    else { const mx=d3.max(top,r=>r.s)||1;
-      top.forEach((r,i)=>{ const row=A.append("div").attr("class","match");
-        row.append("span").attr("class","rk").text(String(i+1).padStart(2,"0"));
-        const c=row.append("div"); c.append("button").attr("class","nm").html(`${esc(r.a.data.name)}${r.a.data.added?'<span class="newtag">ADDED</span>':""}`).on("click",()=>select(r.a));
-        c.append("span").attr("class","pa").text(pathOf(r.a)+" · "+MEDIUM[r.a.data.medium].name+" · "+MATURITY[r.a.data.maturity].name);
-        c.append("div").attr("class","why").html(r.why.map(w=>`<span>${esc(w)}</span>`).join(""));
-        row.append("div").attr("class","sb").append("i").style("width",Math.max(4,r.s/mx*100)+"%");
-        row.append("button").attr("class","pin"+(st.pinned.includes(r.a.data.id)?" on":"")).attr("title","Pin to proposal").text("+").on("click",()=>this.togglePin(r.a));
-      });
-      const others=this.pinnedApps().filter(a=>!top.some(r=>r.a===a));
-      if(others.length) A.append("p").attr("class","h").style("font-size","11.5px").style("color","var(--dim)").html("Also pinned from the atlas: "+others.map(a=>`<b>${esc(a.data.name)}</b>`).join(", "));
-    }
-    // A2 — roles
-    if(hasInput){ const basis=this.pinnedApps().length?this.pinnedApps():top.slice(0,6).map(r=>r.a);
-      const rr=ROLES.map(r=>({r,s:basis.filter(a=>r.catSet.has(a.parent)).length})).filter(x=>x.s).sort((x,y)=>y.s-x.s||x.r.i-y.r.i).slice(0,4);
-      this.roleHits=rr.map(x=>x.r);
-      if(rr.length){ const R2=O.append("section"); R2.append("h3").html(`Roles this direction leads to <small>${this.pinnedApps().length?"from your pinned areas":"from the top areas"}</small>`);
-        const g=R2.append("div").attr("class","seeds");
-        rr.forEach(({r})=>g.append("button").attr("class","seed rolecard").on("click",()=>selectRole(r)).html(`<small>${esc(ROLE_FAMILIES[r.fam].toUpperCase())}${r.rising?" · RISING":""}</small><b>${esc(r.name)}</b><br><span>${esc(r.does)}</span>`)); } }
-    // B — medium matrix
+    const st=this.st, O=this.out.html(""), top=this.rankApps(), prog=this.progress();
+    const hasInput = st.themes.length||st.fields.length||Object.keys(st.skills).length||st.topic.trim();
+    const nxt = prog.find(p=>!p.done), nextStage = nxt ? nxt.stage : null;
     const F=this.rankFormats(top); if(!st.primary || !FORMATS[st.primary] || !st.chosen) st.primary=F[0].k;
-    const B=O.append("section"); B.append("h3").html(`Medium decision matrix <small>click a row for primary · shift-click for supporting</small>`);
-    const tb=B.append("table").attr("class","mx"), th=tb.append("tr");
+    const pins=this.pinnedApps(), area = pins[0] || (top[0]&&top[0].a);
+    const basis = pins.length?pins:top.slice(0,6).map(r=>r.a);
+    const rr = hasInput ? ROLES.map(r=>({r,s:basis.filter(a=>r.catSet.has(a.parent)).length})).filter(x=>x.s).sort((x,y)=>y.s-x.s||x.r.i-y.r.i).slice(0,3) : [];
+    this.roleHits=rr.map(x=>x.r);
+    // left step ticks
+    if(this.stepEls){ const d1=prog[0].done&&prog[1].done, d2=prog[2].done;
+      this.stepEls[1].classed("done",d1).classed("next",!d1); this.stepEls[2].classed("done",d2).classed("next",d1&&!d2); }
+
+    // ---------- HERO: your direction ----------
+    const H=O.append("section").attr("class","chero");
+    H.append("div").attr("class","kicker").style("color",ACC).text("Your direction");
+    if(!hasInput){
+      H.append("h2").text("Start on the left with what you care about.");
+      H.append("p").attr("class","csub").text("Write a concern, pick a theme or two and mark your skills. Your direction, a recommended medium and the next step will build up here as you go.");
+    } else {
+      const g=H.append("div").attr("class","cdir");
+      const cell=(lab,val,sub,acc)=>{ const c=g.append("div").attr("class","cd"); c.append("label").text(lab); c.append("b").attr("class",acc?"acc":null).html(val); if(sub) c.append("small").html(sub); };
+      cell(pins.length?"Area (pinned)":"Area (suggested)", esc(area.data.name), esc(pathOf(area)), false);
+      cell(st.chosen?"Medium (chosen)":"Medium (recommended)", esc(FORMATS[st.primary].n)+(st.secondary?` <span class="plus">+ ${esc(FORMATS[st.secondary].n)}</span>`:""), st.chosen?"":"confirm it in stage B", false);
+      cell("Leads to roles", rr.length?rr.map(x=>esc(x.r.name)).join("<br>"):"—", "", false);
+    }
+    const pg=H.append("div").attr("class","cprog");
+    prog.forEach(p=>pg.append("span").attr("class",p.done?"ok":p===nxt?"now":"").html(`<i></i>${p.l}`));
+    if(nxt) H.append("div").attr("class","cnext").html(`<span>NEXT</span>${esc(nxt.hint)}`);
+    else H.append("div").attr("class","cnext ok").html(`<span>READY</span>All steps done. Copy the draft from stage E and rewrite it in your own words.`);
+
+    // ---------- A: area ----------
+    const A=this.stage(O,"A","A","Choose an area","Ranked against your concern, themes and skills. Pin the one you would defend in a jury.",nextStage);
+    if(!hasInput) A.append("div").attr("class","empty").text("Areas appear once you've filled in step 01.");
+    else {
+      const mx=d3.max(top,r=>r.s)||1;
+      const card=(r,i,big)=>{ const pinned=st.pinned.includes(r.a.data.id);
+        const c=(big?A.select(".topcards"):A.select(".morelist")).append("div").attr("class",big?"acard"+(pinned?" pinned":""):"match");
+        if(big){
+          c.append("div").attr("class","ark").text("0"+(i+1));
+          c.append("button").attr("class","anm").html(`${esc(r.a.data.name)}${r.a.data.added?'<span class="newtag">ADDED</span>':""}`).on("click",()=>select(r.a));
+          c.append("div").attr("class","apa").text(pathOf(r.a)+" · "+MEDIUM[r.a.data.medium].name+" · "+MATURITY[r.a.data.maturity].name);
+          c.append("div").attr("class","why").html(r.why.map(w=>`<span>${esc(w)}</span>`).join(""));
+          c.append("button").attr("class","btn acc"+(pinned?" on":"")).text(pinned?"✓ Pinned":"+ Pin this area").on("click",()=>this.togglePin(r.a));
+        } else {
+          c.append("span").attr("class","rk").text(String(i+1).padStart(2,"0"));
+          const d=c.append("div"); d.append("button").attr("class","nm").text(r.a.data.name).on("click",()=>select(r.a));
+          d.append("span").attr("class","pa").text(pathOf(r.a));
+          c.append("div").attr("class","sb").append("i").style("width",Math.max(4,r.s/mx*100)+"%");
+          c.append("button").attr("class","pin"+(pinned?" on":"")).attr("title","Pin").text("+").on("click",()=>this.togglePin(r.a));
+        } };
+      A.append("div").attr("class","topcards"); top.slice(0,3).forEach((r,i)=>card(r,i,true));
+      const det=A.append("details").attr("class","more"); det.append("summary").text(`Show ${top.length-3} more areas`);
+      const ml=det.append("div").attr("class","morelist");
+      top.slice(3).forEach((r,i)=>{ const pinned=st.pinned.includes(r.a.data.id); const c=ml.append("div").attr("class","match");
+        c.append("span").attr("class","rk").text(String(i+4).padStart(2,"0"));
+        const d=c.append("div"); d.append("button").attr("class","nm").text(r.a.data.name).on("click",()=>select(r.a)); d.append("span").attr("class","pa").text(pathOf(r.a));
+        c.append("div").attr("class","sb").append("i").style("width",Math.max(4,r.s/mx*100)+"%");
+        c.append("button").attr("class","pin"+(pinned?" on":"")).attr("title","Pin").text("+").on("click",()=>this.togglePin(r.a)); });
+      const others=pins.filter(a=>!top.some(r=>r.a===a));
+      if(others.length) A.append("p").attr("class","fine").style("margin-top","10px").html("Also pinned from the atlas: "+others.map(a=>`<b>${esc(a.data.name)}</b>`).join(", "));
+    }
+
+    // ---------- B: medium ----------
+    const B=this.stage(O,"B","B","Decide the medium","A medium is an argument, not a preference. Here is the strongest one for your weights; compare before you commit.",nextStage);
+    const P=F.find(x=>x.k===st.primary), alt=F.find(x=>x!==P);
+    const rec=B.append("div").attr("class","rec");
+    rec.append("label").text(st.chosen?"YOUR MEDIUM":"RECOMMENDED");
+    rec.append("div").attr("class","rech").html(`${esc(P.f.n)}${st.secondary?`<span class="plus"> + ${esc(FORMATS[st.secondary].n)}</span>`:""}`);
+    rec.append("div").attr("class","argue").html(this.argument(F));
+    [st.primary,st.secondary].filter(Boolean).forEach((k,i)=>rec.append("div").attr("class","caution").html(`<span>${i?"SUPPORT":"SCOPE"}</span><div>${esc(FORMATS[k].c)}</div>`));
+    const rb=rec.append("div").attr("class","btnrow").style("margin-top","12px");
+    if(!st.chosen) rb.append("button").attr("class","btn acc").text(`✓ Go with ${P.f.n.toLowerCase()}`).on("click",()=>{ st.chosen=true; this.save(); this.render(); });
+    else rb.append("button").attr("class","btn").text("Let the compass recommend again").on("click",()=>{ st.chosen=false; this.save(); this.render(); });
+    rb.append("span").attr("class","fine").style("margin","0 0 0 6px").style("align-self","center").text(`Runner-up: ${alt.f.n}`);
+    const md=B.append("details").attr("class","more"); md.append("summary").text(`Compare all ${F.length} formats`);
+    md.append("p").attr("class","fine").style("margin","8px 0").text("Click a row to make it your primary medium; shift-click for a supporting one. The weights come from step 04.");
+    const tb=md.append("table").attr("class","mx"), th=tb.append("tr");
     ["Format",...CRIT.map(c=>c[1]),"Your skills","Score",""].forEach((t,i)=>th.append("th").text(t).attr("title",i>0&&i<=5?CRIT[i-1][2]:null));
     const mxT=d3.max(F,f=>f.total);
     F.forEach(fr=>{
@@ -1586,35 +1720,34 @@ const compass = {
       tr.append("td").html(`<div class="tb"><span class="mb"><i style="width:${fr.total/mxT*100}%"></i></span><b>${fr.total.toFixed(1)}</b></div>`);
       tr.append("td").html(fr.k===st.primary?'<span class="role">PRIMARY</span>':fr.k===st.secondary?'<span class="role">SUPPORT</span>':"");
     });
-    B.append("div").attr("class","argue").html(this.argument(F));
-    [st.primary,st.secondary].filter(Boolean).forEach((k,i)=>B.append("div").attr("class","caution").html(`<span>${i?"SUPPORT":"SCOPE"}</span><div><b>${esc(FORMATS[k].n)}:</b> ${esc(FORMATS[k].c)}</div>`));
-    // C — seeds
-    const C=O.append("section"); C.append("h3").html(`Project seeds <small>prompts to argue with, not briefs to accept</small>`);
-    const sd=this.seeds(top);
-    if(!sd.length) C.append("div").attr("class","empty").text("Seeds appear once areas are ranked.");
-    else { const g=C.append("div").attr("class","seeds"); sd.forEach((s,i)=>g.append("div").attr("class","seed").html(`<small>SEED ${i+1} · ${esc(s.x.parent.data.name.toUpperCase())}</small>${s.html}`));
-      C.append("div").style("margin-top","10px").append("button").attr("class","btn").text("↻ More seeds").on("click",()=>{ st.seed++; this.save(); this.render(); }); }
-    // D — problem ladder
-    const D=O.append("section"); D.append("h3").html(`Problem ladder <small>symptom → cause → root</small>`);
-    D.append("p").attr("class","h").style("font-size","12px").style("color","var(--dim)").style("margin","0 0 10px").text("Juries keep asking the same thing: is this the symptom or the problem? Write the symptom you noticed, ask why twice, and keep the last answer as the problem your design acts on.");
-    const lad=D.append("div").attr("class","ladder");
+
+    // ---------- C: problem ----------
+    const C=this.stage(O,"C","C","Frame the problem","Juries keep asking whether this is the symptom or the problem. Ask why twice; the last answer is what your design acts on.",nextStage);
+    const lad=C.append("div").attr("class","ladder");
     [["SYMPTOM","What you noticed, e.g. people feel lonely in dorms"],["WHY?","Why does that happen?"],["ROOT","Why does that happen, at a level design can change?"]].forEach(([l,ph],i)=>{
-      const lb=lad.append("label"); lb.append("span").text(l);
-      lb.append("input").attr("type","text").attr("placeholder",ph).property("value",st.why[i]).on("input",e=>{ st.why[i]=e.target.value; this.save(); this.updateMd(top,F); }); });
-    // E — plan
-    const E=O.append("section"); E.append("h3").html(`Semester plan <small>${st.weeks} weeks · tool learning is scheduled, not assumed</small>`);
-    const tl=E.append("div").attr("class","tl"), T=this.timeline();
+      const lb=lad.append("label").attr("class",i===2?"root":null); lb.append("span").text(l);
+      lb.append("input").attr("type","text").attr("placeholder",ph).property("value",st.why[i]).on("input",e=>{ st.why[i]=e.target.value; this.save(); this.updateMd(top,F); }).on("change",()=>this.render()); });
+    const sd=this.seeds(top);
+    if(sd.length){ const sdet=C.append("details").attr("class","more"); sdet.append("summary").text("Need a nudge? Three project seeds");
+      const g=sdet.append("div").attr("class","seeds").style("margin-top","10px"); sd.forEach((s,i)=>g.append("div").attr("class","seed").html(`<small>SEED ${i+1} · ${esc(s.x.parent.data.name.toUpperCase())}</small>${s.html}`));
+      sdet.append("div").style("margin-top","10px").append("button").attr("class","btn").text("↻ More seeds").on("click",()=>{ st.seed++; this.save(); this.render(); }); }
+
+    // ---------- D: plan ----------
+    const D=this.stage(O,"D","D","Plan the semester",`${st.weeks} weeks. Tool learning is scheduled, not assumed; the plan follows from your medium.`,nextStage);
+    const tl=D.append("div").attr("class","tl"), T=this.timeline();
     T.forEach(p=>{ const r=tl.append("div"); r.append("span").attr("class","wk").text(`W${p.from}${p.to>p.from?"–"+p.to:""}`);
       r.append("span").text(p.n); const b=r.append("div").attr("class","bar"); b.append("i").style("left",((p.from-1)/st.weeks*100)+"%").style("width",(p.d/st.weeks*100)+"%"); });
-    E.append("p").attr("class","h").style("margin","14px 0 6px").style("font-size","11.5px").style("color","var(--dim)").text("Research methods you'll use");
-    const mp=E.append("div").attr("class","pills");
-    METHODS.forEach(m=>mp.append("button").attr("class","pill"+(st.methods.includes(m)?" on":"")).text(m).on("click",function(){ const i=st.methods.indexOf(m); if(i>=0) st.methods.splice(i,1); else st.methods.push(m); d3.select(this).classed("on",st.methods.includes(m)); compass.save(); compass.updateMd(top,F); }));
-    // F — proposal
-    const G=O.append("section"); G.append("h3").html(`Proposal draft <small>copy into your GRA 401 proposal and rewrite in your own words</small>`);
+    D.append("p").attr("class","h").style("margin","14px 0 6px").style("font-size","12px").style("color","var(--dim)").text("Research methods you'll use");
+    const mp=D.append("div").attr("class","pills");
+    METHODS.forEach(m=>mp.append("button").attr("class","pill"+(st.methods.includes(m)?" on":"")).text(m).on("click",()=>{ const i=st.methods.indexOf(m); if(i>=0) st.methods.splice(i,1); else st.methods.push(m); this.save(); this.render(); }));
+
+    // ---------- E: proposal ----------
+    const G=this.stage(O,"E","E","Draft the proposal","Everything above, assembled. Copy it into your GRA 401 proposal and rewrite it in your own words.",nextStage);
     const g2=G.append("div").style("display","grid").style("grid-template-columns","1fr 1fr").style("gap","8px").style("margin-bottom","10px");
-    g2.append("input").attr("type","text").attr("placeholder","Working title").property("value",st.title).on("input",e=>{ st.title=e.target.value; this.save(); this.updateMd(top,F); });
+    g2.append("input").attr("type","text").attr("placeholder","Working title").property("value",st.title).on("input",e=>{ st.title=e.target.value; this.save(); this.updateMd(top,F); }).on("change",()=>this.render());
     g2.append("input").attr("type","text").attr("placeholder","AI use plan (tools, stage, what stays yours)").property("value",st.ai).on("input",e=>{ st.ai=e.target.value; this.save(); this.updateMd(top,F); });
-    this.mdEl=G.append("pre").attr("class","md");
+    const pd=G.append("details").attr("class","more").property("open",!nxt||nxt.stage==="E"); pd.append("summary").text("Preview the draft");
+    this.mdEl=pd.append("pre").attr("class","md").style("margin-top","10px");
     const br=G.append("div").attr("class","btnrow");
     br.append("button").attr("class","btn acc").text("Copy markdown").on("click",function(){ navigator.clipboard?.writeText(compass.md).then(()=>{ this.textContent="Copied"; setTimeout(()=>this.textContent="Copy markdown",1400); }); });
     br.append("button").attr("class","btn").text("Download .md").on("click",()=>{ const b=new Blob([this.md],{type:"text/markdown"}), u=URL.createObjectURL(b), a=document.createElement("a"); a.href=u; a.download=(slug(st.title)||"graduation-proposal")+".md"; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); });
