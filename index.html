@@ -121,6 +121,22 @@ details.more>summary:hover{color:#fff}
 .ladder label.root span{color:#E2FF3B}
 .ladder label.root input{border-color:rgba(226,255,59,.45)}
 @media (max-width:1400px){ .topcards{grid-template-columns:1fr} .cdir{grid-template-columns:1fr} }
+/* alumni layer */
+.trblock{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:8px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.trblock h4{margin:0 0 10px;font-size:13.5px;font-weight:600}
+.trblock h4 small{font-family:var(--mono);font-size:9.5px;color:var(--faint);font-weight:400;margin-left:6px}
+.trbar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 38px;gap:10px;align-items:center;font-size:12px;margin:4px 0}
+.trbar span small{font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.trbar i,.ralum i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.trbar i b,.ralum i b{display:block;height:100%;background:#E30A17}
+.trbar em,.ralum em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#cfd2d9;text-align:right}
+.ralum{display:grid;grid-template-columns:1fr 28px;gap:6px;align-items:center;padding-right:4px}
+.ralum em.z{color:var(--faint);text-align:left}
+.rsort{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.rsort .seg{width:260px}
+.tralum .trbig b{font-size:30px;font-weight:600;color:#fff;margin-right:8px;letter-spacing:-.02em}
+.tralum .trbig span{font-size:12.5px;color:var(--dim)}
+@media (max-width:1180px){ .trblock{grid-template-columns:1fr} }
 /* roles */
 #v-roles{overflow-y:auto}
 .rv{padding:52px 30px 60px}
@@ -133,7 +149,7 @@ details.more>summary:hover{color:#fff}
 .ladder-strip .arr{color:var(--faint);font-size:12px}
 .ladder-strip .lsrc{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
 .rgrid{display:grid;grid-template-columns:1fr}
-.rrow{display:grid;grid-template-columns:minmax(240px,1.6fr) repeat(var(--n),minmax(46px,1fr)) 54px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;border-radius:6px;transition:background .15s}
+.rrow{display:grid;grid-template-columns:minmax(230px,1.6fr) repeat(var(--n),minmax(40px,1fr)) 46px 110px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;border-radius:6px;transition:background .15s}
 button.rrow:hover{background:rgba(255,255,255,.04)}
 .rrow.on{background:rgba(226,255,59,.08);box-shadow:inset 3px 0 0 #E2FF3B}
 .rhead{position:sticky;top:0;z-index:2;background:rgba(10,12,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2)}
@@ -1655,7 +1671,7 @@ const compass = {
       const cell=(lab,val,sub,acc)=>{ const c=g.append("div").attr("class","cd"); c.append("label").text(lab); c.append("b").attr("class",acc?"acc":null).html(val); if(sub) c.append("small").html(sub); };
       cell(pins.length?"Area (pinned)":"Area (suggested)", esc(area.data.name), esc(pathOf(area)), false);
       cell(st.chosen?"Medium (chosen)":"Medium (recommended)", esc(FORMATS[st.primary].n)+(st.secondary?` <span class="plus">+ ${esc(FORMATS[st.secondary].n)}</span>`:""), st.chosen?"":"confirm it in stage B", false);
-      cell("Leads to roles", rr.length?rr.map(x=>esc(x.r.name)).join("<br>"):"—", "", false);
+      cell("Leads to roles", rr.length?rr.map(x=>esc(x.r.name)+(x.r.tr?` <span class="plus">· ${x.r.tr.n} Bilkent grads</span>`:"")).join("<br>"):"—", "", false);
     }
     const pg=H.append("div").attr("class","cprog");
     prog.forEach(p=>pg.append("span").attr("class",p.done?"ok":p===nxt?"now":"").html(`<i></i>${p.l}`));
@@ -1814,7 +1830,11 @@ const ROLES = ROLES_RAW.map(([fam,name,where,does,cs,also,src,rising],i)=>{
   const list=cs.split("|").map(n=>{ const c=catByName.get(n); if(!c) console.warn("Role link missing:",n); return c; }).filter(Boolean);
   return {id:"r-"+slug(name), i, fam, name, where, does, cats:list, catSet:new Set(list), also, src, rising:!!rising};
 });
+const TR = {"n": 241, "cls": 208, "roles": {"Graphic Designer": {"n": 70, "i": 23, "t": ["Graphic Designer", "Graphic Design Intern", "Designer"]}, "Freelance Designer / Studio Founder": {"n": 15, "i": 0, "t": ["Founder", "Co-Founder"]}, "Marketing / Content Designer": {"n": 35, "i": 6, "t": ["Marketing Artist"]}, "Art Director": {"n": 17, "i": 2, "t": ["Art Director"]}, "Medical / Scientific Illustrator": {"n": 1, "i": 0, "t": []}, "UX Designer": {"n": 13, "i": 4, "t": ["Ui/Ux Designer", "Ui/Ux Design Intern"]}, "Design Educator / Writer / Curator": {"n": 23, "i": 0, "t": ["Assistant Professor", "Instructor"]}, "Illustrator": {"n": 6, "i": 0, "t": []}, "Game Designer": {"n": 2, "i": 0, "t": []}, "UI Designer": {"n": 2, "i": 0, "t": []}, "Motion Designer": {"n": 11, "i": 2, "t": ["Motion Designer", "Motion Graphic Designer"]}, "Game UI Artist": {"n": 6, "i": 0, "t": []}, "Product Designer": {"n": 3, "i": 0, "t": []}, "Design Director / Head of Design": {"n": 2, "i": 0, "t": []}, "3D Artist / CGI Generalist": {"n": 2, "i": 0, "t": []}}, "sectors": [["UI/UX & product design", 42], ["Academia & education", 38], ["Advertising, marketing & PR", 26], ["Gaming", 26], ["Media, publishing & entertainment", 19], ["Retail, e-commerce & fashion", 16], ["Design studios & creative agencies", 13], ["Public sector, NGOs & culture", 8], ["Healthcare", 8], ["Entrepreneurship", 7]], "sn": 235};
 const ROLE_BY_ID = new Map(ROLES.map(r=>[r.id,r]));
+ROLES.forEach(r=>{ r.tr = TR.roles[r.name] || null; });
+const TR_SRC = "Bilkent GRA alumni: LinkedIn records of graduates (Feb 2026 export, "+TR.n+" with a listed position) and the department's alumni outcomes report (April 2026, n="+TR.sn+"). Aggregated counts only: no individual names or employers.";
+const TR_MAX = d3.max(ROLES,r=>r.tr?r.tr.n:0)||1;
 const rolesForCat = c => ROLES.filter(r=>r.catSet.has(c));
 
 /* VIEW 7 — ROLES */
@@ -1829,22 +1849,37 @@ const roles = {
     ld.append("span").attr("class","lk").text("A TYPICAL LADDER");
     LADDER.forEach((l,i)=>{ if(i) ld.append("span").attr("class","arr").text("→"); ld.append("span").attr("class","st").text(l); });
     ld.append("a").attr("class","lsrc").attr("href",ROLE_SRC.teal.u).attr("target","_blank").attr("rel","noopener").text("source: Teal");
+    const tb=rv.append("div").attr("class","trblock");
+    const c1=tb.append("div"); c1.append("h4").html(`Where Bilkent GRA graduates work <small>sector, n=${TR.sn}</small>`);
+    const smax=d3.max(TR.sectors,d=>d[1]);
+    TR.sectors.forEach(([n,v])=>c1.append("div").attr("class","trbar").html(`<span>${esc(n)}</span><i><b style="width:${v/smax*100}%"></b></i><em>${Math.round(v/TR.sn*100)}%</em>`));
+    const c2=tb.append("div"); c2.append("h4").html(`Most common roles among graduates <small>by current title, n=${TR.cls}</small>`);
+    const tops=ROLES.filter(r=>r.tr).sort((x,y)=>y.tr.n-x.tr.n).slice(0,8);
+    tops.forEach(r=>c2.append("div").attr("class","trbar").html(`<span>${esc(r.name)}</span><i><b style="width:${r.tr.n/TR_MAX*100}%"></b></i><em>${r.tr.n}</em>`));
+    c2.append("p").attr("class","fine").style("margin-top","10px").text("A Türkiye-specific title: in the mobile games industry, \"Marketing Artist\" (ad creatives for games) is one of the most common first jobs among graduates.");
+    rv.append("p").attr("class","fine").style("margin","6px 0 18px").text(TR_SRC);
+    const so=rv.append("div").attr("class","rsort"); so.append("span").text("Order roles by");
+    const sg=so.append("div").attr("class","seg");
+    [["fam","Family"],["alumni","Bilkent graduates"]].forEach(([k,l])=>sg.append("button").text(l).classed("on",(this.order||"fam")===k).on("click",()=>{ this.order=k; this.build(); }));
     const grid=rv.append("div").attr("class","rgrid").style("--n",FIELDS.length);
     const hrow=grid.append("div").attr("class","rrow rhead");
     hrow.append("div").attr("class","rname").html("<span>Role</span>");
     FIELDS.forEach((f,i)=>hrow.append("div").attr("class","rfh").attr("title",f.name).html(`<span style="color:${f.color}">${esc(f.tiny)}</span>`));
     hrow.append("div").attr("class","rbr").text("Fields");
-    ROLE_FAMILIES.forEach((fam,fi)=>{
-      grid.append("div").attr("class","rfam").text(fam);
-      ROLES.filter(r=>r.fam===fi).forEach(r=>{
+    hrow.append("div").attr("class","rbr").style("text-align","left").text("Bilkent grads");
+    const groups = (this.order==="alumni") ? [[null, [...ROLES].sort((a,b)=>(b.tr?b.tr.n:0)-(a.tr?a.tr.n:0))]] : ROLE_FAMILIES.map((fam,fi)=>[fam, ROLES.filter(r=>r.fam===fi)]);
+    groups.forEach(([fam,list])=>{
+      if(fam) grid.append("div").attr("class","rfam").text(fam);
+      list.forEach(r=>{
         const row=grid.append("button").attr("class","rrow").attr("data-id",r.id).on("click",()=>selectRole(r));
         row.append("div").attr("class","rname").html(`<b>${esc(r.name)}</b>${r.rising?'<span class="rise">RISING</span>':""}<small>${esc(r.where)}</small>`);
         const per=FIELDS.map((f,i)=>r.cats.filter(c=>c.data.fi===i).length), mx=d3.max(per)||1;
         per.forEach((v,i)=>row.append("div").attr("class","rcell").html(v?`<i style="width:${6+v*5}px;height:${6+v*5}px;background:${FC[i]}" title="${v} discipline${v>1?"s":""} in ${esc(FIELDS[i].short)}"></i>`:`<i class="z"></i>`));
         row.append("div").attr("class","rbr").text(per.filter(v=>v).length);
+        row.append("div").attr("class","ralum").html(r.tr?`<i><b style="width:${r.tr.n/TR_MAX*100}%"></b></i><em>${r.tr.n}</em>`:`<em class="z">—</em>`);
       });
     });
-    rv.append("p").attr("class","fine").html(`Titles from <a href="${ROLE_SRC.onet.u}" target="_blank" rel="noopener">O*NET</a> reported job titles, the <a href="${ROLE_SRC.bls.u}" target="_blank" rel="noopener">US BLS</a> profile, career guides and 2026 hiring reports. Links between roles and disciplines are editorial; titles vary by country and employer.`);
+    rv.append("p").attr("class","fine").html(`Bilkent column: graduates whose current LinkedIn title maps to the role (${TR.cls} of ${TR.n} matched by keywords; indicative, not a census). Titles from <a href="${ROLE_SRC.onet.u}" target="_blank" rel="noopener">O*NET</a> reported job titles, the <a href="${ROLE_SRC.bls.u}" target="_blank" rel="noopener">US BLS</a> profile, career guides and 2026 hiring reports. Links between roles and disciplines are editorial; titles vary by country and employer.`);
     this.host=host; this.update();
   },
   update(){ if(!this.host) return; this.host.selectAll(".rrow[data-id]").classed("on",function(){ return this.dataset.id===S.role; }); },
@@ -1865,6 +1900,11 @@ function renderRolePanel(r){
   el.append("p").attr("class","lede").text(r.does);
   const b=el.append("div").attr("class","block");
   b.append("dl").attr("class","spec").html(`<dt>Works in</dt><dd>${esc(r.where)}</dd><dt>Also called</dt><dd>${esc(r.also)}</dd>`);
+  if(r.tr){ const t=el.append("div").attr("class","block tralum"); t.append("h3").text("Bilkent GRA graduates in this role");
+    t.append("div").attr("class","trbig").html(`<b>${r.tr.n}</b><span>graduates${r.tr.i?`, ${r.tr.i} of them interns or apprentices`:""}</span>`);
+    if(r.tr.t.length) t.append("p").attr("class","fine").style("margin","6px 0 0").html(`Common titles: ${r.tr.t.map(esc).join(", ")}`);
+  }
+  else { el.append("div").attr("class","block tralum").append("p").attr("class","fine").style("margin","0").text("No Bilkent GRA graduates with this title in the current LinkedIn sample."); }
   const d=el.append("div").attr("class","block"); d.append("h3").text(`Draws on ${r.cats.length} disciplines`);
   const list=d.append("div").attr("class","list");
   r.cats.forEach(c=>list.append("button").on("click",()=>{ S.panelRole=null; select(c); }).html(`<i style="background:${FC[c.data.fi]}"></i>${esc(c.data.name)}<small>${esc(FIELDS[c.data.fi].short)}</small>`));
