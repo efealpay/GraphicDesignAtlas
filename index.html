@@ -433,6 +433,45 @@ footer .r{margin-left:auto}
   #printout{position:absolute;left:0;top:0;color:#000;background:#fff;white-space:pre-wrap;font-family:var(--mono);font-size:11px;padding:20mm}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* examples layer */
+.exhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exhd h3{margin:0}
+.trtog{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;color:#c9ccd3}
+.trtog.on{background:#E30A17;border-color:#E30A17;color:#fff}
+.exgrid{display:grid;gap:10px;margin-top:10px}
+.excard{border:1px solid var(--line);border-radius:10px;padding:11px 12px 10px;background:rgba(255,255,255,.02)}
+.excard.tr{border-left:2px solid #E30A17}
+.excard figure{margin:-11px -12px 10px;border-radius:9px 9px 0 0;overflow:hidden;background:#0d0e12}
+.excard figure img{display:block;width:100%;max-height:220px;object-fit:contain;background:#e9e5da}
+.excard figcaption{font-size:9.5px;line-height:1.4;color:var(--faint);padding:5px 10px 6px;font-family:var(--mono)}
+.excard figcaption a{color:inherit}
+.exh{display:flex;align-items:baseline;gap:8px}
+.exh .ext{font-weight:600;font-size:13.5px;line-height:1.3;color:#fff;text-decoration:none}
+.exh .ext:hover{text-decoration:underline}
+.trtag{font-family:var(--mono);font-size:8.5px;color:#ff8a8a;border:1px solid rgba(255,138,138,.5);border-radius:3px;padding:0 4px}
+.exm{display:flex;gap:8px;align-items:baseline;margin-top:3px;font-size:11.5px;color:var(--dim)}
+.exm .who{color:#d9dce2;font-size:11.5px;padding:0;text-align:left;border-bottom:1px dotted var(--line2)}
+.exm .who:hover{color:#fff;border-color:#fff}
+.exm span{font-family:var(--mono);font-size:10.5px}
+.excard p{font-size:12px;line-height:1.5;color:#c3c7cf;margin:6px 0 0}
+.exf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.exf a{font-size:10.5px;color:var(--dim);font-family:var(--mono);text-decoration:none}
+.exf a:hover{color:#fff}
+.exf .play{font-size:11px;padding:3px 9px;border:1px solid var(--line2);border-radius:6px;color:#e6e8ec}
+.exv{margin-top:9px}
+.exv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#000}
+.exv .cr{font-size:9.5px;color:var(--faint);font-family:var(--mono);margin-top:4px}
+.exc{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.exc button{font-size:10.5px;color:#c9ccd3;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.exc button i{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.exmore{margin-top:10px;width:100%}
+.exnote{margin-top:10px}
+.exblock.alum{opacity:.75}
+.cctl .exrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:10px}
+.cctl .exrow button{font-size:11.5px;padding:5px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);transition:all .15s}
+.cctl .exrow button:hover{color:#fff;border-color:var(--line2)}
+.cctl .exrow button.on{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.cctl .exrow button[data-x=tr].on{background:#E30A17;border-color:#E30A17}
 </style>
 </head>
 <body>
@@ -944,7 +983,7 @@ const CLUSTERS = {
 };
 const OVERLAYS = {none:"None", discipline:"Discipline", kindred:"Kindred", web:"Theme web"};
 const constel = {
-  cluster: store.get("gd-cluster")||"field", overlay: store.get("gd-overlay")||"kindred", markNew:true, hover:null, t:d3.zoomIdentity, focus:null, mouse:null, wantFocus:false,
+  cluster: store.get("gd-cluster")||"field", overlay: store.get("gd-overlay")||"kindred", exOn: store.get("gd-exon")!==false, hoverP:null, markNew:true, hover:null, t:d3.zoomIdentity, focus:null, mouse:null, wantFocus:false,
   build(){
     const {w,h}=stageSize(); this.w=w; this.h=h; this.focus=null; this.anim&&this.anim.stop();
     const host=d3.select("#v-constel").html("");
@@ -958,11 +997,14 @@ const constel = {
     ctl.append("h4").text("Overlay connections");
     const g2=ctl.append("div").attr("class","grid");
     Object.entries(OVERLAYS).forEach(([k,n])=>g2.append("button").attr("data-o",k).text(n).on("click",()=>{ this.overlay=k; store.set("gd-overlay",k); this.makeLinks(); this.ctlState(); this.draw(); }));
+    ctl.append("h4").text("Examples layer");
+    const ex=ctl.append("div").attr("class","exrow");
+    [["off","Off"],["all","All"],["tr","Türkiye"]].forEach(([k,n])=>ex.append("button").attr("data-x",k).text(n).on("click",()=>{ this.exOn=k!=="off"; store.set("gd-exon",this.exOn); if(k!=="off" && S.exTR!==(k==="tr")) setExTR(k==="tr"); this.exCtl(); this.draw(); }));
     const lb=ctl.append("label"); lb.append("input").attr("type","checkbox").property("checked",this.markNew).on("change",e=>{ this.markNew=e.target.checked; this.draw(); });
     lb.append("span").html(`Ring the <span style="color:${ACC}">researched additions</span>`);
     this.relBtn=ctl.append("button").attr("class","btn").style("margin-top","10px").style("width","100%").style("display","none").text("Release dragged nodes").on("click",()=>{ this.nodes.forEach(n=>{n.fx=n.fy=null;}); this.relBtn.style("display","none"); this.sim.alpha(.4).restart(); });
     ctl.append("div").attr("class","hint").html("click a node to centre it · click empty space to return<br>drag a node to move it · scroll to zoom");
-    this.ctlEl=ctl; this.ctlState();
+    this.ctlEl=ctl; this.ctlState(); this.exCtl();
     // compass dock
     this.dock=host.append("div").attr("class","cdock");
     this.renderDock();
@@ -971,7 +1013,7 @@ const constel = {
     this.zoomB = d3.zoom().scaleExtent([.35,7]).on("zoom",e=>{ this.t=e.transform; this.draw(); });
     const self=this;
     const drag = d3.drag().container(cv)
-      .subject(e=>{ if(self.focus) return null; const n=self.pickXY(e.x,e.y); return n?{n,x:e.x,y:e.y}:null; })
+      .subject(e=>{ if(self.focus||self.pickP(e.x,e.y)) return null; const n=self.pickXY(e.x,e.y); return n?{n,x:e.x,y:e.y}:null; })
       .on("start",e=>{ const n=e.subject.n; self.dragging=n; self.moved=false; self.sim.alphaTarget(.15).restart(); n.fx=n.x; n.fy=n.y; hideTip(); })
       .on("drag",e=>{ const n=e.subject.n; self.moved=true; const [wx,wy]=self.t.invert([e.x,e.y]); n.fx=wx; n.fy=wy; self.dock.classed("hot", self.overDock(e.sourceEvent)); self.draw(); })
       .on("end",e=>{ const n=e.subject.n; self.sim.alphaTarget(0); self.dragging=null;
@@ -981,11 +1023,13 @@ const constel = {
         self.dock.classed("hot",false); self.draw(); });
     d3.select(cv).call(drag).call(this.zoomB).call(this.zoomB.transform,this.t)
       .on("dblclick.zoom",null)
-      .on("pointermove",e=>{ const [mx,my]=d3.pointer(e,cv); this.mouse=[mx,my]; if(this.dragging) return; const n=this.pick(e);
+      .on("pointermove",e=>{ const [mx,my]=d3.pointer(e,cv); this.mouse=[mx,my]; if(this.dragging) return;
+        const hp=this.pickP(mx,my); if(hp!==this.hoverP){ this.hoverP=hp; } if(hp){ if(this.hover){ this.hover=null; } hideTip(); cv.style.cursor="pointer"; this.draw(); return; }
+        const n=this.pick(e);
         if(n!==this.hover){ this.hover=n; n?showTip(n.a,e):hideTip(); cv.style.cursor=n?"pointer":""; if(n) bg.focus(FC[n.a.data.fi]); } else if(n) moveTip(e);
         this.draw(); })
-      .on("pointerleave",()=>{ this.hover=null; this.mouse=null; hideTip(); this.draw(); })
-      .on("click",e=>{ if(e.defaultPrevented) return; const n=this.pick(e);
+      .on("pointerleave",()=>{ this.hover=null; this.hoverP=null; this.mouse=null; hideTip(); this.draw(); })
+      .on("click",e=>{ if(e.defaultPrevented) return; const [px,py]=d3.pointer(e,cv), hp=this.pickP(px,py); if(hp){ renderPersonPanel(hp); return; } const n=this.pick(e);
         if(n){ this.wantFocus=true; hideTip(); select(n.a); }
         else if(this.focus){ this.exitFocus(); } });
     this.makeLinks(); this.layout();
@@ -999,6 +1043,9 @@ const constel = {
     pins.forEach(a=>c.append("button").attr("class","dchip").html(`<i style="background:${FC[a.data.fi]}"></i>${esc(a.data.name)}`).on("click",()=>{ this.wantFocus=true; select(a); }));
     if(pins.length) d.append("button").attr("class","dopen").text("Open compass →").on("click",()=>setView("compass"));
   },
+  exCtl(){ if(!this.ctlEl) return; const k=!this.exOn?"off":S.exTR?"tr":"all"; this.ctlEl.selectAll("[data-x]").classed("on",function(){return this.dataset.x===k;}); },
+  pickP(mx,my){ if(!this.exOn||this.focus||!this.ppl) return null; const [x,y]=this.t.invert([mx,my]); let best=null, bd=(8/this.t.k)**2;
+    for(const p of this.ppl){ const d=(p._x-x)**2+(p._y-y)**2; if(d<bd){ bd=d; best=p; } } return best; },
   ctlState(){ if(!this.ctlEl) return;
     this.ctlEl.selectAll("[data-k]").classed("on",function(){return this.dataset.k===constel.cluster;});
     this.ctlEl.selectAll("[data-o]").classed("on",function(){return this.dataset.o===constel.overlay;}); },
@@ -1116,6 +1163,7 @@ const constel = {
       if(n.fx!=null){ ctx.globalAlpha=al; ctx.strokeStyle="#fff"; ctx.lineWidth=1/t.k; ctx.setLineDash([2/t.k,2/t.k]); ctx.beginPath(); ctx.arc(n.x,n.y,r+4.5,0,2*Math.PI); ctx.stroke(); ctx.setLineDash([]); }
       if(a===sel || (this.hover&&a===this.hover.a)){ ctx.globalAlpha=1; ctx.strokeStyle="#fff"; ctx.lineWidth=2/t.k; ctx.beginPath(); ctx.arc(n.x,n.y,r+3.5,0,2*Math.PI); ctx.stroke(); }
     }
+    if(this.exOn && !this.focus) this.drawPeople(nodeOf);
     ctx.restore(); ctx.globalAlpha=1;
     if(this.focus) return;   // leaving animation: no labels
     // cluster labels
@@ -1154,8 +1202,40 @@ const constel = {
       ctx.font=`${wt} ${(fs)*TS}px "Inter Tight", system-ui, sans-serif`; ctx.globalAlpha=st?1:.9;
       halo(ctx,n.a.data.name,x0,by,"#fff");
     }
-    if(lens.length>=2){ hideTip(); this.drawLens(lens); }
+    if(this.exOn) this.labelPeople(boxes);
+    if(lens.length>=2 && !this.hoverP){ hideTip(); this.drawLens(lens); }
     else if(this.hover && !s.has(this.hover.a) && t.k<=2.1){ const [bx,by]=t.apply([this.hover.x,this.hover.y]); ctx.font=`600 ${12.5*TS}px "Inter Tight", system-ui, sans-serif`; halo(ctx,this.hover.a.data.name,bx+this.hover.r*t.k+6,by,"#fff"); }
+    ctx.globalAlpha=1;
+  },
+  drawPeople(nodeOf){
+    const {ctx,t}=this, cent=new Map();
+    for(const n of this.nodes){ const c=n.a.parent; let o=cent.get(c); if(!o){ o={x:0,y:0,n:0}; cent.set(c,o); } o.x+=n.x; o.y+=n.y; o.n++; }
+    cent.forEach(o=>{ o.x/=o.n; o.y/=o.n; });
+    const ppl=PEOPLE.filter(p=>!S.exTR||p.tr), slot=new Map(), GA=2.39996;
+    const selP=S.panelPerson, selCat=S.sel&&S.sel.depth===2?S.sel:S.sel&&S.sel.depth===3?S.sel.parent:null;
+    ppl.forEach(p=>{ const cs=p.cats.map(c=>cent.get(c)).filter(Boolean); if(!cs.length){ p._x=null; return; }
+      const bx=d3.mean(cs,c=>c.x), by=d3.mean(cs,c=>c.y), key=p.cats.length>1?"multi":p.cats[0], k=(slot.get(key)||0); slot.set(key,k+1);
+      const rr=(p.cats.length>1?6:16)+Math.sqrt(k)*7, ang=k*GA; p._x=bx+rr*Math.cos(ang); p._y=by+rr*Math.sin(ang); p._cs=cs; });
+    this.ppl=ppl.filter(p=>p._x!=null);
+    for(const p of this.ppl){ const hot=p===this.hoverP||p===selP||(selCat&&p.cats.includes(selCat));
+      const la=hot?.75:(p.cats.length>2?.09:p.cats.length>1?.05:0); if(la){
+      ctx.globalAlpha=la; ctx.strokeStyle=p.tr?"#ff8a8a":"#ffffff"; ctx.lineWidth=(hot?1.2:.7)/t.k; ctx.setLineDash([3/t.k,3/t.k]);
+      for(const c of p._cs){ ctx.beginPath(); ctx.moveTo(p._x,p._y); ctx.lineTo(c.x,c.y); ctx.stroke(); }
+      ctx.setLineDash([]); }
+      const z=(hot?5.2:p.cats.length>1?4.2:3.4); ctx.globalAlpha=hot?1:.9; ctx.fillStyle=p.tr?"#ff6b6b":"#f3f3f0";
+      ctx.beginPath(); ctx.moveTo(p._x,p._y-z); ctx.lineTo(p._x+z,p._y); ctx.lineTo(p._x,p._y+z); ctx.lineTo(p._x-z,p._y); ctx.closePath(); ctx.fill();
+      if(hot){ ctx.strokeStyle="#0b0c10"; ctx.lineWidth=1/t.k; ctx.stroke(); } }
+  },
+  labelPeople(boxes){
+    if(!this.ppl) return; const {ctx,t,w,h}=this, selP=S.panelPerson, selCat=S.sel&&S.sel.depth===2?S.sel:S.sel&&S.sel.depth===3?S.sel.parent:null;
+    const want=this.ppl.filter(p=>S.exTR||p===this.hoverP||p===selP||(selCat&&p.cats.includes(selCat))||p.cats.length>2||t.k>2.6)
+      .sort((a,b)=>(b===this.hoverP)-(a===this.hoverP)||(b===selP)-(a===selP)||b.cats.length-a.cats.length);
+    ctx.textAlign="left"; ctx.textBaseline="middle";
+    for(const p of want){ const [sx,sy]=t.apply([p._x,p._y]); if(sx<-50||sx>w+50||sy<-20||sy>h+20) continue;
+      const st=p===this.hoverP||p===selP, fs=st?12:10.5, lab=st?p.who+(p.works.length?` · ${p.works[0].title}${p.works.length>1?` +${p.works.length-1}`:""}`:""):p.who;
+      ctx.font=`${st?600:500} ${(st?fs:fs)*TS}px "IBM Plex Mono", monospace`; const tw=ctx.measureText(lab).width, x0=sx+8;
+      const b={x0:x0-2,x1:x0+tw+2,y0:sy-fs*.62,y1:sy+fs*.62}; if(!st && boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)) continue; boxes.push(b);
+      ctx.globalAlpha=st?1:.8; halo(ctx,lab,x0,sy,p.tr?"#ffb3b3":"#f3f3f0"); }
     ctx.globalAlpha=1;
   },
   lensNodes(){
@@ -1464,7 +1544,7 @@ const index = {
    VIEW 6 — COMPASS  (graduation project finder)
    ========================================================= */
 const CP_DEFAULT = {chosen:false, topic:"", audience:"", title:"", themes:[], fields:[], skills:{}, weeks:14, team:"solo", budget:"low", mat:2,
-  w:{show:3,port:3,test:3,feas:4,reach:2}, why:["","",""], pinned:[], primary:null, secondary:null, methods:[], ai:"", seed:0};
+  w:{show:3,port:3,test:3,feas:4,reach:2}, why:["","",""], pinned:[], primary:null, secondary:null, methods:[], ai:"", seed:0, refs:[]};
 const METHODS = ["Interviews","Observation","Survey","Precedent analysis","Material tests","Usability tests","Cultural probes","Co-design workshop","Archival research"];
 const compass = {
   st: Object.assign(JSON.parse(JSON.stringify(CP_DEFAULT)), store.get("gd-compass")||{}),
@@ -1617,6 +1697,7 @@ const compass = {
 `**Why this medium:** ${strip(this.argument(F))||"…"}`,
 `**Scope / vertical slice:** ${Pf?Pf.c:"…"}`,
 `**Research methods:** ${st.methods.length?st.methods.join(", "):"…"}`,
+`**Reference practices:** ${(st.refs||[]).map(id=>EX.find(e=>e.id===id)).filter(Boolean).map(e=>`${e.title} (${e.who}${e.year?", "+e.year:""}) <${e.url}>`).join("; ")||"…"}`,
 `**Skills I use:** ${used.join(", ")||"…"} · **Skills I'll learn:** ${learn.join(", ")||"none"}`,
 `**Roles this could lead to:** ${(this.roleHits||[]).map(r=>r.name).join(", ")||"…"}`,
 `**Timeline (${st.weeks} weeks):**`, ...tl.map(p=>`- W${p.from}${p.to>p.from?"–"+p.to:""}: ${p.n}`),
@@ -1762,6 +1843,13 @@ const compass = {
     const g2=G.append("div").style("display","grid").style("grid-template-columns","1fr 1fr").style("gap","8px").style("margin-bottom","10px");
     g2.append("input").attr("type","text").attr("placeholder","Working title").property("value",st.title).on("input",e=>{ st.title=e.target.value; this.save(); this.updateMd(top,F); }).on("change",()=>this.render());
     g2.append("input").attr("type","text").attr("placeholder","AI use plan (tools, stage, what stays yours)").property("value",st.ai).on("input",e=>{ st.ai=e.target.value; this.save(); this.updateMd(top,F); });
+    { if(!Array.isArray(st.refs)) st.refs=[];
+      const areas=pins.length?pins.map(a=>a.parent):(top[0]?[top[0].a.parent]:[]);
+      const cand=[...new Set(areas.flatMap(c=>exList(EX_BY_CAT.get(c))))].slice(0,8);
+      const rf=G.append("div").attr("class","cref"); rf.append("p").attr("class","h").style("margin","2px 0 6px").style("font-size","12px").style("color","var(--dim)").text("Reference practices (choose up to 3): juries ask who has done this well");
+      if(!cand.length) rf.append("p").attr("class","fine").style("margin","0 0 8px").text("Pin an application area in stage A to see reference work for it.");
+      const rp=rf.append("div").attr("class","pills");
+      cand.forEach(e=>rp.append("button").attr("class","pill"+(st.refs.includes(e.id)?" on":"")).attr("title",e.why).text(`${e.title} · ${e.who}`).on("click",()=>{ const i=st.refs.indexOf(e.id); if(i>=0) st.refs.splice(i,1); else { st.refs.push(e.id); if(st.refs.length>3) st.refs.shift(); } this.save(); this.render(); })); }
     const pd=G.append("details").attr("class","more").property("open",!nxt||nxt.stage==="E"); pd.append("summary").text("Preview the draft");
     this.mdEl=pd.append("pre").attr("class","md").style("margin-top","10px");
     const br=G.append("div").attr("class","btnrow");
@@ -1831,6 +1919,454 @@ const ROLES = ROLES_RAW.map(([fam,name,where,does,cs,also,src,rising],i)=>{
   return {id:"r-"+slug(name), i, fam, name, where, does, cats:list, catSet:new Set(list), also, src, rising:!!rising};
 });
 const TR = {"n": 241, "cls": 208, "roles": {"Graphic Designer": {"n": 70, "i": 23, "t": ["Graphic Designer", "Graphic Design Intern", "Designer"]}, "Freelance Designer / Studio Founder": {"n": 15, "i": 0, "t": ["Founder", "Co-Founder"]}, "Marketing / Content Designer": {"n": 35, "i": 6, "t": ["Marketing Artist"]}, "Art Director": {"n": 17, "i": 2, "t": ["Art Director"]}, "Medical / Scientific Illustrator": {"n": 1, "i": 0, "t": []}, "UX Designer": {"n": 13, "i": 4, "t": ["Ui/Ux Designer", "Ui/Ux Design Intern"]}, "Design Educator / Writer / Curator": {"n": 23, "i": 0, "t": ["Assistant Professor", "Instructor"]}, "Illustrator": {"n": 6, "i": 0, "t": []}, "Game Designer": {"n": 2, "i": 0, "t": []}, "UI Designer": {"n": 2, "i": 0, "t": []}, "Motion Designer": {"n": 11, "i": 2, "t": ["Motion Designer", "Motion Graphic Designer"]}, "Game UI Artist": {"n": 6, "i": 0, "t": []}, "Product Designer": {"n": 3, "i": 0, "t": []}, "Design Director / Head of Design": {"n": 2, "i": 0, "t": []}, "3D Artist / CGI Generalist": {"n": 2, "i": 0, "t": []}}, "sectors": [["UI/UX & product design", 42], ["Academia & education", 38], ["Advertising, marketing & PR", 26], ["Gaming", 26], ["Media, publishing & entertainment", 19], ["Retail, e-commerce & fashion", 16], ["Design studios & creative agencies", 13], ["Public sector, NGOs & culture", 8], ["Healthcare", 8], ["Entrepreneurship", 7]], "sn": 235};
+const EX_RAW = [["paul-rand-ibm-eight-bar-logo","Paul Rand","IBM eight-bar logo","1972",["Branding"],
+["Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Paul_Rand","Reduced a corporate identity to a striped wordmark that has lasted for decades."],
+["chermayeff-geismar-mobil-identity","Chermayeff & Geismar","Mobil identity","1964",["Branding","Retail and Branded Environments"],
+["Brand / Identity Designer","Experiential / Environmental Graphic Designer"],0,"https://en.wikipedia.org/wiki/Chermayeff_&_Geismar_&_Haviv","A wordmark with one red letter, carried across stations, pumps and signs."],
+["lance-wyman-mexico-1968-olympics-graphic-program","Lance Wyman","Mexico 1968 Olympics graphic programme","1968",["Branding","Wayfinding and Signage","Placemaking and Public Space"],
+["Brand / Identity Designer","Wayfinding Designer"],0,"https://en.wikipedia.org/wiki/Lance_Wyman","Carried the Games' op-art logo into a citywide system of pictograms and signs."],
+["otl-aicher-munich-1972-olympics-pictograms-and-i","Otl Aicher","Munich 1972 Olympics pictograms and identity","1972",["Wayfinding and Signage","Branding","Localization Design"],
+["Wayfinding Designer","Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Otl_Aicher","Grid-built pictograms that became the template for every Games since."],
+["otl-aicher-lufthansa-corporate-design","Otl Aicher","Lufthansa corporate design","1960s",["Design Systems Management","Branding"],
+["Brand / Identity Designer","Design Systems Designer"],0,"https://en.wikipedia.org/wiki/Otl_Aicher","An identity run as a system of rules, long before 'design system' was a job title."],
+["pentagram-michael-bierut-luke-hayman-mastercard-","Pentagram (Michael Bierut, Luke Hayman)","Mastercard identity","2016",["Branding"],
+["Brand / Identity Designer"],0,"https://www.dezeen.com/2019/01/10/mastercard-rebrand-pentagram-design/","A rebrand by subtraction: by 2019 the two circles carried the brand without the name."],
+["lindon-leader-landor-fedex-logo","Lindon Leader (Landor)","FedEx logo","1994",["Branding"],
+["Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/FedEx","The hidden arrow between E and x: meaning carried by negative space."],
+["danne-blackburn-nasa-worm-logotype-and-graphics-","Danne & Blackburn","NASA 'worm' logotype and Graphics Standards Manual","1976",["Design Systems Management","Branding"],
+["Design Systems Designer","Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/NASA_insignia","A logotype and the manual that governed it, later reissued as a book."],
+["unimark-massimo-vignelli-bob-noorda-new-york-cit","Unimark (Massimo Vignelli, Bob Noorda)","New York City Transit Authority Graphics Standards Manual","1970",["Wayfinding and Signage","Design Systems Management"],
+["Wayfinding Designer","Design Systems Designer"],0,"https://www.moma.org/collection/works/89303","Turned a chaotic subway into one system of signs, set out in a single manual."],
+["massimo-vignelli-new-york-city-subway-diagram","Massimo Vignelli","New York City Subway diagram","1972",["Cartography and Map Design"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Massimo_Vignelli","A geometric diagram that chose clarity over geography and started a long debate."],
+["wolff-olins-tate-identity","Wolff Olins","Tate identity","2000",["Branding"],
+["Brand / Identity Designer"],0,"https://www.itsnicethat.com/news/north-tate-identity-210616","A logo that moves in and out of focus, made for four galleries at the opening of Tate Modern."],
+["stefan-sagmeister-sagmeister-inc-casa-da-musica-","Stefan Sagmeister (Sagmeister Inc.)","Casa da Música identity and logo generator","2007",["Creative Coding and Generative Design","Branding"],
+["Brand / Identity Designer","Creative Technologist"],0,"https://www.moma.org/collection/works/145254","The building's faceted shape became a logo, recoloured by software for every use."],
+["pentagram-michael-bierut-aron-fay-mit-media-lab-","Pentagram (Michael Bierut, Aron Fay)","MIT Media Lab identity","2014",["Creative Coding and Generative Design","Branding"],
+["Brand / Identity Designer","Creative Technologist"],0,"https://www.pentagram.com/news/mit-media-lab","One 7×7 grid generates the Lab's monogram and a mark for each research group."],
+["kenya-hara-art-direction-for-muji","Kenya Hara","Art direction for Muji","2001",["Packaging","Branding","Photography and Art Direction"],
+["Art Director","Packaging Designer"],0,"https://en.wikipedia.org/wiki/Kenya_Hara","'Emptiness' as a brand idea, held across packaging, stores and posters."],
+["yusaku-kamekura-tokyo-1964-olympic-posters","Yusaku Kamekura","Tokyo 1964 Olympic posters","1964",["Advertising","Branding"],
+["Graphic Designer","Art Director"],0,"https://en.wikipedia.org/wiki/Yusaku_Kamekura","Photography and a red sun turned into posters of a new, modern Japan."],
+["masaru-katsumi-and-yoshiro-yamashita-tokyo-1964-","Masaru Katsumi and Yoshiro Yamashita","Tokyo 1964 Olympic pictograms","1964",["Wayfinding and Signage","Localization Design"],
+["Wayfinding Designer"],0,"https://www.olympics.com/ioc/news/developing-a-new-global-visual-communication-language","20 sport and 39 information symbols for visitors who shared no language with their hosts."],
+["milton-glaser-i-ny","Milton Glaser","I ♥ NY","1976",["Placemaking and Public Space","Branding"],
+["Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/I_Love_New_York","A rebus drawn for a state tourism campaign that became a city's emblem."],
+["kesselskramer-i-amsterdam","KesselsKramer","I amsterdam","2004",["Placemaking and Public Space"],
+["Brand / Identity Designer","Experiential / Environmental Graphic Designer"],0,"https://kesselskramer.com/project/i-amsterdam","A city slogan built as giant letters people climbed on, until the city removed them in 2018."],
+["ihap-hulusi-gorey-posters-and-advertisements-of-","İhap Hulusi Görey","Posters and advertisements of the early Republic","1927",["Advertising","Illustration"],
+["Graphic Designer","Illustrator"],1,"https://en.wikipedia.org/wiki/İhap_Hulusi_Görey","Pioneer of Turkish poster art; his first commission was a toothpaste poster in 1927."],
+["bulent-erkmen-poster-for-istanbul-state-theatre","Bülent Erkmen","Poster for Istanbul State Theatre","1998",["Advertising","Book and Editorial Design"],
+["Graphic Designer"],1,"https://a-g-i.org/design/poster-for-istanbul-state-theatre","For years the most awarded designer in GMK's annual shows; his archive is now catalogued by SALT."],
+["sadk-karamustafa-yeryuzu-sairleri-book-cover-ser","Sadık Karamustafa","'Yeryüzü Şairleri' book cover series","1975",["Book and Editorial Design","Design Education and Writing"],
+["Editorial / Publication Designer","Design Educator / Writer / Curator"],1,"https://saltonline.org/en/2921","A landmark cover series; the first Turkish AGI member (1997) and founder of Grafist."],
+["mehmet-ali-turkmen-poster-for-iksv","Mehmet Ali Türkmen","Poster for İKSV","2009",["Advertising","Type Design"],
+["Graphic Designer","Type Designer"],1,"https://a-g-i.org/design/cultur-and-art","Type-led posters in the collections of the Museum für Gestaltung Zürich."],
+["esen-karol-istanbul-biennial-publications","Esen Karol","Istanbul Biennial publications","2007",["Book and Editorial Design","Exhibition Design"],
+["Editorial / Publication Designer"],1,"https://www.artic.edu/artworks/251717","Editorial design for Istanbul's art institutions, collected by the Art Institute of Chicago."],
+["emrah-yucel-key-art-for-frida-and-kill-bill","Emrah Yücel","Key art for Frida and Kill Bill","2002",["Advertising","Title Design and Broadcast Graphics"],
+["Art Director","Graphic Designer"],1,"https://en.wikipedia.org/wiki/Emrah_Yucel","A Turkish designer who became one of Hollywood's film-campaign art directors."],
+["murat-palta-classic-movies-in-miniature-style","Murat Palta","Classic Movies in Miniature Style","2012",["Illustration"],
+["Illustrator"],1,"https://www.openculture.com/2014/02/see-ottoman-style-posters-of-star-wars-the-godfather-scarface-and-other-classic-movies.html","A graduation project that recast Hollywood films as Ottoman miniatures."],
+["ersin-karabulut-journal-inquiet-d-istanbul","Ersin Karabulut","Journal inquiet d'Istanbul","2022",["Comics and Graphic Narrative"],
+["Illustrator"],1,"https://en.wikipedia.org/wiki/Ersin_Karabulut","A graphic memoir of becoming a cartoonist in Istanbul, published by Dargaud."],
+["murathan-biliktu-bm-ikon-pontika-typeface","Murathan Biliktü","BM Ikon Pontika typeface","",["Type Design","Localization Design"],
+["Type Designer"],1,"https://www.itsnicethat.com/articles/murathan-biliktu-graphic-design-100222","One family across Greek, Armenian and Georgian, drawn from Black Sea history."],
+["fatih-babacan-katib-naskh-typeface","Fatih Babacan","Kâtib Naskh typeface","",["Type Design","Localization Design"],
+["Type Designer"],1,"https://www.myfonts.com/collections/fatih-babacan","Classical naskh forms for Arabic and Ottoman Turkish, paired with Latin."],
+["refik-anadol-wdch-dreams","Refik Anadol","WDCH Dreams","2018",["Projection and Installation","Data Visualization"],
+["Creative Technologist","AI Design Specialist"],1,"https://refikanadol.com/works/wdch-dreams/","Machine-learning 'dreams' of an orchestra's archive, projected onto its building."],
+["refik-anadol-unsupervised-moma","Refik Anadol","Unsupervised (MoMA)","2022",["AI-Assisted Practice","Data Visualization"],
+["AI Design Specialist","Creative Technologist"],1,"https://www.moma.org/calendar/exhibitions/5535","A model trained on MoMA's collection data, shown as a live, changing artwork."],
+["ara-guler-photographs-of-istanbul","Ara Güler","Photographs of Istanbul","1950s",["Photography and Art Direction"],
+["Art Director"],1,"https://en.wikipedia.org/wiki/Ara_Güler","Known as 'the Eye of Istanbul': photo essays that became the city's visual memory."],
+["taleworlds-entertainment-armagan-and-ipek-yavuz-","TaleWorlds Entertainment (Armağan and İpek Yavuz)","Mount & Blade","2008",["Game Design"],
+["Game Designer"],1,"https://en.wikipedia.org/wiki/Mount_%26_Blade","A Turkish studio's first game that grew into a long-running series."],
+["helmut-krone-ddb-volkswagen-think-small","Helmut Krone (DDB)","Volkswagen 'Think Small'","1959",["Advertising"],
+["Art Director","Creative Director"],0,"https://en.wikipedia.org/wiki/Think_Small","White space and a small car: an ad that changed how ads talk to people."],
+["chiat-day-and-ridley-scott-apple-1984","Chiat/Day and Ridley Scott","Apple '1984'","1984",["Advertising"],
+["Creative Director","Art Director"],0,"https://en.wikipedia.org/wiki/1984_(advertisement)","A cinematic launch commercial broadcast nationally only once."],
+["wieden-kennedy-nike-just-do-it","Wieden+Kennedy","Nike 'Just Do It'","1988",["Advertising","Branding"],
+["Creative Director"],0,"https://en.wikipedia.org/wiki/Just_Do_It","A three-word line that became the brand."],
+["crispin-porter-bogusky-subservient-chicken","Crispin Porter + Bogusky","Subservient Chicken","2004",["Advertising"],
+["Creative Director","Web Designer"],0,"https://en.wikipedia.org/wiki/Subservient_Chicken","An early viral website: an ad that answered typed commands."],
+["unilever-with-ogilvy-mather-dove-campaign-for-re","Unilever with Ogilvy & Mather","Dove Campaign for Real Beauty","2004",["Advertising","Social Media"],
+["Creative Director","Marketing / Content Designer"],0,"https://en.wikipedia.org/wiki/Dove_Campaign_for_Real_Beauty","Real women instead of models: a campaign built on a social argument."],
+["a-m-cassandre-normandie-poster","A. M. Cassandre","Normandie poster","1935",["Advertising"],
+["Graphic Designer","Illustrator"],0,"https://en.wikipedia.org/wiki/Cassandre_(artist)","An ocean liner drawn as pure geometry: Art Deco advertising at its peak."],
+["george-lois-esquire-covers","George Lois","Esquire covers","1962",["Photography and Art Direction","Book and Editorial Design"],
+["Art Director"],0,"https://en.wikipedia.org/wiki/George_Lois","Magazine covers as single, provocative ideas."],
+["spotify-spotify-wrapped","Spotify","Spotify Wrapped","2016",["Social Media","Data Visualization"],
+["Marketing / Content Designer","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Spotify_Wrapped","Personal listening data turned into shareable stories every December."],
+["raymond-loewy-lucky-strike-pack-redesign","Raymond Loewy","Lucky Strike pack redesign","1940",["Packaging"],
+["Packaging Designer"],0,"https://en.wikipedia.org/wiki/Lucky_Strike","Put the target logo on both sides of the pack so the brand always shows."],
+["deborah-adler-with-klaus-rosburg-target-clearrx-","Deborah Adler (with Klaus Rosburg, Target)","ClearRx prescription bottle","2005",["Healthcare","Packaging"],
+["Packaging Designer","UX Designer"],0,"https://en.wikipedia.org/wiki/ClearRx","A student thesis that redesigned how medicines are labelled and told apart at home."],
+["arnell-group-tropicana-packaging-redesign","Arnell Group","Tropicana packaging redesign","2009",["Packaging","Branding"],
+["Packaging Designer","Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Tropicana_Products","Withdrawn within weeks after sales fell: a lesson in brand equity."],
+["notpla-rodrigo-garcia-gonzalez-pierre-paslier-se","Notpla (Rodrigo García González, Pierre Paslier)","Seaweed-based packaging (Ooho)","2014",["Sustainable Communication Design","Packaging"],
+["Packaging Designer"],0,"https://notpla.com/company","Edible, home-compostable packaging made from seaweed and plants."],
+["ethan-marcotte-responsive-web-design","Ethan Marcotte","Responsive web design","2010",["Web Design"],
+["Web Designer"],0,"https://en.wikipedia.org/wiki/Responsive_web_design","Named and defined the approach of one layout fluid across all screens."],
+["dave-shea-css-zen-garden","Dave Shea","CSS Zen Garden","2003",["Web Design"],
+["Web Designer"],0,"https://en.wikipedia.org/wiki/CSS_Zen_Garden","One HTML page, hundreds of designs: proof that structure and style can be separated."],
+["google-material-design","Google","Material Design","2014",["Design Systems Management","Mobile Applications"],
+["Design Systems Designer","UI Designer"],0,"https://en.wikipedia.org/wiki/Material_Design","A public design language with paper-and-ink metaphors and open documentation."],
+["ibm-carbon-design-system","IBM","Carbon Design System","2015",["Design Systems Management"],
+["Design Systems Designer"],0,"https://en.wikipedia.org/wiki/Carbon_Design_System","An open-source design system: code, tokens and guidelines in one place."],
+["government-digital-service-gov-uk","Government Digital Service","GOV.UK","2012",["Government","Accessibility-Focused Design","Design Systems Management"],
+["UX Designer","Content Designer","Accessibility Designer"],0,"https://en.wikipedia.org/wiki/GOV.UK","One plain, accessible site replacing hundreds of government websites."],
+["susan-kare-macintosh-icons-and-fonts","Susan Kare","Macintosh icons and fonts","1984",["Mobile Applications","Type Design"],
+["UI Designer","Illustrator"],0,"https://en.wikipedia.org/wiki/Susan_Kare","Pixel icons that made the personal computer friendly."],
+["apple-iphone-multi-touch-interface","Apple","iPhone multi-touch interface","2007",["Mobile Applications","Emerging Digital Interfaces"],
+["UI Designer","Product Designer"],0,"https://en.wikipedia.org/wiki/IPhone_(1st_generation)","Pinch, swipe and inertial scrolling made the screen the interface."],
+["the-new-york-times-snow-fall","The New York Times","'Snow Fall'","2012",["Digital Publications","Information Graphics"],
+["Editorial / Publication Designer","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Snow_Fall","Long-form journalism with motion, maps and video woven into the scroll."],
+["harry-brignull-deceptive-dark-patterns","Harry Brignull","Deceptive (dark) patterns","2010",["Ethical Design Practices"],
+["UX Designer","Design Researcher"],0,"https://en.wikipedia.org/wiki/Dark_pattern","Named and catalogued the interface tricks that work against users."],
+["braille-institute-and-applied-design-works-atkin","Braille Institute and Applied Design Works","Atkinson Hyperlegible","2019",["Accessibility-Focused Design","Type Design"],
+["Type Designer","Accessibility Designer"],0,"https://en.wikipedia.org/wiki/Atkinson_Hyperlegible","A typeface for low-vision readers in which each letter is hard to mistake."],
+["google-noto-fonts","Google","Noto fonts","2013",["Localization Design","Type Design"],
+["Type Designer"],0,"https://en.wikipedia.org/wiki/Noto_fonts","A family aiming to cover every script in Unicode, so no text shows as 'tofu' boxes."],
+["nadine-chahine-frutiger-arabic","Nadine Chahine","Frutiger Arabic","2000s",["Localization Design","Type Design"],
+["Type Designer"],0,"https://en.wikipedia.org/wiki/Nadine_Chahine","Arabic companions designed with the logic of Latin families."],
+["larva-labs-cryptopunks","Larva Labs","CryptoPunks","2017",["Emerging Technology Design"],
+["Creative Technologist"],0,"https://en.wikipedia.org/wiki/CryptoPunks","10,000 algorithmically generated characters that set the template for NFT projects."],
+["niantic-pokemon-go","Niantic","Pokémon Go","2016",["Emerging Digital Interfaces","Game Design"],
+["Game Designer","UX Designer"],0,"https://en.wikipedia.org/wiki/Pokémon_Go","Location-based AR that sent millions of players into public space."],
+["marcia-lausen-aiga-design-for-democracy-ballot-a","Marcia Lausen (AIGA Design for Democracy)","Ballot and election design","2007",["Government","Legal and Civic Information Design"],
+["UX Designer","Information / Data Visualization Designer"],0,"https://www.aiga.org/membership-community/aiga-awards/2015-aiga-medalist-marcia-lausen","Started after the 2000 'butterfly ballot': proof that layout can change a vote."],
+["uk-ministry-of-information-keep-calm-and-carry-o","UK Ministry of Information","'Keep Calm and Carry On'","1939",["Government"],
+["Graphic Designer"],0,"https://en.wikipedia.org/wiki/Keep_Calm_and_Carry_On","A crisis poster held in reserve, rediscovered sixty years later."],
+["silence-death-project-avram-finkelstein-and-othe","Silence=Death Project (Avram Finkelstein and others)","SILENCE=DEATH poster","1987",["Social Design and Activism"],
+["Service / Social Designer","Graphic Designer"],0,"https://brooklynmuseum.org/objects/159258","A pink triangle and three words, later adopted by ACT UP as AIDS activism's symbol."],
+["guerrilla-girls-do-women-have-to-be-naked-to-get","Guerrilla Girls","'Do Women Have to Be Naked to Get into the Met. Museum?'","1989",["Social Design and Activism"],
+["Service / Social Designer"],0,"https://en.wikipedia.org/wiki/Guerrilla_Girls","Statistics as protest: counting who gets shown in museums."],
+["emory-douglas-black-panther-newspaper-graphics","Emory Douglas","Black Panther newspaper graphics","1967",["Social Design and Activism","Illustration"],
+["Illustrator","Art Director"],0,"https://en.wikipedia.org/wiki/Emory_Douglas","Bold, cheap-to-print images for a movement's weekly paper."],
+["corita-kent-screenprints","Corita Kent","Screenprints","1965",["Social Design and Activism","Design Education and Writing"],
+["Illustrator","Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Corita_Kent","Pop-art typography carrying messages of hope and protest."],
+["charles-joseph-minard-napoleon-s-russian-campaig","Charles Joseph Minard","Napoleon's Russian campaign of 1812","1869",["Data Visualization","Information Graphics"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Charles_Joseph_Minard","Six variables in one drawing: often called the best statistical graphic ever made.",{"img":"Minard.png","cr":"Charles Joseph Minard, 1869","lic":"Public domain"}],
+["florence-nightingale-diagram-of-the-causes-of-mo","Florence Nightingale","Diagram of the causes of mortality in the army in the East","1858",["Data Visualization","Healthcare"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Florence_Nightingale","A polar-area chart used to argue for sanitary reform.",{"img":"Nightingale-mortality.jpg","cr":"Florence Nightingale, 1858","lic":"Public domain"}],
+["w-e-b-du-bois-data-portraits-for-the-1900-paris-","W. E. B. Du Bois","Data portraits for the 1900 Paris Exposition","1900",["Data Visualization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/W._E._B._Du_Bois","Hand-drawn charts of African American life, made as an argument.",{"img":"The_Georgia_Negro_LCCN2013650441.jpg","cr":"W. E. B. Du Bois and team, c. 1900 · Library of Congress","lic":"Public domain (US)"}],
+["john-snow-cholera-map-of-soho","John Snow","Cholera map of Soho","1854",["Cartography and Map Design","Scientific and Medical Visualization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/John_Snow","Plotting deaths around a pump helped show cholera spread through water.",{"img":"Snow-cholera-map-1.jpg","cr":"John Snow, 1854","lic":"Public domain"}],
+["joseph-priestley-a-chart-of-biography","Joseph Priestley","A Chart of Biography","1765",["Information Graphics"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/A_Chart_of_Biography","An early timeline: lives drawn as lines across centuries.",{"img":"PriestleyChart.gif","cr":"Joseph Priestley, 1765","lic":"Public domain"}],
+["otto-and-marie-neurath-gerd-arntz-isotype","Otto and Marie Neurath, Gerd Arntz","Isotype","1925",["Information Graphics","Localization Design"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Isotype_(picture_language)","A picture language of repeated symbols for public education."],
+["edward-tufte-the-visual-display-of-quantitative-","Edward Tufte","The Visual Display of Quantitative Information","1983",["Design Education and Writing","Data Visualization"],
+["Design Educator / Writer / Curator","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Edward_Tufte","A self-published book that gave data graphics a vocabulary of principles."],
+["giorgia-lupi-and-stefanie-posavec-dear-data","Giorgia Lupi and Stefanie Posavec","Dear Data","2016",["Data Visualization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Dear_Data","A year of hand-drawn data postcards between two designers, later a book."],
+["nicholas-felton-feltron-annual-reports","Nicholas Felton","Feltron Annual Reports","2005",["Data Visualization","Digital Publications"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Nicholas_Felton_(graphic_designer)","A designer's own year, measured and published as an annual report (2005–2014)."],
+["mike-bostock-d3-js","Mike Bostock","D3.js","2011",["Data Visualization"],
+["Information / Data Visualization Designer","Creative Technologist"],0,"https://en.wikipedia.org/wiki/D3.js","The open library behind a generation of interactive graphics on the web."],
+["hans-rosling-gapminder-200-countries-200-years-4","Hans Rosling (Gapminder)","'200 Countries, 200 Years, 4 Minutes'","2010",["Data Visualization","Information Graphics"],
+["Information / Data Visualization Designer"],0,"https://www.openculture.com/2010/12/_200_countries_200_years_in_4_minutes_presented_by_hans_rosling.html","120,000 numbers animated into a four-minute story of health and wealth."],
+["ed-hawkins-warming-stripes","Ed Hawkins","Warming stripes","2018",["Sustainable Communication Design","Data Visualization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Warming_stripes","A temperature record with no axes or numbers, only colour."],
+["mona-chalabi-9-ways-to-imagine-jeff-bezos-wealth","Mona Chalabi","'9 Ways to Imagine Jeff Bezos' Wealth'","2023",["Data Visualization","Illustration"],
+["Information / Data Visualization Designer","Illustrator"],0,"https://en.wikipedia.org/wiki/Mona_Chalabi","Hand-drawn data illustration that won a Pulitzer Prize."],
+["kurzgesagt-explainer-animations","Kurzgesagt","Explainer animations","2013",["Information Graphics","Motion Design"],
+["Motion Designer","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Kurzgesagt","Science explained through flat, bright animation, independently produced."],
+["harry-beck-london-underground-diagram","Harry Beck","London Underground diagram","1933",["Cartography and Map Design"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Harry_Beck","Drew the network as a circuit diagram and changed transit maps worldwide."],
+["charles-booth-maps-descriptive-of-london-poverty","Charles Booth","Maps descriptive of London poverty","1889",["Cartography and Map Design","Data Visualization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Charles_Booth_(social_reformer)","Street-by-street colour coding of income in Victorian London."],
+["eduard-imhof-shaded-relief-maps-for-swiss-school","Eduard Imhof","Shaded-relief maps for Swiss school atlases","",["Cartography and Map Design"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Eduard_Imhof","Relief shading that set the standard for depicting mountains."],
+["andean-record-keepers-quipu","Andean record-keepers","Quipu","1400s",["Data Physicalization"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Quipu","Knotted cords used mainly to record numbers: data made physical."],
+["marshallese-navigators-marshall-islands-stick-ch","Marshallese navigators","Marshall Islands stick charts","1800s",["Data Physicalization","Cartography and Map Design"],
+["Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Marshall_Islands_stick_chart","Maps of ocean swells built from sticks and shells."],
+["nathalie-miebach-woven-weather-data-sculptures","Nathalie Miebach","Woven weather data sculptures","",["Data Physicalization"],
+["Information / Data Visualization Designer"],0,"https://www.ted.com/speakers/nathalie_miebach","Weather and ocean data translated into woven sculptures and musical scores."],
+["mit-tangible-media-group-inform","MIT Tangible Media Group","inFORM","2013",["Data Physicalization","Emerging Digital Interfaces"],
+["Creative Technologist","Design Researcher"],0,"https://tangible.media.mit.edu/project/inform/","A shape-changing pin display: data you can touch and that moves."],
+["andreas-vesalius-de-humani-corporis-fabrica","Andreas Vesalius","De humani corporis fabrica","1543",["Scientific and Medical Visualization","Book and Editorial Design"],
+["Medical / Scientific Illustrator"],0,"https://en.wikipedia.org/wiki/De_humani_corporis_fabrica","Woodcut anatomy that founded modern anatomical illustration.",{"img":"Vesalius_Fabrica_p164.jpg","cr":"Andreas Vesalius, 1543","lic":"Public domain"}],
+["ernst-haeckel-kunstformen-der-natur","Ernst Haeckel","Kunstformen der Natur","1904",["Scientific and Medical Visualization","Illustration"],
+["Medical / Scientific Illustrator","Illustrator"],0,"https://en.wikipedia.org/wiki/Kunstformen_der_Natur","Plates of marine life that shaped Art Nouveau as much as biology.",{"img":"Haeckel_Discomedusae_8.jpg","cr":"Ernst Haeckel, 1904, plate 8","lic":"Public domain"}],
+["maria-sibylla-merian-metamorphosis-insectorum-su","Maria Sibylla Merian","Metamorphosis insectorum Surinamensium","1705",["Scientific and Medical Visualization","Illustration"],
+["Medical / Scientific Illustrator","Illustrator"],0,"https://en.wikipedia.org/wiki/Maria_Sibylla_Merian","Insects drawn through their life cycles, from field observation."],
+["frank-h-netter-atlas-of-human-anatomy","Frank H. Netter","Atlas of Human Anatomy","1989",["Scientific and Medical Visualization"],
+["Medical / Scientific Illustrator"],0,"https://en.wikipedia.org/wiki/Frank_H._Netter","The anatomy atlas used by generations of medical students."],
+["drew-berry-molecular-animations","Drew Berry","Molecular animations","",["Scientific and Medical Visualization","Motion Design"],
+["Medical / Scientific Illustrator","Motion Designer"],0,"https://en.wikipedia.org/wiki/Drew_Berry","Cinematic animations of what happens inside cells; a MacArthur Fellow (2010)."],
+["stanford-legal-design-lab-margaret-hagan-legal-d","Stanford Legal Design Lab (Margaret Hagan)","Legal design","2013",["Legal and Civic Information Design"],
+["UX Designer","Design Researcher"],0,"https://law.stanford.edu/organizations/pages/legal-design-lab/","Treats courts, forms and rights as things that can be designed for people."],
+["christoph-niemann-new-yorker-covers-and-abstract","Christoph Niemann","New Yorker covers and 'Abstract Sunday'","2011",["Illustration"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Christoph_Niemann","Witty visual ideas, often made from everyday objects."],
+["maurice-sendak-where-the-wild-things-are","Maurice Sendak","Where the Wild Things Are","1963",["Illustration"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Where_the_Wild_Things_Are","A picture book in which the illustrations grow as the story does."],
+["syd-mead-concept-art-for-blade-runner","Syd Mead","Concept art for Blade Runner","1982",["Illustration"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Syd_Mead","A 'visual futurist' whose drawings defined how the future looks on film."],
+["william-morris-strawberry-thief-textile","William Morris","Strawberry Thief textile","1883",["Illustration"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Strawberry_Thief","A repeating pattern printed with Morris's indigo-discharge method.",{"img":"Clevelandart_1937.696.jpg","cr":"William Morris design · Cleveland Museum of Art","lic":"CC0"}],
+["maija-isola-marimekko-unikko-print","Maija Isola (Marimekko)","Unikko print","1964",["Illustration"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Maija_Isola","A poppy pattern that became Marimekko's signature."],
+["adrian-frutiger-univers-and-frutiger-typefaces","Adrian Frutiger","Univers and Frutiger typefaces","1957",["Type Design","Wayfinding and Signage"],
+["Type Designer"],0,"https://en.wikipedia.org/wiki/Adrian_Frutiger","A systematic type family, then a typeface drawn for Charles de Gaulle Airport's signs."],
+["matthew-carter-verdana-and-georgia","Matthew Carter","Verdana and Georgia","1996",["Type Design","Web Design"],
+["Type Designer"],0,"https://en.wikipedia.org/wiki/Matthew_Carter","Typefaces designed for on-screen reading in the early web era."],
+["rudy-vanderlans-and-zuzana-licko-emigre-magazine","Rudy VanderLans and Zuzana Licko","Emigre magazine and Emigre Fonts","1984",["Type Design","Book and Editorial Design"],
+["Type Designer","Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/Emigre_(magazine)","A magazine that showcased Licko's early digital typefaces and grew into a foundry."],
+["jock-kinneir-and-margaret-calvert-british-road-s","Jock Kinneir and Margaret Calvert","British road signs and the Transport typeface","1957",["Wayfinding and Signage","Type Design"],
+["Wayfinding Designer","Type Designer"],0,"https://en.wikipedia.org/wiki/Margaret_Calvert","A national signage system designed to be read at speed."],
+["erik-spiekermann-ff-meta","Erik Spiekermann","FF Meta","1991",["Type Design"],
+["Type Designer"],0,"https://en.wikipedia.org/wiki/Erik_Spiekermann","A humanist sans serif that became a typeface of the 1990s."],
+["jessica-hische-lettering","Jessica Hische","Lettering","2010",["Type Design"],
+["Type Designer","Illustrator"],0,"https://en.wikipedia.org/wiki/Jessica_Hische","Custom lettering for books, brands and film titles, including Moonrise Kingdom."],
+["jan-tschichold-penguin-composition-rules","Jan Tschichold","Penguin Composition Rules","1947",["Book and Editorial Design"],
+["Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/Jan_Tschichold","Standardised Penguin's typography during his years there (1947–49)."],
+["irma-boom-shv-think-book","Irma Boom","SHV Think Book","1996",["Book and Editorial Design"],
+["Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/Irma_Boom","A 2,136-page company history with no page numbers, read in any direction."],
+["chip-kidd-jurassic-park-cover","Chip Kidd","Jurassic Park cover","1990",["Book and Editorial Design"],
+["Editorial / Publication Designer","Graphic Designer"],0,"https://en.wikipedia.org/wiki/Chip_Kidd","A book cover that became the film's identity."],
+["alexey-brodovitch-harper-s-bazaar-art-direction","Alexey Brodovitch","Harper's Bazaar art direction","1934",["Book and Editorial Design","Photography and Art Direction"],
+["Art Director","Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/Alexey_Brodovitch","Layout, white space and photography paced like cinema."],
+["david-carson-ray-gun-magazine","David Carson","Ray Gun magazine","1992",["Book and Editorial Design"],
+["Art Director","Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/David_Carson_(graphic_designer)","Grunge-era typography that broke the rules of readability on purpose."],
+["ed-ruscha-twentysix-gasoline-stations","Ed Ruscha","Twentysix Gasoline Stations","1963",["Book and Editorial Design"],
+["Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/Twentysix_Gasoline_Stations","A deadpan photo book that started the artists'-book movement."],
+["kohei-sugiura-paideia-magazine-and-book-design","Kohei Sugiura","Paideia magazine and book design","1969",["Book and Editorial Design"],
+["Editorial / Publication Designer"],0,"https://en.wikipedia.org/wiki/K%C5%8Dhei_Sugiura","Built his own 8-point grid for Paideia (1969–72) and designed thousands of books."],
+["art-spiegelman-maus","Art Spiegelman","Maus","1980",["Comics and Graphic Narrative"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Maus","A Holocaust memoir in comics form; the first graphic novel to win a Pulitzer."],
+["marjane-satrapi-persepolis","Marjane Satrapi","Persepolis","2000",["Comics and Graphic Narrative"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Persepolis_(comics)","A childhood in revolutionary Iran told in stark black and white."],
+["joe-sacco-palestine","Joe Sacco","Palestine","1993",["Comics and Graphic Narrative"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Joe_Sacco","A landmark of reporting in comics form, drawn from time on the ground."],
+["scott-mccloud-understanding-comics","Scott McCloud","Understanding Comics","1993",["Comics and Graphic Narrative","Design Education and Writing"],
+["Design Educator / Writer / Curator","Illustrator"],0,"https://en.wikipedia.org/wiki/Understanding_Comics","A comic that explains how comics work."],
+["rachel-smythe-lore-olympus","Rachel Smythe","Lore Olympus","2017",["Comics and Graphic Narrative"],
+["Illustrator"],0,"https://en.wikipedia.org/wiki/Lore_Olympus","A vertical-scroll webcomic designed for the phone."],
+["w-eugene-smith-country-doctor-photo-essay-for-li","W. Eugene Smith","'Country Doctor' photo essay for Life","1948",["Photography and Art Direction"],
+["Art Director"],0,"https://en.wikipedia.org/wiki/W._Eugene_Smith","Defined the photo essay as a sequenced story."],
+["irving-penn-still-life-photography-for-vogue","Irving Penn","Still-life photography for Vogue","1943",["Photography and Art Direction"],
+["Art Director"],0,"https://en.wikipedia.org/wiki/Irving_Penn","Studio still lifes for magazines and brands that are also fine art."],
+["reid-miles-blue-note-record-covers","Reid Miles","Blue Note record covers","1956",["Music and Entertainment Visuals","Type Design"],
+["Art Director","Graphic Designer"],0,"https://en.wikipedia.org/wiki/Reid_Miles","Typography and cropped photos that made a label's look."],
+["peter-saville-unknown-pleasures-cover","Peter Saville","Unknown Pleasures cover","1979",["Music and Entertainment Visuals","Data Visualization"],
+["Art Director","Graphic Designer"],0,"https://en.wikipedia.org/wiki/Unknown_Pleasures","A pulsar's radio signal plot, borrowed from an astronomy book, as an album cover."],
+["hipgnosis-and-george-hardie-the-dark-side-of-the","Hipgnosis and George Hardie","The Dark Side of the Moon cover","1973",["Music and Entertainment Visuals"],
+["Art Director","Graphic Designer"],0,"https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon","A prism and a spectrum, with no band name on the cover."],
+["es-devlin-stage-and-installation-design","Es Devlin","Stage and installation design","",["Music and Entertainment Visuals","Projection and Installation"],
+["Experiential / Environmental Graphic Designer","Exhibition Designer"],0,"https://en.wikipedia.org/wiki/Es_Devlin","Sculptural stages for theatre, opera, concerts and Olympic ceremonies."],
+["wim-crouwel-stedelijk-museum-posters-and-new-alp","Wim Crouwel","Stedelijk Museum posters and New Alphabet","1967",["Type Design","Advertising"],
+["Graphic Designer","Type Designer"],0,"https://en.wikipedia.org/wiki/Wim_Crouwel","Grid-based posters and a typeface designed for early screens."],
+["saul-bass-vertigo-title-sequence","Saul Bass","Vertigo title sequence","1958",["Title Design and Broadcast Graphics","Motion Design"],
+["Motion Designer","Art Director"],0,"https://en.wikipedia.org/wiki/Saul_Bass","Spirals and type that set the film's mood before the first scene."],
+["saul-bass-at-t-globe-logo","Saul Bass","AT&T globe logo","1983",["Branding"],
+["Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Saul_Bass","The same designer, another field: a corporate mark from a title designer."],
+["maurice-binder-james-bond-gun-barrel-sequence","Maurice Binder","James Bond gun-barrel sequence","1962",["Title Design and Broadcast Graphics"],
+["Motion Designer"],0,"https://en.wikipedia.org/wiki/Maurice_Binder","An opening that became the franchise's signature."],
+["kyle-cooper-se7en-title-sequence","Kyle Cooper","Se7en title sequence","1995",["Title Design and Broadcast Graphics","Motion Design"],
+["Motion Designer"],0,"https://en.wikipedia.org/wiki/Kyle_Cooper","Scratched film and jittery type that revived the art of title design."],
+["martin-lambie-nairn-channel-4-blocks-ident","Martin Lambie-Nairn","Channel 4 'Blocks' ident","1982",["Title Design and Broadcast Graphics","Motion Design"],
+["Motion Designer","Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Martin_Lambie-Nairn","Computer-animated blocks that fly together into the channel's logo."],
+["norman-mclaren-and-evelyn-lambart-begone-dull-ca","Norman McLaren and Evelyn Lambart","Begone Dull Care (National Film Board of Canada)","1949",["Motion Design"],
+["Motion Designer"],0,"https://en.wikipedia.org/wiki/Begone_Dull_Care","Colour and line painted and scratched straight onto film, to jazz by the Oscar Peterson Trio.",{"emb":"https://www.nfb.ca/film/begone_dull_care/embed/player","cr":"National Film Board of Canada · official player"}],
+["aardman-animations-wallace-and-gromit","Aardman Animations","Wallace and Gromit","1989",["Motion Design"],
+["Motion Designer","3D Artist / CGI Generalist"],0,"https://en.wikipedia.org/wiki/Aardman_Animations","Stop-motion with clay that keeps the maker's fingerprints visible."],
+["prince-sign-o-the-times-video","Prince","'Sign o' the Times' video","1987",["Title Design and Broadcast Graphics"],
+["Motion Designer"],0,"https://en.wikipedia.org/wiki/Sign_o'_the_Times_(song)","Animated text instead of footage: often called one of the first lyric videos."],
+["paul-mijksenaar-schiphol-airport-wayfinding","Paul Mijksenaar","Schiphol Airport wayfinding","",["Wayfinding and Signage"],
+["Wayfinding Designer"],0,"https://en.wikipedia.org/wiki/Paul_Mijksenaar","Airport signage that became a reference, documented in 'Wayfinding at Schiphol' (2008)."],
+["aiga-and-us-department-of-transportation-dot-pic","AIGA and US Department of Transportation","DOT pictograms","1974",["Wayfinding and Signage","Localization Design"],
+["Wayfinding Designer"],0,"https://en.wikipedia.org/wiki/DOT_pictograms","34 symbols in 1974, 50 by 1979, all in the public domain."],
+["seiichi-miyake-tactile-paving","Seiichi Miyake","Tactile paving","1965",["Wayfinding and Signage","Accessibility-Focused Design"],
+["Wayfinding Designer","Accessibility Designer"],0,"https://en.wikipedia.org/wiki/Tactile_paving","Raised ground patterns that guide blind pedestrians."],
+["transport-for-london-research-aig-legible-london","Transport for London (research: AIG)","Legible London","",["Wayfinding and Signage"],
+["Wayfinding Designer"],0,"https://en.wikipedia.org/wiki/Legible_London","Pedestrian maps turned to match the direction you are facing."],
+["ralph-appelbaum-associates-us-holocaust-memorial","Ralph Appelbaum Associates","US Holocaust Memorial Museum","1993",["Exhibition Design"],
+["Exhibition Designer"],0,"https://en.wikipedia.org/wiki/Ralph_Appelbaum","A narrative museum and the studio's best-known project."],
+["charles-and-ray-eames-mathematica-a-world-of-num","Charles and Ray Eames","Mathematica: A World of Numbers... and Beyond","1961",["Exhibition Design","Information Graphics"],
+["Exhibition Designer","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Mathematica:_A_World_of_Numbers..._and_Beyond","A hands-on mathematics exhibition still on show decades later."],
+["charles-and-ray-eames-powers-of-ten","Charles and Ray Eames","Powers of Ten","1977",["Information Graphics","Motion Design"],
+["Motion Designer","Information / Data Visualization Designer"],0,"https://en.wikipedia.org/wiki/Powers_of_Ten_(film)","A film that zooms by factors of ten from a picnic to the universe.",{"emb":"https://www.youtube-nocookie.com/embed/0fKBhvDjuy0","cr":"Eames Office · official YouTube channel"}],
+["herbert-bayer-with-walter-gropius-bauhaus-191919","Herbert Bayer (with Walter Gropius)","Bauhaus 1919–1928 exhibition, MoMA","1938",["Exhibition Design"],
+["Exhibition Designer"],0,"https://en.wikipedia.org/wiki/Herbert_Bayer","A Bauhaus teacher designing how the Bauhaus itself was shown in New York."],
+["cooper-hewitt-smithsonian-design-museum-the-pen","Cooper Hewitt, Smithsonian Design Museum","The Pen","2015",["Exhibition Design","Emerging Digital Interfaces"],
+["Exhibition Designer","Creative Technologist"],0,"https://en.wikipedia.org/wiki/Cooper_Hewitt,_Smithsonian_Design_Museum","A digital pen that lets visitors collect objects as they walk the galleries."],
+["barbara-stauffacher-solomon-sea-ranch-supergraph","Barbara Stauffacher Solomon","Sea Ranch supergraphics","1960s",["Placemaking and Public Space"],
+["Experiential / Environmental Graphic Designer"],0,"https://en.wikipedia.org/wiki/Barbara_Stauffacher_Solomon","Swiss-style shapes painted at architectural scale."],
+["maya-lin-vietnam-veterans-memorial","Maya Lin","Vietnam Veterans Memorial","1982",["Placemaking and Public Space"],
+["Experiential / Environmental Graphic Designer"],0,"https://en.wikipedia.org/wiki/Vietnam_Veterans_Memorial","A wall of names: typography as memorial."],
+["alexander-girard-la-fonda-del-sol-restaurant","Alexander Girard","La Fonda del Sol restaurant","1960",["Retail and Branded Environments"],
+["Experiential / Environmental Graphic Designer","Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/Alexander_Girard","An identity applied to everything from matchbooks to uniforms."],
+["leila-menchari-hermes-window-displays","Leïla Menchari","Hermès window displays","",["Retail and Branded Environments"],
+["Experiential / Environmental Graphic Designer"],0,"https://en.wikipedia.org/wiki/Leïla_Menchari","Hermès' window decorator for over fifty years."],
+["teamlab-with-mori-building-teamlab-borderless","teamLab (with Mori Building)","teamLab Borderless","2018",["Projection and Installation"],
+["Creative Technologist"],0,"https://www.businesswire.com/news/home/20180620005005/en/Mori-Building-and-teamLab-Launch-Unprecedented-Digital-Art-Museum","A digital art museum in Tokyo where projected works move between rooms."],
+["moment-factory-multimedia-and-projection-shows","Moment Factory","Multimedia and projection shows","2001",["Projection and Installation"],
+["Creative Technologist","Experiential / Environmental Graphic Designer"],0,"https://en.wikipedia.org/wiki/Moment_Factory","A Montreal studio projecting at the scale of buildings, including the Sagrada Família."],
+["rafael-lozano-hemmer-pulse-room","Rafael Lozano-Hemmer","Pulse Room","2006",["Projection and Installation"],
+["Creative Technologist"],0,"https://en.wikipedia.org/wiki/Rafael_Lozano-Hemmer","Light bulbs that flash to visitors' heartbeats."],
+["ryoji-ikeda-datamatics","Ryoji Ikeda","datamatics","2006",["Creative Coding and Generative Design"],
+["Creative Technologist"],0,"https://special.ycam.jp/datamatics/en/datamatics.html","An audiovisual concert series that uses pure data as the source of sound and image."],
+["dunne-raby-united-micro-kingdoms","Dunne & Raby","United Micro Kingdoms","2013",["Speculative and Critical Design"],
+["Design Researcher"],0,"https://www.domusweb.it/en/design/2013/06/28/united_micro_kingdomsadesignfiction.html","A design fiction of England split into four micro-kingdoms, at the Design Museum."],
+["superflux-anab-jain-jon-ardern-mitigation-of-sho","Superflux (Anab Jain, Jon Ardern)","Mitigation of Shock","",["Speculative and Critical Design"],
+["Design Researcher"],0,"https://www.ladn.eu/mondes-creatifs/comment-le-dereglement-climatique-va-t-il-impacter-nos-logements/","A furnished flat adapted to a changed climate, made with climate scientists."],
+["near-future-laboratory-tbd-catalog","Near Future Laboratory","TBD Catalog","2014",["Speculative and Critical Design","Book and Editorial Design"],
+["Design Researcher"],0,"https://tbdcatalog.com","A mail-order catalogue of 166 products from an ordinary near future."],
+["bill-gaver-tony-dunne-and-elena-pacenti-cultural","Bill Gaver, Tony Dunne and Elena Pacenti","Cultural probes","1999",["Design Research"],
+["Design Researcher"],0,"https://en.wikipedia.org/wiki/Cultural_probe","Kits of postcards, maps and cameras that invite people to document their lives."],
+["low-tech-magazine-solar-powered-website","Low-tech Magazine","Solar-powered website","2018",["Sustainable Communication Design","Web Design"],
+["Web Designer"],0,"https://en.wikipedia.org/wiki/Low-tech_Magazine","A website that goes offline when the sun stops shining on its server."],
+["holly-herndon-and-mat-dryhurst-holly","Holly Herndon and Mat Dryhurst","Holly+","2021",["AI-Assisted Practice"],
+["AI Design Specialist"],0,"https://en.wikipedia.org/wiki/Holly_Herndon","Anyone can have a track sung in a 'deepfake' of her voice, under terms she sets."],
+["content-authenticity-initiative-and-c2pa-content","Content Authenticity Initiative and C2PA","Content Credentials 'CR' icon","2023",["AI-Assisted Practice","Ethical Design Practices"],
+["AI Design Specialist"],0,"https://c2pa.org/introducing-official-content-credentials-icon/","A label showing how a piece of media was made or edited, including with AI."],
+["mario-klingemann-memories-of-passersby-i","Mario Klingemann","Memories of Passersby I","2019",["AI-Assisted Practice"],
+["AI Design Specialist"],0,"https://en.wikipedia.org/wiki/Mario_Klingemann","The first work made with AI to be auctioned at Sotheby's."],
+["josef-albers-interaction-of-color","Josef Albers","Interaction of Color","1963",["Design Education and Writing"],
+["Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Josef_Albers","Exercises that teach colour by seeing, not theory."],
+["johannes-itten-bauhaus-preliminary-course-vorkur","Johannes Itten","Bauhaus preliminary course (Vorkurs)","1919",["Design Education and Writing"],
+["Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Johannes_Itten","The foundation course that shaped design education worldwide."],
+["ellen-lupton-thinking-with-type","Ellen Lupton","Thinking with Type","2004",["Design Education and Writing","Type Design"],
+["Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Ellen_Lupton","The typography textbook found in most design studios."],
+["debbie-millman-design-matters-podcast","Debbie Millman","Design Matters podcast","2004",["Design Education and Writing"],
+["Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Debbie_Millman","Long-running conversations with designers and artists."],
+["paola-antonelli-video-games-in-moma-s-collection","Paola Antonelli","Video games in MoMA's collection","",["Design Education and Writing","Game Design"],
+["Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Paola_Antonelli","A curator who added video games to MoMA's permanent collection."],
+["karl-gerstner-designing-programmes","Karl Gerstner","Designing Programmes","1964",["Creative Coding and Generative Design","Design Education and Writing"],
+["Design Educator / Writer / Curator","Creative Technologist"],0,"https://en.wikipedia.org/wiki/Karl_Gerstner","Design as rule systems, long before code."],
+["muriel-cooper-mit-visible-language-workshop-and-","Muriel Cooper","MIT Visible Language Workshop and Information Landscapes","1994",["Creative Coding and Generative Design","Information Graphics"],
+["Creative Technologist","Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Muriel_Cooper","Type floating in 3D space: an early vision of interactive typography."],
+["casey-reas-and-ben-fry-processing","Casey Reas and Ben Fry","Processing","2001",["Creative Coding and Generative Design"],
+["Creative Technologist","Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/Processing","A programming environment made for designers and artists."],
+["zach-lieberman-and-others-openframeworks","Zach Lieberman and others","openFrameworks","2005",["Creative Coding and Generative Design"],
+["Creative Technologist"],0,"https://en.wikipedia.org/wiki/OpenFrameworks","An open C++ toolkit for creative coding."],
+["vera-molnar-computer-drawings","Vera Molnár","Computer drawings","1968",["Creative Coding and Generative Design"],
+["Creative Technologist"],0,"https://en.wikipedia.org/wiki/Vera_Molnár","A pioneer of algorithmic art, drawing with plotters since the late 1960s."],
+["john-maeda-design-by-numbers","John Maeda","Design By Numbers","1999",["Creative Coding and Generative Design","Design Education and Writing"],
+["Creative Technologist","Design Educator / Writer / Curator"],0,"https://en.wikipedia.org/wiki/John_Maeda","A minimal programming language to teach designers to code."],
+["letterror-erik-van-blokland-just-van-rossum-beow","LettError (Erik van Blokland, Just van Rossum)","Beowolf","1990",["Type Design","Creative Coding and Generative Design"],
+["Type Designer","Creative Technologist"],0,"https://letterror.com/beowolf","The first 'randomfont': letters change every time they are printed. In MoMA's collection."],
+["pixar-toy-story","Pixar","Toy Story","1995",["3D Visualization and CGI","3D Modeling and Asset Creation"],
+["3D Artist / CGI Generalist"],0,"https://en.wikipedia.org/wiki/Toy_Story","The first fully computer-animated feature film."],
+["beeple-mike-winkelmann-everydays","Beeple (Mike Winkelmann)","Everydays","2007",["3D Visualization and CGI","Emerging Technology Design"],
+["3D Artist / CGI Generalist"],0,"https://en.wikipedia.org/wiki/Beeple","A new digital artwork every day since 2007: practice as a public archive."],
+["mir-trond-greve-andersen-mats-andersen-architect","MIR (Trond Greve Andersen, Mats Andersen)","Architectural visualization","2000",["3D Visualization and CGI","Real Estate"],
+["3D Artist / CGI Generalist"],0,"https://www.mir.no/about/","'Portraits of unbuilt architecture' from a small studio in Bergen."],
+["hello-games-no-man-s-sky","Hello Games","No Man's Sky","2016",["Procedural and Generative 3D","Game Design"],
+["Game Designer","3D Artist / CGI Generalist"],0,"https://en.wikipedia.org/wiki/No_Man%27s_Sky","A universe of planets generated by rules, not modelled by hand."],
+["nervous-system-jessica-rosenkrantz-jesse-louis-r","Nervous System (Jessica Rosenkrantz, Jesse Louis-Rosenberg)","Kinematics Dress","2013",["Procedural and Generative 3D","Digital Fabrication"],
+["Creative Technologist","3D Artist / CGI Generalist"],0,"https://www.moma.org/collection/works/185294","2,279 panels and 3,316 hinges, 3D-printed as one piece with no assembly."],
+["industrial-light-magic-stagecraft-led-volume-the","Industrial Light & Magic","StageCraft LED volume (The Mandalorian)","2019",["Real-time 3D and Virtual Production"],
+["3D Artist / CGI Generalist","Creative Technologist"],0,"https://en.wikipedia.org/wiki/StageCraft","Unreal Engine backgrounds rendered live on LED walls behind actors."],
+["bruno-simon-interactive-webgl-portfolio","Bruno Simon","Interactive WebGL portfolio","2019",["Real-time 3D and Virtual Production","Web Design"],
+["Creative Technologist","Web Designer"],0,"https://bruno-simon.com/","A portfolio you drive through in a small car; Awwwards Developer Site of the Year 2019."],
+["alexey-pajitnov-tetris","Alexey Pajitnov","Tetris","1984",["Game Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/Tetris","Seven shapes and one rule: game mechanics reduced to their essence."],
+["shigeru-miyamoto-super-mario-bros","Shigeru Miyamoto","Super Mario Bros.","1985",["Game Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/Shigeru_Miyamoto","Set the template for side-scrolling level design."],
+["thatgamecompany-journey","thatgamecompany","Journey","2012",["Game Design","Game UI and Visual Design"],
+["Game Designer","Game UI Artist"],0,"https://en.wikipedia.org/wiki/Journey_(2012_video_game)","An almost wordless game about companionship between strangers."],
+["ea-redwood-shores-later-visceral-games-dead-spac","EA Redwood Shores (later Visceral Games)","Dead Space diegetic interface","2008",["Game UI and Visual Design"],
+["Game UI Artist"],0,"https://en.wikipedia.org/wiki/Dead_Space_(2008_video_game)","Health and energy shown on the character's suit, not on a HUD."],
+["atlus-persona-5-menus","Atlus","Persona 5 menus","2016",["Game UI and Visual Design"],
+["Game UI Artist"],0,"https://en.wikipedia.org/wiki/Persona_5","Red, black and white menus built around a moving 3D character."],
+["ustwo-games-monument-valley","ustwo games","Monument Valley","2014",["Game Design","Game UI and Visual Design"],
+["Game Designer","Game UI Artist"],0,"https://en.wikipedia.org/wiki/Monument_Valley_(video_game)","Impossible architecture as a puzzle game."],
+["lucas-pope-papers-please","Lucas Pope","Papers, Please","2013",["Game Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/Papers,_Please","Checking documents at a border: a game about moral choices under pressure."],
+["inkle-80-days","inkle","80 Days","2014",["Game Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/80_Days_(2014_video_game)","Interactive fiction with branching routes around the world."],
+["klaus-teuber-catan","Klaus Teuber","Catan","1995",["Game UI and Visual Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/Catan","Randomly laid hexagonal tiles: a new map every game."],
+["za-um-disco-elysium","ZA/UM","Disco Elysium","2019",["Game Design"],
+["Game Designer"],0,"https://en.wikipedia.org/wiki/Disco_Elysium","A role-playing game built almost entirely on dialogue and inner voices."],
+["wwf-panda-logo","WWF","Panda logo","",["Non-Profit Sector","Branding"],
+["Brand / Identity Designer"],0,"https://en.wikipedia.org/wiki/World_Wide_Fund_for_Nature","A panda chosen for its impact in black-and-white printing."],
+["ikea-ikea-catalogue","IKEA","IKEA catalogue","1951",["Marketing Materials","3D Visualization and CGI"],
+["Marketing / Content Designer","3D Artist / CGI Generalist"],0,"https://en.wikipedia.org/wiki/IKEA_Catalogue","By 2014, 75% of its product images were computer-generated."],
+["jony-ive-design-leadership-at-apple","Jony Ive","Design leadership at Apple","1997",["Mobile Applications"],
+["Design Director / Head of Design"],0,"https://en.wikipedia.org/wiki/Jony_Ive","Led Apple's design from the iMac to the iPhone and iOS 7."]];
+
+/* =========================================================
+   EXAMPLES — known designers and works, linked to disciplines and roles.
+   Link-first; images only where public domain / CC0; video only via official players.
+   [id, who, work, year, disciplines, roles, Türkiye, source url, why, media?]
+   ========================================================= */
+const ROLE_BY_NAME = new Map(ROLES.map(r=>[r.name,r]));
+const EX = EX_RAW.map(([id,who,title,year,cs,rs,tr,url,why,m])=>({id,who,title,year,
+  cats:cs.map(n=>catByName.get(n)).filter(Boolean), roles:rs.map(n=>ROLE_BY_NAME.get(n)).filter(Boolean),
+  tr:!!tr, url, why, img:m&&m.img?m:null, emb:m&&m.emb?m:null}));
+const EX_BY_CAT = new Map(); EX.forEach(e=>e.cats.forEach(c=>{ if(!EX_BY_CAT.has(c)) EX_BY_CAT.set(c,[]); EX_BY_CAT.get(c).push(e); }));
+const EX_BY_ROLE = new Map(); EX.forEach(e=>e.roles.forEach(r=>{ if(!EX_BY_ROLE.has(r)) EX_BY_ROLE.set(r,[]); EX_BY_ROLE.get(r).push(e); }));
+const PEOPLE = Array.from(d3.group(EX,e=>e.who), ([who,works])=>({id:"p-"+slug(who), who, works, tr:works.some(w=>w.tr), cats:[...new Set(works.flatMap(w=>w.cats))]}));
+EX.forEach(e=>{ e.person=PEOPLE.find(p=>p.who===e.who); });
+S.exTR = store.get("gd-extr")===true;
+const exList = arr => (arr||[]).filter(e=>!S.exTR||e.tr);
+const exHost = u => { try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } };
+const exSrc = u => { const h=exHost(u); return h.endsWith("wikipedia.org")?"Wikipedia":h; };
+const exImg = (f,w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
+function setExTR(v){ S.exTR=v; store.set("gd-extr",v); if(S.panelPerson) renderPersonPanel(S.panelPerson); else if(S.panelRole) renderRolePanel(S.panelRole); else renderPanel(); if(built.has("constel")){ constel.exCtl&&constel.exCtl(); constel.draw(); } }
+function exCard(host,e,opt={}){
+  const c=host.append("article").attr("class","excard"+(e.tr?" tr":""));
+  if(e.img){ const f=c.append("figure");
+    f.append("img").attr("loading","lazy").attr("alt",`${e.title}, ${e.who}`).attr("src",exImg(e.img.img,480)).on("error",function(){ this.parentNode.remove(); });
+    f.append("figcaption").html(`${esc(e.img.cr)} · ${esc(e.img.lic)} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(e.img.img)}" target="_blank" rel="noopener">Wikimedia Commons</a>`); }
+  const h=c.append("div").attr("class","exh");
+  h.append("a").attr("class","ext").attr("href",e.url).attr("target","_blank").attr("rel","noopener").text(e.title);
+  if(e.tr) h.append("span").attr("class","trtag").text("TR");
+  const m=c.append("div").attr("class","exm");
+  m.append("button").attr("class","who").text(e.who).on("click",()=>renderPersonPanel(e.person));
+  if(e.year) m.append("span").text(e.year);
+  c.append("p").text(e.why);
+  const f=c.append("div").attr("class","exf");
+  f.append("a").attr("href",e.url).attr("target","_blank").attr("rel","noopener").text(`Source: ${exSrc(e.url)} ↗`);
+  if(e.emb){ const b=f.append("button").attr("class","play").text("▶ Watch here");
+    b.on("click",()=>{ if(c.select(".exv").size()){ c.select(".exv").remove(); b.text("▶ Watch here"); return; }
+      const v=c.insert("div",".exf").attr("class","exv"); v.append("iframe").attr("src",e.emb.emb).attr("title",e.title).attr("loading","lazy")
+        .attr("allow","autoplay; encrypted-media; picture-in-picture; fullscreen").attr("allowfullscreen",true).attr("referrerpolicy","strict-origin-when-cross-origin");
+      v.append("div").attr("class","cr").text(e.emb.cr); b.text("✕ Close video"); }); }
+  if(opt.cats && e.cats.length>1) { const t=c.append("div").attr("class","exc"); e.cats.forEach(k=>t.append("button").html(`<i style="background:${FC[k.data.fi]}"></i>${esc(k.data.name)}`).on("click",()=>{ S.panelPerson=null; select(k); })); }
+}
+function exBlock(el,arr,title,opt={}){
+  const all=arr||[], list=exList(all), nTR=all.filter(e=>e.tr).length;
+  if(!all.length && !opt.always) return;
+  const b=el.append("div").attr("class","block exblock");
+  const hd=b.append("div").attr("class","exhd"); hd.append("h3").text(title);
+  if(nTR || S.exTR){ hd.append("button").attr("class","trtog"+(S.exTR?" on":"")).attr("aria-pressed",S.exTR).attr("title","Show only examples from Türkiye").text(`Türkiye${nTR?` · ${nTR}`:""}`).on("click",()=>setExTR(!S.exTR)); }
+  if(!list.length){ b.append("p").attr("class","fine").style("margin","4px 0 0").text(S.exTR?"No Turkish example here yet. Turn the Türkiye filter off to see all.":"No examples yet."); return; }
+  const max=opt.max||4, wrap=b.append("div").attr("class","exgrid");
+  list.slice(0,max).forEach(e=>exCard(wrap,e,opt));
+  if(list.length>max){ const more=b.append("button").attr("class","btn exmore").text(`Show ${list.length-max} more`);
+    more.on("click",()=>{ list.slice(max).forEach(e=>exCard(wrap,e,opt)); more.remove(); }); }
+  if(opt.note!==false) b.append("p").attr("class","fine exnote").text("Links go to the work's source. Images appear only for public-domain or openly licensed works; videos play from the maker's official channel.");
+}
+function exAlumniBlock(el){
+  const b=el.append("div").attr("class","block exblock alum");
+  b.append("h3").text("Bilkent GRA alumni & students");
+  b.append("p").attr("class","fine").style("margin","4px 0 0").text("Work by GRA graduates and students will appear here, added only with each person's permission.");
+}
+function renderPersonPanel(p){
+  S.panelPerson=p; hideTip();
+  const el=d3.select("#panel").html("");
+  el.append("nav").attr("class","crumbs").html(`<button>Atlas</button><span>/</span><span>Examples</span><span>/</span><span style="color:#fff">${esc(p.who)}</span>`)
+    .select("button").on("click",()=>{ S.panelPerson=null; select(root); });
+  el.append("div").attr("class","level").html(`<i style="background:#fff"></i>Example · designer or studio${p.tr?' <span class="newtag" style="color:#ff8a8a;border-color:rgba(255,138,138,.5)">TÜRKİYE</span>':""}`);
+  el.append("h2").text(p.who);
+  el.append("p").attr("class","lede").text(p.cats.length>1?`Work that spans ${p.cats.length} disciplines: a bridge between parts of the atlas.`:`Known here for ${p.cats[0]?p.cats[0].data.name.toLowerCase():"this field"}.`);
+  const w=el.append("div").attr("class","block"); w.append("h3").text(p.works.length>1?`${p.works.length} works`:"Work");
+  const g=w.append("div").attr("class","exgrid"); p.works.forEach(e=>exCard(g,e,{cats:true}));
+  const d=el.append("div").attr("class","block"); d.append("h3").text("Disciplines");
+  const list=d.append("div").attr("class","list");
+  p.cats.forEach(c=>list.append("button").on("click",()=>{ S.panelPerson=null; select(c); }).html(`<i style="background:${FC[c.data.fi]}"></i>${esc(c.data.name)}<small>${esc(FIELDS[c.data.fi].short)}</small>`));
+  const rs=[...new Set(p.works.flatMap(e=>e.roles))]; if(rs.length){ const r=el.append("div").attr("class","block"); r.append("h3").text("Roles"); const t=r.append("div").attr("class","tags"); rs.forEach(x=>t.append("button").attr("class","tag").text(x.name).on("click",()=>{ S.panelPerson=null; selectRole(x); })); }
+  if(built.has("constel")) constel.draw();
+  document.getElementById("panel").scrollTop=0;
+}
 const ROLE_BY_ID = new Map(ROLES.map(r=>[r.id,r]));
 ROLES.forEach(r=>{ r.tr = TR.roles[r.name] || null; });
 const TR_SRC = "Bilkent GRA alumni: LinkedIn records of graduates (Feb 2026 export, "+TR.n+" with a listed position) and the department's alumni outcomes report (April 2026, n="+TR.sn+"). Aggregated counts only: no individual names or employers.";
@@ -1887,7 +2423,7 @@ const roles = {
 };
 function selectRole(r){
   S.role = (S.role===r.id) ? null : r.id;
-  S.panelRole = S.role ? r : null;
+  S.panelRole = S.role ? r : null; S.panelPerson=null;
   refresh(); S.panelRole ? renderRolePanel(r) : renderPanel();
   document.getElementById("app").classList.toggle("has-sel", !!S.role || S.sel.depth>0);
 }
@@ -1905,6 +2441,7 @@ function renderRolePanel(r){
     if(r.tr.t.length) t.append("p").attr("class","fine").style("margin","6px 0 0").html(`Common titles: ${r.tr.t.map(esc).join(", ")}`);
   }
   else { el.append("div").attr("class","block tralum").append("p").attr("class","fine").style("margin","0").text("No Bilkent GRA graduates with this title in the current LinkedIn sample."); }
+  exBlock(el, EX_BY_ROLE.get(r), "Known for this kind of work", {max:3, cats:true, always:true});
   const d=el.append("div").attr("class","block"); d.append("h3").text(`Draws on ${r.cats.length} disciplines`);
   const list=d.append("div").attr("class","list");
   r.cats.forEach(c=>list.append("button").on("click",()=>{ S.panelRole=null; select(c); }).html(`<i style="background:${FC[c.data.fi]}"></i>${esc(c.data.name)}<small>${esc(FIELDS[c.data.fi].short)}</small>`));
@@ -1992,6 +2529,8 @@ function renderPanel(){
     if(d.depth===0){ stackBar(b,"Field",root.children.map(f=>({l:FIELDS[f.data.fi].short, v:f.leaves().length, c:FC[f.data.fi]}))); stackBar(b,"Origin",[{l:"Source dataset",v:N_APPS-N_ADDED,c:"#8d929e"},{l:"Added from research",v:N_ADDED,c:ACC}]); }
     distributions(b,L);
     if(d.depth===2){ const rl=rolesForCat(d); if(rl.length){ const rb=el.append("div").attr("class","block"); rb.append("h3").text("Typical roles"); const rt=rb.append("div").attr("class","tags"); rl.forEach(r=>rt.append("button").attr("class","tag"+(S.role===r.id?" on":"")).text(r.name).on("click",()=>selectRole(r))); } }
+    if(d.depth===2) exBlock(el, EX_BY_CAT.get(d), "Who does this well", {max:3, always:true});
+    if(d.depth===1) exBlock(el, EX.filter(e=>e.cats.some(c=>c.data.fi===d.data.fi)), "Who does this well", {max:3, cats:true});
     if(d.depth===2){ const f=el.append("div").attr("class","block"); f.append("h3").text("Typical formats · skills");
       const t=f.append("div").attr("class","tags"); d.data.formats.forEach(k=>t.append("span").attr("class","tag flat").text(FORMATS[k].n));
       const t2=f.append("div").attr("class","tags").style("margin-top","6px"); d.data.skills.forEach(k=>t2.append("span").attr("class","tag flat").style("border-style","dashed").text(SKILLS[k])); }
@@ -2001,6 +2540,10 @@ function renderPanel(){
     d.children.forEach(ch=>list.append("button").on("click",()=>select(ch))
       .html(`<i style="background:${ch.depth===3?leafColor(ch):colorOf(ch)}"></i>${esc(ch.data.name)}${ch.data.added&&d.depth<2&&ch.depth<3?'<span class="newtag">ADDED</span>':""}<small>${ch.depth===3?MATURITY[ch.data.maturity].name:ch.leaves().length}</small>`));
     if(d.depth===0){
+      const xb=el.append("div").attr("class","block"); xb.append("h3").text("Examples layer");
+      xb.append("p").attr("class","fine").style("margin","4px 0 0").html(`${EX.length} works by ${PEOPLE.length} designers and studios, ${EX.filter(e=>e.tr).length} of them from Türkiye, linked to disciplines and roles. ${PEOPLE.filter(p=>p.cats.length>1).length} of them cross more than one discipline. Open any discipline or role to see its examples, or turn the layer on in the Constellation.`);
+      exBlock(el, PEOPLE.filter(p=>p.cats.length>2).flatMap(p=>p.works).slice(0,40), "Bridges: work across several disciplines", {max:2, cats:true, note:false});
+      exAlumniBlock(el);
       const s=el.append("div").attr("class","block"); s.append("h3").text("Sources for the added fields");
       const used=[...new Set(cats.map(c=>c.data.src).filter(Boolean))];
       s.append("div").attr("class","fine").style("margin-top","0").html(used.map(k=>SOURCES[k].u?`<a href="${SOURCES[k].u}" target="_blank" rel="noopener">${esc(SOURCES[k].t)}</a>`:esc(SOURCES[k].t)).join("<br>"));
@@ -2026,6 +2569,7 @@ function renderPanel(){
     const pr=el.append("div").style("margin-top","16px").attr("class","btnrow");
     pr.append("button").attr("class","btn acc"+(pinned?" on":"")).text(pinned?"✓ Pinned to my compass":"+ Pin to my graduation compass").on("click",()=>compass.togglePin(d));
     if(pinned) pr.append("button").attr("class","btn").text("Open compass →").on("click",()=>setView("compass"));
+    exBlock(el, EX_BY_CAT.get(d.parent), `Reference work · ${d.parent.data.name}`, {max:2, note:false});
     const kin = apps.filter(o=>o.parent!==d.parent).map(o=>({o, s:o.data.themes.filter(k=>a.themes.includes(k)).length + (o.data.medium===a.medium?.3:0) + (o.data.maturity===a.maturity?.2:0)}))
       .filter(x=>x.s>=1).sort((x,y)=>y.s-x.s || x.o.data.fi-y.o.data.fi).slice(0,6);
     if(kin.length){
@@ -2118,7 +2662,7 @@ resEl.addEventListener("mousedown",e=>{ const li=e.target.closest("li"); if(li) 
    ========================================================= */
 function select(n){
   if(!n) return;
-  S.sel=n; S.panelRole=null; hideTip(); renderPanel(); document.getElementById("app").classList.toggle("has-sel", n.depth>0);
+  S.sel=n; S.panelRole=null; S.panelPerson=null; hideTip(); renderPanel(); document.getElementById("app").classList.toggle("has-sel", n.depth>0);
   Object.entries(VIEWS).forEach(([k,v])=>{ if(!built.has(k)) return; if(k===S.view) v.sync&&v.sync(); else v.update&&v.update(); });
   bg.focus(colorOf(n)); writeHash();
 }

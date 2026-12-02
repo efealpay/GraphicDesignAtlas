@@ -18,6 +18,12 @@ Design and code: Efe Alpay, Department of Graphic Design, Bilkent University.
 
 Press **P** (or the Present button) for a full-screen presentation mode. The **A A A A** control (or − / +) sets the text size for every view.
 
+## Examples layer
+
+186 verified works (14 from Türkiye) by 181 designers and studios, each linked to the disciplines and roles it illustrates. They appear in discipline, field and role panels ("Who does this well"), as a designer page that shows which disciplines a career spans, as diamond nodes in the Constellation (*Examples layer*: Off / All / Türkiye), and as reference practices in Compass stage E.
+
+Image policy: every example links to its source. Images are shown only for public-domain or CC0 works on Wikimedia Commons, credited on the card. Video plays only through the maker's official player (Eames Office on YouTube, National Film Board of Canada). Work by GRA alumni and students will be added only with each person's permission.
+
 A URL hash opens a view and a selection, e.g. `#constel/a-data-sculptures` or `#compass/root`.
 
 ## Files
